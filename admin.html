@@ -47,8 +47,32 @@
 
 <label for="image">সংবাদের ছবি নির্বাচন করুন (সর্বোচ্চ 5 MB)</label>
 <input id="image" type="file" accept="image/jpeg,image/png,image/webp">
-
 <img id="preview" alt="ছবির প্রিভিউ" hidden style="max-width:100%;max-height:250px">
+
+<hr>
+<h3>ভিডিও যুক্ত করুন</h3>
+
+<label for="videoType">ভিডিওর ধরন নির্বাচন করুন</label>
+<select id="videoType">
+<option value="none">ভিডিও নেই</option>
+<option value="upload">মোবাইল থেকে ভিডিও আপলোড</option>
+<option value="youtube">YouTube লিংক</option>
+</select>
+
+<div id="videoUploadArea" hidden>
+<label for="videoFile">ভিডিও নির্বাচন করুন (সর্বোচ্চ 50 MB)</label>
+<input id="videoFile" type="file" accept="video/mp4,video/webm">
+<p>শুধু MP4 অথবা WebM ভিডিও।</p>
+</div>
+
+<div id="youtubeArea" hidden>
+<label for="youtubeUrl">YouTube ভিডিও লিংক</label>
+<input id="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+</div>
+
+<p id="videoInfo"></p>
+
+<hr>
 
 <select id="status">
 <option value="draft">খসড়া</option>
@@ -72,9 +96,15 @@ const $ = id => document.getElementById(id);
 let db, user, role;
 let editingId = null;
 let currentImage = null;
+let currentVideoUrl = null;
+let currentVideoType = null;
 
 function message(text) {
   $("msg").textContent = text;
+}
+
+function canManage() {
+  return ["owner","admin","editor"].includes(role);
 }
 
 async function init() {
@@ -125,10 +155,13 @@ async function start(u) {
   $("identity").textContent =
     (p.full_name || u.email) + " — " + role;
 
-  if (!["owner","admin","editor"].includes(role)) {
+  if (!canManage()) {
     $("status").value = "draft";
     $("status").disabled = true;
     $("image").disabled = true;
+    $("videoType").disabled = true;
+    $("videoFile").disabled = true;
+    $("youtubeUrl").disabled = true;
     message("আপনি শুধু খসড়া সংবাদ জমা দিতে পারবেন।");
   }
 
@@ -175,6 +208,88 @@ async function uploadImage(file) {
   return data.publicUrl;
 }
 
+async function uploadVideo(file) {
+  if (!file) {
+    if (currentVideoType === "upload" && currentVideoUrl) {
+      return currentVideoUrl;
+    }
+    throw new Error("ভিডিও ফাইল নির্বাচন করুন।");
+  }
+
+  const allowed = ["video/mp4", "video/webm"];
+
+  if (!allowed.includes(file.type)) {
+    throw new Error("শুধু MP4 অথবা WebM ভিডিও দিন।");
+  }
+
+  if (file.size > 50 * 1024 * 1024) {
+    throw new Error("ভিডিওর আকার 50 MB-এর বেশি হতে পারবে না।");
+  }
+
+  const ext = file.type === "video/webm" ? "webm" : "mp4";
+  const path = user.id + "/" + Date.now() + "." + ext;
+
+  const { error } = await db.storage
+    .from("news-videos")
+    .upload(path, file, {
+      contentType: file.type,
+      upsert: false
+    });
+
+  if (error) throw error;
+
+  const { data } = db.storage
+    .from("news-videos")
+    .getPublicUrl(path);
+
+  return data.publicUrl;
+}
+
+function getYouTubeId(value) {
+  try {
+    const url = new URL(value.trim());
+    const host = url.hostname.replace(/^www\./, "");
+    let id = "";
+
+    if (host === "youtu.be") {
+      id = url.pathname.split("/")[1] || "";
+    } else if (
+      host === "youtube.com" ||
+      host === "m.youtube.com" ||
+      host === "youtube-nocookie.com"
+    ) {
+      if (url.pathname === "/watch") {
+        id = url.searchParams.get("v") || "";
+      } else {
+        const parts = url.pathname.split("/").filter(Boolean);
+        if (["embed","shorts","live"].includes(parts[0])) {
+          id = parts[1] || "";
+        }
+      }
+    }
+
+    return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+  } catch {
+    return null;
+  }
+}
+
+function updateVideoFields() {
+  const type = $("videoType").value;
+  $("videoUploadArea").hidden = type !== "upload";
+  $("youtubeArea").hidden = type !== "youtube";
+
+  if (type === "upload" && currentVideoType === "upload" && currentVideoUrl) {
+    $("videoInfo").textContent = "আগের আপলোড করা ভিডিও রাখা হবে, নতুন ফাইল দিলে সেটি বদলাবে।";
+  } else if (type === "youtube") {
+    $("videoInfo").textContent = "YouTube ভিডিওর সম্পূর্ণ লিংক দিন।";
+  } else {
+    $("videoInfo").textContent = type === "none" ? "এই সংবাদে ভিডিও থাকবে না।" : "";
+  }
+}
+
+$("videoType").addEventListener("change", updateVideoFields);
+
 $("image").addEventListener("change", () => {
   const file = $("image").files[0];
 
@@ -218,7 +333,7 @@ $("logout").addEventListener("click", async () => {
 $("newsForm").addEventListener("submit", async e => {
   e.preventDefault();
 
-  const canEdit = ["owner","admin","editor"].includes(role);
+  const allowed = canManage();
   const title = $("title").value.trim();
 
   if (!title) {
@@ -230,10 +345,30 @@ $("newsForm").addEventListener("submit", async e => {
   message("সংবাদ সংরক্ষণ হচ্ছে...");
 
   try {
-    const file = $("image").files[0];
-    const imageUrl = await uploadImage(file);
+    const imageUrl = await uploadImage($("image").files[0]);
 
-    const status = canEdit ? $("status").value : "draft";
+    let videoUrl = null;
+    let videoType = null;
+
+    if (allowed) {
+      const selectedType = $("videoType").value;
+
+      if (selectedType === "upload") {
+        videoUrl = await uploadVideo($("videoFile").files[0]);
+        videoType = "upload";
+      } else if (selectedType === "youtube") {
+        const id = getYouTubeId($("youtubeUrl").value);
+
+        if (!id) {
+          throw new Error("সঠিক YouTube ভিডিও লিংক দিন।");
+        }
+
+        videoUrl = "https://www.youtube.com/watch?v=" + id;
+        videoType = "youtube";
+      }
+    }
+
+    const status = allowed ? $("status").value : "draft";
 
     const article = {
       title,
@@ -242,6 +377,8 @@ $("newsForm").addEventListener("submit", async e => {
       body: $("body").value.trim(),
       status,
       image_url: imageUrl,
+      video_url: videoUrl,
+      video_type: videoType,
       published_at: status === "published"
         ? new Date().toISOString()
         : null
@@ -276,11 +413,16 @@ $("newsForm").addEventListener("submit", async e => {
 function resetForm() {
   editingId = null;
   currentImage = null;
+  currentVideoUrl = null;
+  currentVideoType = null;
+
   $("newsForm").reset();
   $("formHeading").textContent = "সংবাদ লিখুন";
   $("saveBtn").textContent = "সংরক্ষণ";
   $("cancelEdit").hidden = true;
   $("preview").hidden = true;
+  $("videoInfo").textContent = "";
+  updateVideoFields();
 }
 
 $("cancelEdit").addEventListener("click", resetForm);
@@ -288,7 +430,7 @@ $("cancelEdit").addEventListener("click", resetForm);
 async function loadArticles() {
   const { data, error } = await db
     .from("articles")
-    .select("id,title,status,category,excerpt,body,image_url")
+    .select("id,title,status,category,excerpt,body,image_url,video_url,video_type")
     .order("created_at", { ascending: false });
 
   $("list").replaceChildren();
@@ -325,7 +467,15 @@ async function loadArticles() {
       item.append(img);
     }
 
-    if (["owner","admin","editor"].includes(role)) {
+    if (article.video_url) {
+      const videoInfo = document.createElement("p");
+      videoInfo.textContent = article.video_type === "youtube"
+        ? "YouTube ভিডিও যুক্ত আছে"
+        : "আপলোড করা ভিডিও যুক্ত আছে";
+      item.append(videoInfo);
+    }
+
+    if (canManage()) {
       const edit = document.createElement("button");
       edit.type = "button";
       edit.textContent = "সম্পাদনা";
@@ -346,12 +496,20 @@ async function loadArticles() {
 function editArticle(article) {
   editingId = article.id;
   currentImage = article.image_url || null;
+  currentVideoUrl = article.video_url || null;
+  currentVideoType = article.video_type || null;
 
   $("title").value = article.title || "";
   $("category").value = article.category || "মধুপুর";
   $("excerpt").value = article.excerpt || "";
   $("body").value = article.body || "";
   $("status").value = article.status || "draft";
+
+  $("videoType").value = currentVideoType || "none";
+  $("videoFile").value = "";
+  $("youtubeUrl").value = currentVideoType === "youtube"
+    ? currentVideoUrl || ""
+    : "";
 
   $("formHeading").textContent = "সংবাদ সম্পাদনা";
   $("saveBtn").textContent = "আপডেট করুন";
@@ -364,6 +522,7 @@ function editArticle(article) {
     $("preview").hidden = true;
   }
 
+  updateVideoFields();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -383,6 +542,7 @@ async function deleteArticle(id) {
   }
 }
 
+updateVideoFields();
 init();
 </script>
 </body>
