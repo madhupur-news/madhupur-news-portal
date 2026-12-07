@@ -23,6 +23,21 @@
       border-radius:10px;
       margin:15px 0;
     }
+    .story-video {
+      display:block;
+      width:100%;
+      max-height:500px;
+      background:#000;
+      border-radius:10px;
+      margin:15px 0;
+    }
+    .youtube-frame {
+      width:100%;
+      aspect-ratio:16/9;
+      border:0;
+      border-radius:10px;
+      margin:15px 0;
+    }
     .story-body {
       white-space:pre-wrap;
       line-height:1.9;
@@ -70,6 +85,77 @@ function showError(message) {
   el.appendChild(link);
 }
 
+function getYouTubeId(value) {
+  try {
+    const url = new URL(value);
+    const host = url.hostname.replace(/^www\./, '');
+    let id = '';
+
+    if (host === 'youtu.be') {
+      id = url.pathname.split('/')[1] || '';
+    } else if (
+      host === 'youtube.com' ||
+      host === 'm.youtube.com' ||
+      host === 'youtube-nocookie.com'
+    ) {
+      if (url.pathname === '/watch') {
+        id = url.searchParams.get('v') || '';
+      } else {
+        const parts = url.pathname.split('/').filter(Boolean);
+        if (['embed', 'shorts', 'live'].includes(parts[0])) {
+          id = parts[1] || '';
+        }
+      }
+    }
+
+    return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+  } catch {
+    return null;
+  }
+}
+
+function showVideo(data) {
+  if (!data.video_url || !data.video_type) return;
+
+  if (data.video_type === 'upload') {
+    const video = document.createElement('video');
+    video.className = 'story-video';
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = 'metadata';
+    video.src = data.video_url;
+
+    video.onerror = () => {
+      video.remove();
+      addText(el, 'p', 'ভিডিওটি চালানো যাচ্ছে না।');
+    };
+
+    el.appendChild(video);
+    return;
+  }
+
+  if (data.video_type === 'youtube') {
+    const id = getYouTubeId(data.video_url);
+
+    if (!id) {
+      addText(el, 'p', 'YouTube ভিডিও লিংকটি সঠিক নয়।');
+      return;
+    }
+
+    const frame = document.createElement('iframe');
+    frame.className = 'youtube-frame';
+    frame.src = 'https://www.youtube-nocookie.com/embed/' +
+      encodeURIComponent(id);
+    frame.title = 'YouTube ভিডিও';
+    frame.allow =
+      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+
+    el.appendChild(frame);
+  }
+}
+
 async function loadStory() {
   try {
     const slug = new URLSearchParams(location.search).get('slug');
@@ -102,7 +188,7 @@ async function loadStory() {
     for (const candidate of candidates) {
       const result = await db
         .from('articles')
-        .select('title,category,excerpt,body,image_url,published_at')
+        .select('title,category,excerpt,body,image_url,published_at,video_url,video_type')
         .eq('slug', candidate)
         .eq('status', 'published')
         .maybeSingle();
@@ -147,6 +233,8 @@ async function loadStory() {
       img.onerror = () => img.remove();
       el.appendChild(img);
     }
+
+    showVideo(data);
 
     const excerpt = (data.excerpt || '').trim();
     const body = (data.body || '').trim();
