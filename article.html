@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
+
   <style>
     main {
       max-width:850px;
@@ -16,6 +17,7 @@
       border-radius:10px;
     }
     .story-image {
+      display:block;
       width:100%;
       height:auto;
       border-radius:10px;
@@ -29,6 +31,7 @@
     .story-excerpt {
       font-weight:bold;
       font-size:17px;
+      line-height:1.8;
     }
     .back-link {
       display:inline-block;
@@ -37,8 +40,8 @@
     .muted {color:#64748b}
   </style>
 </head>
-<body>
 
+<body>
 <header>
   <h1><a href="index.html">মধুপুরের সকল নিউজ</a></h1>
 </header>
@@ -69,8 +72,7 @@ function showError(message) {
 
 async function loadStory() {
   try {
-    const params = new URLSearchParams(location.search);
-    const slug = params.get('slug');
+    const slug = new URLSearchParams(location.search).get('slug');
 
     if (!slug) {
       showError('সংবাদের ঠিকানা পাওয়া যায়নি।');
@@ -89,7 +91,6 @@ async function loadStory() {
       NEWS_CONFIG.supabaseAnonKey
     );
 
-    // বাংলা ও এনকোড করা—দুই ধরনের slug পরীক্ষা
     const candidates = [...new Set([
       slug,
       encodeURIComponent(slug)
@@ -115,8 +116,8 @@ async function loadStory() {
     }
 
     if (!data) {
-      console.error('Article lookup error:', lastError);
-      showError('সংবাদ পাওয়া যায়নি। অনুগ্রহ করে পরে চেষ্টা করুন।');
+      console.error(lastError);
+      showError('সংবাদ পাওয়া যায়নি।');
       return;
     }
 
@@ -129,11 +130,42 @@ async function loadStory() {
     if (data.published_at) {
       const date = new Date(data.published_at);
       if (!isNaN(date.getTime())) {
-        addText(el, 'p', date.toLocaleDateString('bn-BD'), 'muted');
+        addText(
+          el,
+          'p',
+          date.toLocaleDateString('bn-BD'),
+          'muted'
+        );
       }
     }
 
-    ch (error) {
+    if (data.image_url) {
+      const img = document.createElement('img');
+      img.src = data.image_url;
+      img.alt = data.title;
+      img.className = 'story-image';
+      img.onerror = () => img.remove();
+      el.appendChild(img);
+    }
+
+    const excerpt = (data.excerpt || '').trim();
+    const body = (data.body || '').trim();
+
+    if (excerpt && excerpt !== body) {
+      addText(el, 'p', excerpt, 'story-excerpt');
+    }
+
+    if (body) {
+      addText(el, 'div', body, 'story-body');
+    }
+
+    const link = document.createElement('a');
+    link.href = 'index.html';
+    link.textContent = '← সব সংবাদ দেখুন';
+    link.className = 'back-link';
+    el.appendChild(link);
+
+  } catch (error) {
     console.error(error);
     showError('সংবাদ লোড করতে সমস্যা হয়েছে।');
   }
