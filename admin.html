@@ -1,13 +1,389 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>অ্যাডমিন | মধুপুরের সকল নিউজ</title><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script></head><body><header><h1>অ্যাডমিন প্যানেল</h1><a href="index.html">ওয়েবসাইট</a></header><main>
-<section id="login"><h2>লগইন</h2><form id="loginForm"><input id="email" type="email" placeholder="ইমেইল" required><input id="password" type="password" placeholder="পাসওয়ার্ড" required><button>লগইন</button></form></section>
-<section id="panel" hidden><p id="identity"></p><button id="logout">লগআউট</button><h2>সংবাদ লিখুন</h2><form id="newsForm"><input id="title" placeholder="শিরোনাম" required><select id="category"><option>মধুপুর</option><option>জাতীয়</option><option>আন্তর্জাতিক</option><option>রাজনীতি</option><option>শিক্ষা</option><option>খেলাধুলা</option><option>কৃষি</option></select><textarea id="excerpt" placeholder="সংক্ষিপ্ত বিবরণ"></textarea><textarea id="body" placeholder="বিস্তারিত সংবাদ" required></textarea><select id="status"><option value="draft">খসড়া</option><option value="published">প্রকাশ</option></select><button>সংরক্ষণ</button></form><p id="msg"></p><h2>সংবাদ তালিকা</h2><div id="list"></div></section></main>
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>অ্যাডমিন | মধুপুরের সকল নিউজ</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+</head>
+<body>
+<header>
+<h1>অ্যাডমিন প্যানেল</h1>
+<a href="index.html">ওয়েবসাইট</a>
+</header>
+
+<main>
+<section id="login">
+<h2>লগইন</h2>
+<form id="loginForm">
+<input id="email" type="email" placeholder="ইমেইল" required>
+<input id="password" type="password" placeholder="পাসওয়ার্ড" required>
+<button>লগইন</button>
+</form>
+</section>
+
+<section id="panel" hidden>
+<p id="identity"></p>
+<button id="logout" type="button">লগআউট</button>
+
+<h2 id="formHeading">সংবাদ লিখুন</h2>
+<form id="newsForm">
+<input id="title" placeholder="সংবাদের শিরোনাম" required>
+
+<select id="category">
+<option>মধুপুর</option>
+<option>জাতীয়</option>
+<option>আন্তর্জাতিক</option>
+<option>রাজনীতি</option>
+<option>শিক্ষা</option>
+<option>খেলাধুলা</option>
+<option>কৃষি</option>
+</select>
+
+<textarea id="excerpt" placeholder="সংক্ষিপ্ত বিবরণ"></textarea>
+<textarea id="body" placeholder="বিস্তারিত সংবাদ" required></textarea>
+
+<label for="image">সংবাদের ছবি নির্বাচন করুন (সর্বোচ্চ 5 MB)</label>
+<input id="image" type="file" accept="image/jpeg,image/png,image/webp">
+
+<img id="preview" alt="ছবির প্রিভিউ" hidden style="max-width:100%;max-height:250px">
+
+<select id="status">
+<option value="draft">খসড়া</option>
+<option value="published">প্রকাশ</option>
+</select>
+
+<button id="saveBtn">সংরক্ষণ</button>
+<button id="cancelEdit" type="button" hidden>সম্পাদনা বাতিল</button>
+</form>
+
+<p id="msg"></p>
+
+<h2>সংবাদ তালিকা</h2>
+<div id="list"></div>
+</section>
+</main>
+
 <script>
-const $=id=>document.getElementById(id);let db,user,role;
-async function init(){if(!NEWS_CONFIG.supabaseUrl.startsWith('http')){$('login').innerHTML='README.md অনুসারে আগে Supabase সেটআপ করুন।';return}db=supabase.createClient(NEWS_CONFIG.supabaseUrl,NEWS_CONFIG.supabaseAnonKey);const {data:{session}}=await db.auth.getSession();if(session)start(session.user)}
-async function start(u){user=u;const {data:p,error}=await db.from('profiles').select('role,full_name').eq('user_id',u.id).single();if(error){$('msg').textContent='Profile/role সেটআপ হয়নি';return}role=p.role;$('login').hidden=true;$('panel').hidden=false;$('identity').textContent=(p.full_name||u.email)+' — '+role;load()}
-$('loginForm').onsubmit=async e=>{e.preventDefault();let {data,error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error)alert(error.message);else start(data.user)};
-$('logout').onclick=()=>db.auth.signOut().then(()=>location.reload());
-$('newsForm').onsubmit=async e=>{e.preventDefault();const title=$('title').value.trim(),slug=title.toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g,'-')+'-'+Date.now();let status=$('status').value;const {error}=await db.from('articles').insert({title,slug,category:$('category').value,excerpt:$('excerpt').value,body:$('body').value,status,published_at:status==='published'?new Date().toISOString():null,author_id:user.id});$('msg').textContent=error?error.message:'সংবাদ সংরক্ষিত';if(!error){$('newsForm').reset();load()}};
-async function load(){let {data,error}=await db.from('articles').select('id,title,status').order('created_at',{ascending:false});$('list').innerHTML=error?error.message:(data||[]).map(a=>`<p>${a.title} — ${a.status} ${['owner','admin','editor'].includes(role)?`<button data-del="${a.id}">মুছুন</button>`:''}</p>`).join('')}
-$('list').onclick=async e=>{const id=e.target.dataset.del;if(!id||!confirm('মুছবেন?'))return;const {error}=await db.from('articles').delete().eq('id',id);$('msg').textContent=error?error.message:'মুছে ফেলা হয়েছে';load()};init();
-</script></body></html>
+const $ = id => document.getElementById(id);
+
+let db, user, role;
+let editingId = null;
+let currentImage = null;
+
+function message(text) {
+  $("msg").textContent = text;
+}
+
+async function init() {
+  if (!window.NEWS_CONFIG ||
+      !NEWS_CONFIG.supabaseUrl ||
+      !NEWS_CONFIG.supabaseAnonKey ||
+      !NEWS_CONFIG.supabaseUrl.startsWith("https://") ||
+      !NEWS_CONFIG.supabaseAnonKey.startsWith("sb_publishable_")) {
+    $("login").textContent = "Supabase configuration পরীক্ষা করুন।";
+    return;
+  }
+
+  db = window.supabase.createClient(
+    NEWS_CONFIG.supabaseUrl,
+    NEWS_CONFIG.supabaseAnonKey
+  );
+
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    message(error.message);
+    return;
+  }
+
+  if (data.session) {
+    await start(data.session.user);
+  }
+}
+
+async function start(u) {
+  user = u;
+
+  const { data: p, error } = await db
+    .from("profiles")
+    .select("role,full_name")
+    .eq("user_id", u.id)
+    .single();
+
+  if (error || !p) {
+    message("Profile/role পাওয়া যায়নি।");
+    return;
+  }
+
+  role = p.role;
+
+  $("login").hidden = true;
+  $("panel").hidden = false;
+  $("identity").textContent =
+    (p.full_name || u.email) + " — " + role;
+
+  if (!["owner","admin","editor"].includes(role)) {
+    $("status").value = "draft";
+    $("status").disabled = true;
+    $("image").disabled = true;
+    message("আপনি শুধু খসড়া সংবাদ জমা দিতে পারবেন।");
+  }
+
+  await loadArticles();
+}
+
+function slugify(value) {
+  return value.trim().toLowerCase()
+    .replace(/[^\u0980-\u09ff\w]+/g, "-")
+    .replace(/^-+|-+$/g, "") + "-" + Date.now();
+}
+
+async function uploadImage(file) {
+  if (!file) return currentImage;
+
+  const allowed = ["image/jpeg","image/png","image/webp"];
+
+  if (!allowed.includes(file.type)) {
+    throw new Error("শুধু JPG, PNG অথবা WEBP ছবি দিন।");
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    throw new Error("ছবির আকার 5 MB-এর বেশি হতে পারবে না।");
+  }
+
+  const ext = file.type === "image/png" ? "png" :
+              file.type === "image/webp" ? "webp" : "jpg";
+
+  const path = user.id + "/" + Date.now() + "." + ext;
+
+  const { error } = await db.storage
+    .from("news-images")
+    .upload(path, file, {
+      contentType: file.type,
+      upsert: false
+    });
+
+  if (error) throw error;
+
+  const { data } = db.storage
+    .from("news-images")
+    .getPublicUrl(path);
+
+  return data.publicUrl;
+}
+
+$("image").addEventListener("change", () => {
+  const file = $("image").files[0];
+
+  if (!file) {
+    $("preview").hidden = true;
+    return;
+  }
+
+  if (!["image/jpeg","image/png","image/webp"].includes(file.type) ||
+      file.size > 5 * 1024 * 1024) {
+    message("JPG, PNG বা WEBP ছবি দিন; সর্বোচ্চ 5 MB।");
+    $("image").value = "";
+    $("preview").hidden = true;
+    return;
+  }
+
+  $("preview").src = URL.createObjectURL(file);
+  $("preview").hidden = false;
+});
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email: $("email").value.trim(),
+    password: $("password").value
+  });
+
+  if (error) {
+    alert(error.message);
+  } else {
+    await start(data.user);
+  }
+});
+
+$("logout").addEventListener("click", async () => {
+  await db.auth.signOut();
+  location.reload();
+});
+
+$("newsForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const canEdit = ["owner","admin","editor"].includes(role);
+  const title = $("title").value.trim();
+
+  if (!title) {
+    message("সংবাদের শিরোনাম লিখুন।");
+    return;
+  }
+
+  $("saveBtn").disabled = true;
+  message("সংবাদ সংরক্ষণ হচ্ছে...");
+
+  try {
+    const file = $("image").files[0];
+    const imageUrl = await uploadImage(file);
+
+    const status = canEdit ? $("status").value : "draft";
+
+    const article = {
+      title,
+      category: $("category").value,
+      excerpt: $("excerpt").value.trim(),
+      body: $("body").value.trim(),
+      status,
+      image_url: imageUrl,
+      published_at: status === "published"
+        ? new Date().toISOString()
+        : null
+    };
+
+    let result;
+
+    if (editingId) {
+      result = await db.from("articles")
+        .update(article)
+        .eq("id", editingId);
+    } else {
+      article.slug = slugify(title);
+      article.author_id = user.id;
+
+      result = await db.from("articles").insert(article);
+    }
+
+    if (result.error) throw result.error;
+
+    message(editingId ? "সংবাদ আপডেট হয়েছে।" : "সংবাদ সংরক্ষিত হয়েছে।");
+    resetForm();
+    await loadArticles();
+
+  } catch (error) {
+    message("সমস্যা: " + error.message);
+  } finally {
+    $("saveBtn").disabled = false;
+  }
+});
+
+function resetForm() {
+  editingId = null;
+  currentImage = null;
+  $("newsForm").reset();
+  $("formHeading").textContent = "সংবাদ লিখুন";
+  $("saveBtn").textContent = "সংরক্ষণ";
+  $("cancelEdit").hidden = true;
+  $("preview").hidden = true;
+}
+
+$("cancelEdit").addEventListener("click", resetForm);
+
+async function loadArticles() {
+  const { data, error } = await db
+    .from("articles")
+    .select("id,title,status,category,excerpt,body,image_url")
+    .order("created_at", { ascending: false });
+
+  $("list").replaceChildren();
+
+  if (error) {
+    message("সংবাদ তালিকা: " + error.message);
+    return;
+  }
+
+  if (!data || !data.length) {
+    $("list").textContent = "কোনো সংবাদ নেই।";
+    return;
+  }
+
+  data.forEach(article => {
+    const item = document.createElement("div");
+    item.style.padding = "12px";
+    item.style.borderBottom = "1px solid #ccc";
+
+    const heading = document.createElement("strong");
+    heading.textContent = article.title;
+
+    const info = document.createElement("p");
+    info.textContent = article.category + " — " + article.status;
+
+    item.append(heading, info);
+
+    if (article.image_url) {
+      const img = document.createElement("img");
+      img.src = article.image_url;
+      img.alt = article.title;
+      img.style.maxWidth = "180px";
+      img.style.display = "block";
+      item.append(img);
+    }
+
+    if (["owner","admin","editor"].includes(role)) {
+      const edit = document.createElement("button");
+      edit.type = "button";
+      edit.textContent = "সম্পাদনা";
+      edit.addEventListener("click", () => editArticle(article));
+
+      const del = document.createElement("button");
+      del.type = "button";
+      del.textContent = "মুছুন";
+      del.addEventListener("click", () => deleteArticle(article.id));
+
+      item.append(edit, del);
+    }
+
+    $("list").append(item);
+  });
+}
+
+function editArticle(article) {
+  editingId = article.id;
+  currentImage = article.image_url || null;
+
+  $("title").value = article.title || "";
+  $("category").value = article.category || "মধুপুর";
+  $("excerpt").value = article.excerpt || "";
+  $("body").value = article.body || "";
+  $("status").value = article.status || "draft";
+
+  $("formHeading").textContent = "সংবাদ সম্পাদনা";
+  $("saveBtn").textContent = "আপডেট করুন";
+  $("cancelEdit").hidden = false;
+
+  if (currentImage) {
+    $("preview").src = currentImage;
+    $("preview").hidden = false;
+  } else {
+    $("preview").hidden = true;
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function deleteArticle(id) {
+  if (!confirm("এই সংবাদটি মুছে ফেলবেন?")) return;
+
+  const { error } = await db
+    .from("articles")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    message(error.message);
+  } else {
+    message("সংবাদ মুছে ফেলা হয়েছে।");
+    await loadArticles();
+  }
+}
+
+init();
+</script>
+</body>
+</html>
