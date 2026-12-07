@@ -133,29 +133,7 @@ async function loadStory() {
       }
     }
 
-    if (data.image_url) {
-      const img = document.createElement('img');
-      img.src = data.image_url;
-      img.alt = data.title;
-      img.className = 'story-image';
-      img.onerror = () => img.remove();
-      el.appendChild(img);
-    
-if (data.excerpt && data.excerpt.trim() !== data.body?.trim()) {
-  addText(el, 'p', data.excerpt, 'story-excerpt');
-}
-
-if (data.body) {
-  addText(el, 'div', data.body, 'story-body');
-}
-    
-    const link = document.createElement('a');
-    link.href = 'index.html';
-    link.textContent = '← সব সংবাদ দেখুন';
-    link.className = 'back-link';
-    el.appendChild(link);
-
-  } catch (error) {
+    ch (error) {
     console.error(error);
     showError('সংবাদ লোড করতে সমস্যা হয়েছে।');
   }
