@@ -9,22 +9,42 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <style>
-    main{max-width:850px;margin:25px auto;padding:16px;background:#fff;border-radius:10px}
-    .story-image{width:100%;height:auto;border-radius:10px;margin:15px 0}
-    .story-body{white-space:pre-wrap;line-height:1.9;font-size:18px}
-    .story-excerpt{font-weight:bold;font-size:17px}
-    .back-link{display:inline-block;margin:15px 0}
-    .muted{color:#64748b}
+    main {
+      max-width:850px;
+      margin:25px auto;
+      padding:16px;
+      background:#fff;
+      border-radius:10px;
+    }
+    .story-image {
+      width:100%;
+      height:auto;
+      border-radius:10px;
+      margin:15px 0;
+    }
+    .story-body {
+      white-space:pre-wrap;
+      line-height:1.9;
+      font-size:18px;
+    }
+    .story-excerpt {
+      font-weight:bold;
+      font-size:17px;
+    }
+    .back-link {
+      display:inline-block;
+      margin:15px 0;
+    }
+    .muted {color:#64748b}
   </style>
 </head>
 <body>
+
 <header>
   <h1><a href="index.html">মধুপুরের সকল নিউজ</a></h1>
 </header>
 
-<main id="story">
-  সংবাদ লোড হচ্ছে...
-</main>
+<main id="story">সংবাদ লোড হচ্ছে...</main>
 
 <script>
 const el = document.getElementById('story');
@@ -40,6 +60,7 @@ function addText(parent, tag, value, className) {
 function showError(message) {
   el.replaceChildren();
   addText(el, 'h2', message);
+
   const link = document.createElement('a');
   link.href = 'index.html';
   link.textContent = 'হোমপেজে ফিরে যান';
@@ -49,7 +70,8 @@ function showError(message) {
 
 async function loadStory() {
   try {
-    const slug = new URLSearchParams(location.search).get('slug');
+    const params = new URLSearchParams(location.search);
+    const slug = params.get('slug');
 
     if (!slug) {
       showError('সংবাদের ঠিকানা পাওয়া যায়নি।');
@@ -59,7 +81,7 @@ async function loadStory() {
     if (!window.NEWS_CONFIG ||
         !NEWS_CONFIG.supabaseUrl ||
         !NEWS_CONFIG.supabaseAnonKey) {
-      showError('ওয়েবসাইটের Supabase সেটিংস পরীক্ষা করুন।');
+      showError('Supabase সেটিংস পরীক্ষা করুন।');
       return;
     }
 
@@ -68,15 +90,34 @@ async function loadStory() {
       NEWS_CONFIG.supabaseAnonKey
     );
 
-    const {data, error} = await db
-      .from('articles')
-      .select('title,category,excerpt,body,image_url,published_at')
-      .eq('slug', slug)
-      .eq('status', 'published')
-      .single();
+    // বাংলা ও এনকোড করা—দুই ধরনের slug পরীক্ষা
+    const candidates = [...new Set([
+      slug,
+      encodeURIComponent(slug)
+    ])];
 
-    if (error || !data) {
-      showError('সংবাদ পাওয়া যায়নি।');
+    let data = null;
+    let lastError = null;
+
+    for (const candidate of candidates) {
+      const result = await db
+        .from('articles')
+        .select('title,category,excerpt,body,image_url,published_at')
+        .eq('slug', candidate)
+        .eq('status', 'published')
+        .maybeSingle();
+
+      if (result.data) {
+        data = result.data;
+        break;
+      }
+
+      lastError = result.error;
+    }
+
+    if (!data) {
+      console.error('Article lookup error:', lastError);
+      showError('সংবাদ পাওয়া যায়নি। অনুগ্রহ করে পরে চেষ্টা করুন।');
       return;
     }
 
@@ -115,12 +156,13 @@ async function loadStory() {
     el.appendChild(link);
 
   } catch (error) {
-    showError('সংবাদ লোড করতে সমস্যা হয়েছে। ইন্টারনেট সংযোগ পরীক্ষা করুন।');
     console.error(error);
+    showError('সংবাদ লোড করতে সমস্যা হয়েছে।');
   }
 }
 
 loadStory();
 </script>
+
 </body>
 </html>
