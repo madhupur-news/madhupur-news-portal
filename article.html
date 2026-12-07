@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="bn">
 <head>
@@ -141,14 +140,15 @@ async function loadStory() {
       img.className = 'story-image';
       img.onerror = () => img.remove();
       el.appendChild(img);
-    }
+    
+if (data.excerpt && data.excerpt.trim() !== data.body?.trim()) {
+  addText(el, 'p', data.excerpt, 'story-excerpt');
+}
 
-    if (data.excerpt) {
-      addText(el, 'p', data.excerpt, 'story-excerpt');
-    }
-
-    addText(el, 'div', data.body, 'story-body');
-
+if (data.body) {
+  addText(el, 'div', data.body, 'story-body');
+}
+    
     const link = document.createElement('a');
     link.href = 'index.html';
     link.textContent = '← সব সংবাদ দেখুন';
