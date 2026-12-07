@@ -5,11 +5,9 @@ export default async (request, context) => {
   if (!slug) {
     return new Response("সংবাদের ঠিকানা পাওয়া যায়নি", {
       status: 400
-    });
-  }
-
-  const supabaseUrl = Netlify.env.get("SUPABASE_URL");
-  const supabaseKey = Netlify.env.get("SUPABASE_ANON_KEY");
+    });}
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_ANON_KEY;
 
   if (!supabaseUrl || !supabaseKey) {
     return new Response("Supabase configuration missing", {
