@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+
   <title>সংবাদ | মধুপুরের সকল নিউজ</title>
-  
-<meta name="description" content="মধুপুর, টাঙ্গাইলসহ দেশ-বিদেশের সর্বশেষ সংবাদ। সত্যের সন্ধানে, মানুষের পাশে।">
-<meta name="robots" content="index, follow">
-<meta name="author" content="মধুপুরের সকল নিউজ">
+  <meta name="description" content="মধুপুর, টাঙ্গাইলসহ দেশ-বিদেশের সর্বশেষ সংবাদ।">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="মধুপুরের সকল নিউজ">
+
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
@@ -20,6 +21,7 @@
       background:#fff;
       border-radius:10px;
     }
+
     .story-image {
       display:block;
       width:100%;
@@ -27,6 +29,7 @@
       border-radius:10px;
       margin:15px 0;
     }
+
     .story-video {
       display:block;
       width:100%;
@@ -35,6 +38,7 @@
       border-radius:10px;
       margin:15px 0;
     }
+
     .youtube-frame {
       width:100%;
       aspect-ratio:16/9;
@@ -42,25 +46,96 @@
       border-radius:10px;
       margin:15px 0;
     }
+
     .story-body {
       white-space:pre-wrap;
       line-height:1.9;
       font-size:18px;
     }
+
     .story-excerpt {
       font-weight:bold;
       font-size:17px;
       line-height:1.8;
     }
+
+    .muted {color:#64748b}
+
     .back-link {
       display:inline-block;
       margin:15px 0;
     }
-    .muted {color:#64748b}
+
+    .social-area {
+      margin-top:30px;
+      padding:18px;
+      background:#f4f6f8;
+      border-radius:10px;
+    }
+
+    .like-button {
+      background:#16834e;
+      color:white;
+      border:0;
+      padding:12px 22px;
+      border-radius:8px;
+      font-size:17px;
+      cursor:pointer;
+    }
+
+    .like-button:disabled {
+      opacity:.65;
+      cursor:not-allowed;
+    }
+
+    .comment-form textarea {
+      width:100%;
+      min-height:100px;
+      padding:12px;
+      box-sizing:border-box;
+      border:1px solid #ccc;
+      border-radius:8px;
+      font-size:16px;
+      margin:10px 0;
+    }
+
+    .comment-form button {
+      background:#123b2b;
+      color:white;
+      border:0;
+      padding:11px 22px;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    .comment-item {
+      background:white;
+      padding:12px;
+      margin:10px 0;
+      border-radius:8px;
+      border:1px solid #e5e7eb;
+    }
+
+    .comment-item p {
+      white-space:pre-wrap;
+      line-height:1.7;
+      overflow-wrap:anywhere;
+    }
+
+    .comment-date {
+      color:#64748b;
+      font-size:13px;
+    }
+
+    #socialMessage {
+      color:#b45309;
+      font-size:14px;
+    }
   </style>
 </head>
 
 <body>
+
 <header>
   <h1><a href="index.html">মধুপুরের সকল নিউজ</a></h1>
 </header>
@@ -69,6 +144,10 @@
 
 <script>
 const el = document.getElementById('story');
+
+let db;
+let currentArticleId = null;
+let visitorId = null;
 
 function addText(parent, tag, value, className) {
   const node = document.createElement(tag);
@@ -89,6 +168,20 @@ function showError(message) {
   el.appendChild(link);
 }
 
+function getVisitorId() {
+  let id = localStorage.getItem('madhupur_news_visitor');
+
+  if (!id) {
+    id = crypto.randomUUID
+      ? crypto.randomUUID()
+      : Date.now() + '-' + Math.random().toString(36).slice(2);
+
+    localStorage.setItem('madhupur_news_visitor', id);
+  }
+
+  return id;
+}
+
 function getYouTubeId(value) {
   try {
     const url = new URL(value);
@@ -106,7 +199,7 @@ function getYouTubeId(value) {
         id = url.searchParams.get('v') || '';
       } else {
         const parts = url.pathname.split('/').filter(Boolean);
-        if (['embed', 'shorts', 'live'].includes(parts[0])) {
+        if (['embed','shorts','live'].includes(parts[0])) {
           id = parts[1] || '';
         }
       }
@@ -148,8 +241,10 @@ function showVideo(data) {
 
     const frame = document.createElement('iframe');
     frame.className = 'youtube-frame';
-    frame.src = 'https://www.youtube-nocookie.com/embed/' +
+    frame.src =
+      'https://www.youtube-nocookie.com/embed/' +
       encodeURIComponent(id);
+
     frame.title = 'YouTube ভিডিও';
     frame.allow =
       'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
@@ -158,6 +253,186 @@ function showVideo(data) {
 
     el.appendChild(frame);
   }
+}
+
+// Like এবং Comment বিভাগ
+function createSocialArea() {
+  const area = document.createElement('section');
+  area.className = 'social-area';
+
+  addText(area, 'h2', 'পাঠকের প্রতিক্রিয়া');
+
+  const likeButton = document.createElement('button');
+  likeButton.className = 'like-button';
+  likeButton.textContent = '❤️ লাইক দিন';
+  likeButton.type = 'button';
+
+  const likeCount = addText(area, 'p', 'মোট লাইক: 0');
+  area.appendChild(likeButton);
+
+  likeButton.addEventListener('click', async () => {
+    likeButton.disabled = true;
+    document.getElementById('socialMessage').textContent = '';
+
+    const { error } = await db
+      .from('article_likes')
+      .insert({
+        article_id: currentArticleId,
+        visitor_id: visitorId
+      });
+
+    if (error) {
+      if (error.code === '23505') {
+        document.getElementById('socialMessage').textContent =
+          'আপনি ইতিমধ্যে এই সংবাদে লাইক দিয়েছেন।';
+      } else {
+        document.getElementById('socialMessage').textContent =
+          'লাইক দেওয়া যায়নি। আবার চেষ্টা করুন।';
+      }
+    }
+
+    await loadLikes(likeCount, likeButton);
+  });
+
+  addText(area, 'h3', 'মন্তব্য লিখুন');
+
+  const form = document.createElement('form');
+  form.className = 'comment-form';
+
+  const textarea = document.createElement('textarea');
+  textarea.placeholder = 'আপনার মতামত লিখুন...';
+  textarea.maxLength = 1000;
+  textarea.required = true;
+
+  const submit = document.createElement('button');
+  submit.type = 'submit';
+  submit.textContent = 'মন্তব্য প্রকাশ করুন';
+
+  form.append(textarea, submit);
+  area.appendChild(form);
+
+  const message = addText(area, 'p', '', 'muted');
+  message.id = 'socialMessage';
+
+  addText(area, 'h3', 'পাঠকদের মন্তব্য');
+
+  const commentsList = document.createElement('div');
+  commentsList.id = 'commentsList';
+  commentsList.textContent = 'মন্তব্য লোড হচ্ছে...';
+  area.appendChild(commentsList);
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+
+    const comment = textarea.value.trim();
+
+    if (!comment || comment.length > 1000) {
+      message.textContent = '১ থেকে ১০০০ অক্ষরের মধ্যে মন্তব্য লিখুন।';
+      return;
+    }
+
+    submit.disabled = true;
+    message.textContent = 'মন্তব্য জমা হচ্ছে...';
+
+    try {
+      const { error } = await db
+        .from('article_comments')
+        .insert({
+          article_id: currentArticleId,
+          visitor_name: 'পাঠক',
+          comment: comment
+        });
+
+      if (error) throw error;
+
+      textarea.value = '';
+      message.textContent = 'আপনার মন্তব্য প্রকাশিত হয়েছে।';
+
+      await loadComments(commentsList);
+
+    } catch (error) {
+      console.error(error);
+      message.textContent =
+        'মন্তব্য প্রকাশ করা যায়নি। আবার চেষ্টা করুন।';
+    } finally {
+      submit.disabled = false;
+    }
+  });
+
+  return area;
+}
+
+async function loadLikes(countElement, button) {
+  const { count, error } = await db
+    .from('article_likes')
+    .select('id', { count: 'exact', head: true })
+    .eq('article_id', currentArticleId);
+
+  if (error) {
+    countElement.textContent = 'লাইক সংখ্যা লোড হয়নি।';
+    return;
+  }
+
+  countElement.textContent = 'মোট লাইক: ' + (count || 0);
+
+  const { data } = await db
+    .from('article_likes')
+    .select('id')
+    .eq('article_id', currentArticleId)
+    .eq('visitor_id', visitorId)
+    .limit(1);
+
+  if (data && data.length > 0) {
+    button.textContent = '❤️ আপনি লাইক দিয়েছেন';
+    button.disabled = true;
+  } else {
+    button.textContent = '❤️ লাইক দিন';
+    button.disabled = false;
+  }
+}
+
+async function loadComments(container) {
+  const { data, error } = await db
+    .from('article_comments')
+    .select('id,visitor_name,comment,created_at')
+    .eq('article_id', currentArticleId)
+    .order('created_at', { ascending: false })
+    .limit(100);
+
+  container.replaceChildren();
+
+  if (error) {
+    addText(container, 'p', 'মন্তব্য লোড করা যায়নি।');
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    addText(container, 'p', 'এখনো কোনো মন্তব্য নেই।');
+    return;
+  }
+
+  data.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'comment-item';
+
+    addText(card, 'strong', item.visitor_name || 'পাঠক');
+    addText(card, 'p', item.comment);
+
+    if (item.created_at) {
+      const date = new Date(item.created_at);
+
+      if (!isNaN(date.getTime())) {
+        addText(
+          card,
+          'small',
+          date.toLocaleString('bn-BD'),
+          'comment-date'
+        );
+      }
+    }
+
+    container.appendChild(card);
+  });
 }
 
 async function loadStory() {
@@ -176,10 +451,12 @@ async function loadStory() {
       return;
     }
 
-    const db = window.supabase.createClient(
+    db = window.supabase.createClient(
       NEWS_CONFIG.supabaseUrl,
       NEWS_CONFIG.supabaseAnonKey
     );
+
+    visitorId = getVisitorId();
 
     const candidates = [...new Set([
       slug,
@@ -192,7 +469,7 @@ async function loadStory() {
     for (const candidate of candidates) {
       const result = await db
         .from('articles')
-        .select('title,category,excerpt,body,image_url,published_at,video_url,video_type')
+        .select('id,title,category,excerpt,body,image_url,published_at,video_url,video_type')
         .eq('slug', candidate)
         .eq('status', 'published')
         .maybeSingle();
@@ -211,49 +488,48 @@ async function loadStory() {
       return;
     }
 
+    currentArticleId = data.id;
+
     document.title = data.title + ' | মধুপুরের সকল নিউজ';
     el.replaceChildren();
-    
-const seoDescription = (
-  data.excerpt || data.body || data.title
-).replace(/\s+/g, ' ').slice(0, 160);
 
-function setMeta(name, content, property = false) {
-  const selector = property
-    ? `meta[property="${name}"]`
-    : `meta[name="${name}"]`;
+    const seoDescription = (
+      data.excerpt || data.body || data.title
+    ).replace(/\s+/g, ' ').slice(0, 160);
 
-  let tag = document.head.querySelector(selector);
+    function setMeta(name, content, property = false) {
+      const selector = property
+        ? `meta[property="${name}"]`
+        : `meta[name="${name}"]`;
 
-  if (!tag) {
-    tag = document.createElement('meta');
-    if (property) {
-      tag.setAttribute('property', name);
-    } else {
-      tag.setAttribute('name', name);
+      let tag = document.head.querySelector(selector);
+
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute(property ? 'property' : 'name', name);
+        document.head.appendChild(tag);
+      }
+
+      tag.setAttribute('content', content || '');
     }
-    document.head.appendChild(tag);
-  }
 
-  tag.setAttribute('content', content || '');
-}
-
-setMeta('description', seoDescription);
-setMeta('og:title', document.title, true);
-setMeta('og:description', seoDescription, true);
-setMeta('og:image', data.image_url || '', true);
-setMeta('og:type', 'article', true);
-setMeta('og:url', location.href, true);
-setMeta('twitter:card', 'summary_large_image');
-setMeta('twitter:title', document.title);
-setMeta('twitter:description', seoDescription);
-setMeta('twitter:image', data.image_url || '');
+    setMeta('description', seoDescription);
+    setMeta('og:title', document.title, true);
+    setMeta('og:description', seoDescription, true);
+    setMeta('og:image', data.image_url || '', true);
+    setMeta('og:type', 'article', true);
+    setMeta('og:url', location.href, true);
+    setMeta('twitter:card', 'summary_large_image');
+    setMeta('twitter:title', document.title);
+    setMeta('twitter:description', seoDescription);
+    setMeta('twitter:image', data.image_url || '');
 
     addText(el, 'p', data.category, 'muted');
     addText(el, 'h1', data.title);
 
     if (data.published_at) {
       const date = new Date(data.published_at);
+
       if (!isNaN(date.getTime())) {
         addText(
           el,
@@ -285,6 +561,19 @@ setMeta('twitter:image', data.image_url || '');
     if (body) {
       addText(el, 'div', body, 'story-body');
     }
+
+    // Like এবং Comment যুক্ত করা
+    const socialArea = createSocialArea();
+    el.appendChild(socialArea);
+
+    const likeButton = socialArea.querySelector('.like-button');
+    const likeCount = socialArea.querySelector('p');
+
+    await loadLikes(likeCount, likeButton);
+
+    await loadComments(
+      socialArea.querySelector('#commentsList')
+    );
 
     const link = document.createElement('a');
     link.href = 'index.html';
