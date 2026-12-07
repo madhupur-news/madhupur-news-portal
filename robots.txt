@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://madhupur-news-portal.pages.dev/sitemap.xml
