@@ -1,11 +1,147 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>মধুপুরের সকল নিউজ</title><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script></head><body>
-<header><h1>মধুপুরের সকল নিউজ</h1><p>সত্যের সন্ধানে, মানুষের পাশে</p><nav><a href="index.html">হোম</a> · <a href="admin.html">অ্যাডমিন</a></nav></header>
-<main><div class="ad">বিজ্ঞাপনের স্থান</div><h2>সর্বশেষ সংবাদ</h2><div id="news">সংবাদ লোড হচ্ছে...</div><div class="ad">বিজ্ঞাপনের স্থান</div><h3>যোগাযোগ</h3><p>YOUR_EMAIL@example.com</p></main><footer>© <span id="year"></span> মধুপুরের সকল নিউজ · মধুপুর, টাঙ্গাইল</footer>
+
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>মধুপুরের সকল নিউজ</title>
+  <meta name="description" content="মধুপুর, টাঙ্গাইলসহ দেশ-বিদেশের সর্বশেষ সংবাদ। সত্যের সন্ধানে, মানুষের পাশে।">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <style>
+    body{margin:0;background:#f4f6f8;color:#17212b;font-family:system-ui,sans-serif}
+    header{background:#123b2b;color:#fff;padding:22px 15px;text-align:center}
+    header h1{margin:0 0 8px;font-size:27px}
+    header p{margin:5px}
+    nav{margin-top:12px}
+    nav a{color:#fff;text-decoration:none;margin:0 8px}
+    main{max-width:1050px;margin:20px auto;padding:0 14px}
+    h2{border-left:5px solid #16834e;padding-left:10px}
+    #news{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+    article{background:#fff;border-radius:10px;padding:13px;box-shadow:0 2px 9px #00000012}
+    article img{width:100%;height:180px;object-fit:cover;border-radius:8px}
+    article h3{line-height:1.5}
+    article a{color:#123b2b;text-decoration:none}
+    article a:hover{text-decoration:underline}
+    article p{line-height:1.7}
+    small{color:#64748b}
+    .ad{background:#e8edf0;text-align:center;padding:22px;margin:18px 0;color:#64748b;border-radius:8px}
+    footer{text-align:center;background:#123b2b;color:white;padding:18px;margin-top:30px}
+    .message{background:#fff;padding:20px;border-radius:8px}
+  </style>
+</head>
+<body>
+<header>
+  <h1>মধুপুরের সকল নিউজ</h1>
+  <p>সত্যের সন্ধানে, মানুষের পাশে</p>
+  <nav>
+    <a href="index.html">হোম</a> ·
+    <a href="admin.html">অ্যাডমিন</a>
+  </nav>
+</header>
+
+<main>
+  <div class="ad">বিজ্ঞাপনের স্থান</div>
+  <h2>সর্বশেষ সংবাদ</h2>
+  <div id="news"><p class="message">সংবাদ লোড হচ্ছে...</p></div>
+  <div class="ad">বিজ্ঞাপনের স্থান</div>
+  <h3>যোগাযোগ</h3>
+  <p>ইমেইল: এখানে আপনার যোগাযোগের ইমেইল বসান</p>
+</main>
+
+<footer>
+  © <span id="year"></span> মধুপুরের সকল নিউজ · মধুপুর, টাঙ্গাইল
+</footer>
+
 <script>
-document.getElementById('year').textContent=new Date().getFullYear();
-(async()=>{const el=document.getElementById('news');if(!NEWS_CONFIG.supabaseUrl.startsWith('http')){el.textContent='README.md অনুসারে Supabase সেটআপ করুন।';return}
-const db=supabase.createClient(NEWS_CONFIG.supabaseUrl,NEWS_CONFIG.supabaseAnonKey);
-const {data,error}=await db.from('articles').select('title,slug,category,excerpt,image_url,published_at').eq('status','published').order('published_at',{ascending:false});
-if(error){el.textContent='সংবাদ লোড হয়নি। Supabase configuration পরীক্ষা করুন।';return}
-el.innerHTML=data.length?data.map(n=>`<article>${n.image_url?`<img src="${n.image_url}" alt="">`:''}<small>${n.category} · ${new Date(n.published_at).toLocaleDateString('bn-BD')}</small><h3><a href="article.html?slug=${encodeURIComponent(n.slug)}">${n.title}</a></h3><p>${n.excerpt||''}</p></article>`).join(''):'এখনো কোনো সংবাদ প্রকাশিত হয়নি।';})();
-</script></body></html>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+function addText(parent, tag, value, className) {
+  const node = document.createElement(tag);
+  node.textContent = value || '';
+  if (className) node.className = className;
+  parent.appendChild(node);
+  return node;
+}
+
+async function loadNews() {
+  const el = document.getElementById('news');
+
+  try {
+    if (!window.NEWS_CONFIG ||
+        !NEWS_CONFIG.supabaseUrl ||
+        !NEWS_CONFIG.supabaseAnonKey) {
+      el.textContent = 'Supabase configuration পরীক্ষা করুন।';
+      return;
+    }
+
+    const db = window.supabase.createClient(
+      NEWS_CONFIG.supabaseUrl,
+      NEWS_CONFIG.supabaseAnonKey
+    );
+
+    const {data, error} = await db
+      .from('articles')
+      .select('title,slug,category,excerpt,image_url,published_at')
+      .eq('status', 'published')
+      .order('published_at', {ascending:false});
+
+    if (error) {
+      el.textContent = 'সংবাদ লোড হয়নি। Supabase সেটিংস পরীক্ষা করুন।';
+      console.error(error);
+      return;
+    }
+
+    el.replaceChildren();
+
+    if (!data || data.length === 0) {
+      addText(el, 'p', 'এখনো কোনো সংবাদ প্রকাশিত হয়নি।', 'message');
+      return;
+    }
+
+    data.forEach(news => {
+      const card = document.createElement('article');
+
+      if (news.image_url) {
+        const img = document.createElement('img');
+        img.src = news.image_url;
+        img.alt = news.title || 'সংবাদের ছবি';
+        img.loading = 'lazy';
+        img.onerror = () => img.remove();
+        card.appendChild(img);
+      }
+
+      let dateText = '';
+      if (news.published_at) {
+        const date = new Date(news.published_at);
+        if (!isNaN(date.getTime())) {
+          dateText = date.toLocaleDateString('bn-BD');
+        }
+      }
+
+      addText(card, 'small',
+        (news.category || 'সংবাদ') + (dateText ? ' · ' + dateText : '')
+      );
+
+      const heading = document.createElement('h3');
+      const link = document.createElement('a');
+      link.href = 'article.html?slug=' + encodeURIComponent(news.slug);
+      link.textContent = news.title;
+      heading.appendChild(link);
+      card.appendChild(heading);
+
+      addText(card, 'p', news.excerpt || '');
+      el.appendChild(card);
+    });
+
+  } catch (error) {
+    el.textContent = 'সংবাদ লোড করতে সমস্যা হয়েছে। ইন্টারনেট পরীক্ষা করুন।';
+    console.error(error);
+  }
+}
+
+loadNews();
+</script>
+</body>
+</html>
