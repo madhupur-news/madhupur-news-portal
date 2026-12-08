@@ -706,9 +706,12 @@ document.querySelectorAll('#category-menu .category-btn')
     });
   });
     async function loadNews() {
-      const newsElement = document.getElementById('news');
-      const videoElement = document.getElementById('video-news');
+
+newsElement.replaceChildren();
+videoElement.replaceChildren();
+
 allNews = data || [];
+      
       try {
         if (
           !window.NEWS_CONFIG ||
