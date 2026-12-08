@@ -1008,7 +1008,7 @@ if (!data || data.length === 0) {
     
     // News Search Function
     function searchNews() {
-      const input = document.getElementById('news-search');
+      const input = য়>6<<document.getElementById('news-search');
       const keyword = input.value.trim().toLowerCase();
       const newsElement = document.getElementById('news');
 
@@ -1054,20 +1054,63 @@ if (!data || data.length === 0) {
 
     document.getElementById('news-search').addEventListener(
       'keydown',
-      // Live News Search
-document.getElementById('news-search').addEventListener(
-  'input',
-  function() {
+      // News Search Function
+function searchNews() {
+  const input = document.getElementById('news-search');
+  const keyword = input.value.trim().toLowerCase();
+  const newsElement = document.getElementById('news');
+
+  const filtered = keyword
+    ? allNews.filter(news => {
+        const searchableText = [
+          news.title,
+          news.category,
+          news.excerpt
+        ].join(' ').toLowerCase();
+
+        return searchableText.includes(keyword);
+      })
+    : allNews;
+
+  newsElement.replaceChildren();
+
+  if (filtered.length === 0) {
+    addText(
+      newsElement,
+      'p',
+      'দুঃখিত! কোনো সংবাদ পাওয়া যায়নি।',
+      'message'
+    );
+  } else {
+    filtered.forEach(news => {
+      newsElement.appendChild(createNewsCard(news));
+    });
+  }
+}
+
+// Search Button
+document.getElementById('search-btn').addEventListener('click', searchNews);
+
+// Enter Key
+document.getElementById('news-search').addEventListener('keydown', function(event) {
+  if (event.key === 'Enter') {
     searchNews();
   }
-);
-      function(event) {
-        if (event.key === 'Enter') {
-          searchNews();
-        }
-      }
-    );
+});
 
+// Live Search
+    // Clear Search
+document.getElementById('clear-search').addEventListener('click', function() {
+  document.getElementById('news-search').value = '';
+  showNewsByCategory('সব সংবাদ');
+});
+document.getElementById('news-search').addEventListener('input', searchNews);
+
+// Clear Search
+document.getElementById('clear-search').addEventListener('click', function() {
+  document.getElementById('news-search').value = '';
+  showNewsByCategory('সব সংবাদ');
+});
     document.getElementById('clear-search').addEventListener(
       'click',
       function() {
