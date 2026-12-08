@@ -1,162 +1,249 @@
 <!doctype html>
 <html lang="bn">
 <head>
-  <meta name="google-site-verification" content="z53CG20HfI12-myjObpEPT4pEdj98Nwr1k-mo3Abxx4" />
   <meta charset="utf-8">
-  <meta name="google-site-verification" content="ah-ly9jxfHBdYNkLngsqJATcJJps4ygOsVCwoGQGAdY">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>মধুপুরের সকল নিউজ</title>
-  <meta name="description" content="মধুপুর, টাঙ্গাইলসহ দেশ-বিদেশের সর্বশেষ সংবাদ।">
+  <meta name="google-site-verification" content="z53CG20HfI12-myjObpEPT4pEdj98Nwr1k-mo3Abxx4">
+  <meta name="google-site-verification" content="ah-ly9jxfHBdYNkLngsqJATcJJps4ygOsVCwoGQGAdY">
+  <title>মধুপুরের সকল নিউজ | সত্যের সন্ধানে</title>
+  <meta name="description" content="মধুপুর, টাঙ্গাইলসহ দেশ-বিদেশের সর্বশেষ সংবাদ। সত্যের সন্ধানে, মানুষের পাশে।">
+  <meta name="theme-color" content="#075b3b">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
 
   <style>
-    body{margin:0;background:#f4f6f8;color:#17212b;font-family:system-ui,sans-serif}
-    header{background:#123b2b;color:white;padding:22px 15px;text-align:center}
-    header h1{margin:0 0 8px;font-size:27px}
-    nav{margin-top:12px}
-    nav a{color:white;text-decoration:none;margin:0 8px}
-    main{max-width:1050px;margin:20px auto;padding:0 14px}
-    h2{border-left:5px solid #16834e;padding-left:10px}
-    #news{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-    article{background:white;border-radius:10px;padding:13px;box-shadow:0 2px 9px #00000012;overflow:hidden}
-    article img,article video{width:100%;max-height:300px;object-fit:cover;border-radius:8px}
-    article h3{line-height:1.6}
-    article a{color:#123b2b;text-decoration:none}
-    article p{line-height:1.7}
-    small{color:#64748b}
-    .ad{background:#e8edf0;text-align:center;padding:22px;margin:18px 0;color:#64748b;border-radius:8px}
-    footer{text-align:center;background:#123b2b;color:white;padding:18px;margin-top:30px}
-    .message{background:white;padding:20px;border-radius:8px}
-    .video-label{color:#16834e;font-weight:bold;margin:8px 0}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f3f6f4;color:#17251f;font-family:system-ui,"Noto Sans Bengali",sans-serif}
+    a{text-decoration:none}
+    .topbar{background:#073d2b;color:#fff;padding:7px 15px;font-size:13px}
+    .topbar-inner{max-width:1150px;margin:auto;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .brand{background:#087345;color:white;padding:20px 15px}
+    .brand-inner{max-width:1150px;margin:auto;display:flex;align-items:center;gap:15px}
+    .logo{width:62px;height:62px;border-radius:15px;background:white;color:#087345;display:grid;place-items:center;font-size:28px;font-weight:900;flex-shrink:0;border-bottom:5px solid #e5a900}
+    .brand h1{font-size:clamp(23px,4vw,34px);margin:0;font-weight:850}
+    .brand p{margin:5px 0 0;color:#e4f8eb;font-size:14px}
+    nav{background:#fff;border-bottom:1px solid #dce8e0;position:sticky;top:0;z-index:10}
+    .nav-inner{max-width:1150px;margin:auto;display:flex;gap:22px;overflow-x:auto;padding:14px 15px;white-space:nowrap}
+    nav a{color:#174b35;font-weight:700;font-size:14px}
+    nav a:hover{color:#e13b32}
+    .breaking{background:#fff;border-bottom:1px solid #eee;display:flex;align-items:center;overflow:hidden}
+    .breaking strong{background:#d92e2e;color:#fff;padding:12px 15px;white-space:nowrap;font-size:14px}
+    .breaking span{padding:10px 14px;font-size:14px;color:#344b3e}
+    main{max-width:1150px;margin:22px auto;padding:0 15px}
+    .ad{background:#e9efeb;border:1px dashed #bdcfc3;text-align:center;padding:17px;margin:18px 0;color:#718278;border-radius:9px;font-size:13px}
+    .section-title{display:flex;align-items:center;gap:10px;margin:24px 0 16px}
+    .section-title:before{content:"";width:5px;height:27px;background:#e23b32;border-radius:5px}
+    .section-title h2{font-size:22px;margin:0;color:#164d34}
+    #news{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:19px}
+    article{background:#fff;border:1px solid #e7eee9;border-radius:13px;overflow:hidden;box-shadow:0 4px 15px #153b2410;transition:transform .2s}
+    article:hover{transform:translateY(-3px)}
+    article img,article video{display:block;width:100%;height:205px;object-fit:cover;background:#e8eee9}
+    .card-body{padding:15px}
+    article h3{font-size:18px;line-height:1.65;margin:10px 0;color:#173f2c}
+    article h3 a{color:inherit}
+    article h3 a:hover{color:#d52e2e}
+    article p{line-height:1.8;color:#58675e;font-size:14px;margin:8px 0}
+    article small{color:#16804e;font-weight:700;font-size:12px}
+    .video-label{color:#d42c2c!important;font-weight:bold}
+    .message{background:white;padding:22px;border-radius:10px;text-align:center;color:#627268;grid-column:1/-1}
+    .contact{background:#fff;padding:22px;border-radius:12px;border:1px solid #e4ece6;line-height:1.9}
+    .contact h2{color:#087345;margin-top:0}
+    footer{background:#073d2b;color:white;padding:27px 15px;text-align:center;margin-top:35px}
+    footer p{margin:7px 0;color:#d8ebe0;font-size:14px}
+    .footer-name{font-size:21px;font-weight:800}
+    @media(max-width:600px){
+      .brand{padding:17px 12px}
+      .logo{width:52px;height:52px;font-size:23px}
+      .nav-inner{gap:18px}
+      main{margin-top:14px}
+      article img,article video{height:190px}
+      .section-title h2{font-size:20px}
+    }
   </style>
 </head>
 
 <body>
-<header>
-  <h1>মধুপুরের সকল নিউজ</h1>
-  <p>সত্যের সন্ধানে, মানুষের পাশে</p>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>মধুপুর, টাঙ্গাইল</span>
+      <span id="today"></span>
+    </div>
+  </div>
+
+  <header class="brand">
+    <div class="brand-inner">
+      <div class="logo" aria-label="মধুপুরের সকল নিউজ লোগো">ম</div>
+      <div>
+        <h1>মধুপুরের সকল নিউজ</h1>
+        <p>সত্যের সন্ধানে, মানুষের পাশে</p>
+      </div>
+    </div>
+  </header>
+
   <nav>
-    <a href="index.html">হোম</a> ·
-    <a href="admin.html">অ্যাডমিন</a>
+    <div class="nav-inner">
+      <a href="index.html">⌂ হোম</a>
+      <a href="#news-section">সর্বশেষ সংবাদ</a>
+      <a href="#video-section">ভিডিও সংবাদ</a>
+      <a href="#contact">যোগাযোগ</a>
+      <a href="admin.html">অ্যাডমিন</a>
+    </div>
   </nav>
-</header>
 
-<main>
-  <div class="ad">বিজ্ঞাপনের স্থান</div>
-  <h2>সর্বশেষ সংবাদ</h2>
-  <div id="news"><p class="message">সংবাদ লোড হচ্ছে...</p></div>
-  <div class="ad">বিজ্ঞাপনের স্থান</div>
-  <h3>যোগাযোগ</h3>
-  <p>ইমেইল: এখানে আপনার যোগাযোগের ইমেইল বসান</p>
-</main>
+  <div class="breaking">
+    <strong>ব্রেকিং নিউজ</strong>
+    <span>মধুপুরসহ দেশ-বিদেশের সর্বশেষ সংবাদ জানতে আমাদের সঙ্গেই থাকুন।</span>
+  </div>
 
-<footer>
-  © <span id="year"></span> মধুপুরের সকল নিউজ · মধুপুর, টাঙ্গাইল
-</footer>
+  <main>
+    <div class="ad">বিজ্ঞাপনের স্থান</div>
 
-<script>
-document.getElementById('year').textContent = new Date().getFullYear();
+    <section id="news-section">
+      <div class="section-title">
+        <h2>সর্বশেষ সংবাদ</h2>
+      </div>
+      <div id="news">
+        <p class="message">সংবাদ লোড হচ্ছে...</p>
+      </div>
+    </section>
 
-function addText(parent, tag, value, className) {
-  const node = document.createElement(tag);
-  node.textContent = value || '';
-  if(className) node.className = className;
-  parent.appendChild(node);
-  return node;
-}
+    <div class="ad">বিজ্ঞাপনের স্থান</div>
 
-async function loadNews() {
-  const el = document.getElementById('news');
+    <section id="video-section">
+      <div class="section-title">
+        <h2>ভিডিও সংবাদ</h2>
+      </div>
+      <p class="contact">আমাদের ভিডিও সংবাদ দেখতে সর্বশেষ সংবাদ বিভাগের ভিডিও চিহ্নিত প্রতিবেদনগুলো দেখুন।</p>
+    </section>
 
-  try {
-    if(!window.NEWS_CONFIG ||
-       !NEWS_CONFIG.supabaseUrl ||
-       !NEWS_CONFIG.supabaseAnonKey) {
-      el.textContent = 'Supabase configuration পরীক্ষা করুন।';
-      return;
+    <section id="contact">
+      <div class="section-title">
+        <h2>যোগাযোগ</h2>
+      </div>
+      <div class="contact">
+        <h2>মধুপুরের সকল নিউজ</h2>
+        <p>সত্য ও নির্ভরযোগ্য সংবাদ প্রকাশে আমরা প্রতিশ্রুতিবদ্ধ।</p>
+        <p>এলাকা: মধুপুর, টাঙ্গাইল, বাংলাদেশ</p>
+        <p>ইমেইল: এখানে আপনার যোগাযোগের ইমেইল বসান</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-name">মধুপুরের সকল নিউজ</div>
+    <p>সত্যের সন্ধানে, মানুষের পাশে</p>
+    <p>© <span id="year"></span> সর্বস্বত্ব সংরক্ষিত।</p>
+    <p>মধুপুর, টাঙ্গাইল, বাংলাদেশ</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('today').textContent =
+      new Date().toLocaleDateString('bn-BD',{
+        weekday:'long',year:'numeric',month:'long',day:'numeric'
+      });
+
+    function addText(parent,tag,value,className){
+      const node=document.createElement(tag);
+      node.textContent=value||'';
+      if(className)node.className=className;
+      parent.appendChild(node);
+      return node;
     }
 
-    const db = window.supabase.createClient(
-      NEWS_CONFIG.supabaseUrl,
-      NEWS_CONFIG.supabaseAnonKey
-    );
-
-    const {data,error} = await db
-      .from('articles')
-      .select('title,slug,category,excerpt,image_url,video_url,published_at')
-      .eq('status','published')
-      .order('published_at',{ascending:false});
-
-    if(error) {
-      el.textContent = 'সংবাদ লোড হয়নি। Supabase সেটিংস পরীক্ষা করুন।';
-      console.error(error);
-      return;
-    }
-
-    el.replaceChildren();
-
-    if(!data || data.length === 0) {
-      addText(el,'p','এখনো কোনো সংবাদ প্রকাশিত হয়নি।','message');
-      return;
-    }
-
-    data.forEach(news => {
-      const card = document.createElement('article');
-
-      if(news.video_url) {
-        const video = document.createElement('video');
-        video.src = news.video_url;
-        video.controls = true;
-        video.preload = 'metadata';
-        video.playsInline = true;
-        video.style.width = '100%';
-        card.appendChild(video);
-        addText(card,'p','▶ ভিডিও সংবাদ','video-label');
-      } else if(news.image_url) {
-        const img = document.createElement('img');
-        img.src = news.image_url;
-        img.alt = news.title || 'সংবাদের ছবি';
-        img.loading = 'lazy';
-        img.onerror = () => img.remove();
-        card.appendChild(img);
-      }
-
-      let dateText = '';
-      if(news.published_at) {
-        const date = new Date(news.published_at);
-        if(!isNaN(date.getTime())) {
-          dateText = date.toLocaleDateString('bn-BD');
+    async function loadNews(){
+      const el=document.getElementById('news');
+      try{
+        if(!window.NEWS_CONFIG||
+           !NEWS_CONFIG.supabaseUrl||
+           !NEWS_CONFIG.supabaseAnonKey){
+          el.textContent='Supabase configuration পরীক্ষা করুন।';
+          return;
         }
+
+        const db=window.supabase.createClient(
+          NEWS_CONFIG.supabaseUrl,
+          NEWS_CONFIG.supabaseAnonKey
+        );
+
+        const {data,error}=await db
+          .from('articles')
+          .select('title,slug,category,excerpt,image_url,video_url,published_at')
+          .eq('status','published')
+          .order('published_at',{ascending:false});
+
+        if(error){
+          el.textContent='সংবাদ লোড হয়নি। Supabase সেটিংস পরীক্ষা করুন।';
+          console.error(error);
+          return;
+        }
+
+        el.replaceChildren();
+
+        if(!data||data.length===0){
+          addText(el,'p','এখনো কোনো সংবাদ প্রকাশিত হয়নি।','message');
+          return;
+        }
+
+        data.forEach(news=>{
+          const card=document.createElement('article');
+
+          let media=null;
+          if(news.video_url){
+            media=document.createElement('video');
+            media.src=news.video_url;
+            media.controls=true;
+            media.preload='metadata';
+            media.playsInline=true;
+          }else if(news.image_url){
+            media=document.createElement('img');
+            media.src=news.image_url;
+            media.alt=news.title||'সংবাদের ছবি';
+            media.loading='lazy';
+            media.onerror=()=>media.remove();
+          }
+
+          if(media)card.appendChild(media);
+
+          const body=document.createElement('div');
+          body.className='card-body';
+
+          let dateText='';
+          if(news.published_at){
+            const date=new Date(news.published_at);
+            if(!isNaN(date.getTime())){
+              dateText=date.toLocaleDateString('bn-BD');
+            }
+          }
+
+          addText(body,'small',
+            (news.category||'সংবাদ')+
+            (dateText?' · '+dateText:'')
+          );
+
+          if(news.video_url){
+            addText(body,'p','▶ ভিডিও সংবাদ','video-label');
+          }
+
+          const heading=document.createElement('h3');
+          const link=document.createElement('a');
+          link.href='article.html?slug='+encodeURIComponent(news.slug||'');
+          link.textContent=news.title||'শিরোনাম নেই';
+          heading.appendChild(link);
+          body.appendChild(heading);
+
+          addText(body,'p',news.excerpt||'');
+          card.appendChild(body);
+          el.appendChild(card);
+        });
+      }catch(error){
+        el.textContent='সংবাদ লোড করতে সমস্যা হয়েছে।';
+        console.error(error);
       }
+    }
 
-      addText(card,'small',
-        (news.category || 'সংবাদ') +
-        (dateText ? ' · ' + dateText : '')
-      );
-
-      const heading = document.createElement('h3');
-      const link = document.createElement('a');
-
-      link.href = 'article.html?slug=' +
-        encodeURIComponent(news.slug || '');
-
-      link.textContent = news.title || 'শিরোনাম নেই';
-      heading.appendChild(link);
-      card.appendChild(heading);
-
-      addText(card,'p',news.excerpt || '');
-      el.appendChild(card);
-    });
-
-  } catch(error) {
-    el.textContent = 'সংবাদ লোড করতে সমস্যা হয়েছে।';
-    console.error(error);
-  }
-}
-
-loadNews();
-</script>
+    loadNews();
+  </script>
 </body>
 </html>
