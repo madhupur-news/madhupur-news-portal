@@ -696,18 +696,22 @@ function showNewsByCategory(category) {
 }
 
 document.querySelectorAll('#category-menu .category-btn')
+
+document.querySelectorAll('#category-menu .category-btn')
   .forEach(button => {
     button.addEventListener('click', () => {
       document.querySelectorAll('#category-menu .category-btn')
         .forEach(item => item.classList.remove('active'));
 
       button.classList.add('active');
-showNewsByCategory(button.dataset.category);
+      showNewsByCategory(button.dataset.category);
 
-document.getElementById('news-section').scrollIntoView({
-  behavior: 'smooth',
-  block: 'start'
-});
+      document.getElementById('news-section').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    });
+  });
 async function loadNews() {
   const newsElement = document.getElementById('news');
   const videoElement = document.getElementById('video-news');
