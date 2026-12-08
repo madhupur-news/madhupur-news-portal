@@ -452,6 +452,98 @@
   color: #fff;
   border-color: #087345;
 }
+
+/* Modern News Card Design */
+#news article,
+#video-news article {
+  background: #ffffff;
+  border: 1px solid #e2eee5;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(7, 91, 59, 0.09);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#news article:hover,
+#video-news article:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(7, 91, 59, 0.16);
+}
+
+#news article img,
+#news article video,
+#video-news article img,
+#video-news article video {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  background: #eaf2ec;
+}
+
+#news .card-body,
+#video-news .card-body {
+  padding: 19px;
+}
+
+#news article small,
+#video-news article small {
+  display: inline-block;
+  background: #e8f6ed;
+  color: #087345;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+#news article h3,
+#video-news article h3 {
+  font-size: 19px;
+  line-height: 1.65;
+  font-weight: 900;
+  margin: 12px 0;
+  color: #173f2c;
+}
+
+#news article p,
+#video-news article p {
+  color: #65746a;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+#news .read-more,
+#video-news .read-more {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 9px 17px;
+  border-radius: 25px;
+  background: #087345;
+  color: #ffffff;
+  font-weight: 800;
+  transition: background 0.2s ease;
+}
+
+#news .read-more:hover,
+#video-news .read-more:hover {
+  background: #06452f;
+}
+
+@media (max-width: 560px) {
+  #news article img,
+  #news article video,
+  #video-news article img,
+  #video-news article video {
+    height: 210px;
+  }
+
+  #news .card-body,
+  #video-news .card-body {
+    padding: 16px;
+  }
+}
+
   </style>
 </head>
 
