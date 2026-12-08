@@ -709,8 +709,18 @@
       }
 
       if (media) {
-        card.appendChild(media);
-      }
+  if (news.image_url && !news.video_url) {
+    const imageLink = document.createElement('a');
+
+    imageLink.href = 'article.html?slug=' +
+      encodeURIComponent(news.slug || '');
+
+    imageLink.appendChild(media);
+    card.appendChild(imageLink);
+  } else {
+    card.appendChild(media);
+  }
+}
 
       const body = document.createElement('div');
       body.className = 'card-body';
@@ -804,6 +814,7 @@ document.querySelectorAll('#category-menu .category-btn')
       });
     });
   });
+   });
 async function loadNews() {
   const newsElement = document.getElementById('news');
   const videoElement = document.getElementById('video-news');
