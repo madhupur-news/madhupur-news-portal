@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="bn">
 <head>
@@ -7,7 +8,7 @@
   <meta name="google-site-verification" content="z53CG20HfI12-myjObpEPT4pEdj98Nwr1k-mo3Abxx4">
   <meta name="google-site-verification" content="ah-ly9jxfHBdYNkLngsqJATcJJps4ygOsVCwoGQGAdY">
 
-  <title>মধুপুরের সকল নিউজ | সত্যের সন্ধানে</title>
+  <title>মধুপুরের সকল নিউজ | সত্যের সন্ধানে, মানুষের পাশে</title>
   <meta name="description" content="মধুপুর, টাঙ্গাইলসহ দেশ-বিদেশের সর্বশেষ সংবাদ। সত্যের সন্ধানে, মানুষের পাশে।">
   <meta name="theme-color" content="#075b3b">
 
@@ -16,290 +17,316 @@
   <script src="config.js"></script>
 
   <style>
-    * {
-      box-sizing: border-box;
+    *{box-sizing:border-box}
+
+    html{
+      scroll-behavior:smooth;
+      scroll-padding-top:75px
     }
 
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 65px;
+    body{
+      margin:0;
+      background:#f4f7f5;
+      color:#192a21;
+      font-family:system-ui,"Noto Sans Bengali",sans-serif
     }
 
-    body {
-      margin: 0;
-      background: #f3f6f4;
-      color: #17251f;
-      font-family: system-ui, "Noto Sans Bengali", sans-serif;
+    a{text-decoration:none}
+
+    .topbar{
+      background:#073d2b;
+      color:#fff;
+      padding:9px 15px;
+      font-size:13px
     }
 
-    a {
-      text-decoration: none;
+    .topbar-inner{
+      max-width:1180px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap
     }
 
-    .topbar {
-      background: #073d2b;
-      color: white;
-      padding: 8px 15px;
-      font-size: 13px;
+    .brand{
+      background:#fff;
+      padding:12px 15px;
+      border-bottom:4px solid #087345
     }
 
-    .topbar-inner {
-      max-width: 1150px;
-      margin: auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+    .brand-inner{
+      max-width:1180px;
+      margin:auto;
+      text-align:center
     }
 
-    .brand {
-      background: white;
-      padding: 10px 15px;
-      border-bottom: 4px solid #087345;
+    .brand-banner{
+      display:block;
+      width:100%;
+      max-height:290px;
+      object-fit:contain;
+      margin:auto;
+      border-radius:10px
     }
 
-    .brand-inner {
-      max-width: 1150px;
-      margin: auto;
-      text-align: center;
+    .banner-fallback{
+      padding:25px 10px;
+      color:#087345;
+      font-size:28px;
+      font-weight:900
     }
 
-    .brand-banner {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 300px;
-      object-fit: contain;
-      border-radius: 8px;
+    .banner-fallback small{
+      display:block;
+      font-size:14px;
+      color:#555;
+      margin-top:5px
     }
 
-    .banner-fallback {
-      color: #087345;
-      padding: 25px 10px;
-      font-size: 22px;
-      font-weight: bold;
+    nav{
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:#087345;
+      box-shadow:0 3px 12px #0002
     }
 
-    nav {
-      background: #087345;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      box-shadow: 0 3px 10px #00000015;
+    .nav-inner{
+      max-width:1180px;
+      margin:auto;
+      display:flex;
+      gap:27px;
+      overflow-x:auto;
+      padding:15px;
+      white-space:nowrap;
+      scrollbar-width:none
     }
 
-    .nav-inner {
-      max-width: 1150px;
-      margin: auto;
-      display: flex;
-      gap: 24px;
-      overflow-x: auto;
-      padding: 14px 15px;
-      white-space: nowrap;
+    .nav-inner::-webkit-scrollbar{display:none}
+
+    nav a{
+      color:#fff;
+      font-size:14px;
+      font-weight:800;
+      transition:.2s
     }
 
-    nav a {
-      color: white;
-      font-weight: 700;
-      font-size: 14px;
+    nav a:hover{color:#ffe17b}
+
+    .breaking{
+      display:flex;
+      align-items:center;
+      background:#fff;
+      border-bottom:1px solid #e5eae6;
+      overflow:hidden
     }
 
-    nav a:hover {
-      color: #ffdf72;
+    .breaking strong{
+      background:#d92e2e;
+      color:#fff;
+      padding:13px 17px;
+      white-space:nowrap;
+      font-size:14px
     }
 
-    .breaking {
-      background: white;
-      border-bottom: 1px solid #eee;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
+    .breaking span{
+      padding:10px 15px;
+      font-size:14px;
+      color:#354c3d
     }
 
-    .breaking strong {
-      background: #d92e2e;
-      color: white;
-      padding: 12px 15px;
-      white-space: nowrap;
-      font-size: 14px;
+    main{
+      max-width:1180px;
+      margin:25px auto;
+      padding:0 15px
     }
 
-    .breaking span {
-      padding: 10px 14px;
-      font-size: 14px;
-      color: #344b3e;
+    .ad{
+      background:#edf2ee;
+      border:1px dashed #bdcfc3;
+      border-radius:10px;
+      text-align:center;
+      padding:18px;
+      margin:22px 0;
+      color:#78877e;
+      font-size:13px
     }
 
-    main {
-      max-width: 1150px;
-      margin: 22px auto;
-      padding: 0 15px;
+    .section-title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      border-bottom:2px solid #e1e9e3;
+      margin:30px 0 18px;
+      padding-bottom:10px
     }
 
-    .ad {
-      background: #e9efeb;
-      border: 1px dashed #bdcfc3;
-      text-align: center;
-      padding: 17px;
-      margin: 18px 0;
-      color: #718278;
-      border-radius: 9px;
-      font-size: 13px;
+    .section-title h2{
+      font-size:23px;
+      color:#145537;
+      margin:0;
+      font-weight:900
     }
 
-    .section-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 24px 0 16px;
+    .section-title h2:before{
+      content:"";
+      display:inline-block;
+      width:6px;
+      height:24px;
+      background:#df3434;
+      border-radius:5px;
+      margin-right:10px;
+      vertical-align:-4px
     }
 
-    .section-title:before {
-      content: "";
-      width: 5px;
-      height: 27px;
-      background: #e23b32;
-      border-radius: 5px;
+    .section-subtitle{
+      color:#78877e;
+      font-size:12px
     }
 
-    .section-title h2 {
-      font-size: 22px;
-      margin: 0;
-      color: #164d34;
+    #news,#video-news{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:20px
     }
 
-    #news,
-    #video-news {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
-      gap: 19px;
+    article{
+      background:#fff;
+      border:1px solid #e5ece7;
+      border-radius:13px;
+      overflow:hidden;
+      box-shadow:0 4px 15px #153b2410;
+      transition:transform .2s,box-shadow .2s
     }
 
-    article {
-      background: white;
-      border: 1px solid #e7eee9;
-      border-radius: 13px;
-      overflow: hidden;
-      box-shadow: 0 4px 15px #153b2410;
-      transition: transform .2s;
+    article:hover{
+      transform:translateY(-4px);
+      box-shadow:0 9px 24px #153b241c
     }
 
-    article:hover {
-      transform: translateY(-3px);
+    article img,article video{
+      display:block;
+      width:100%;
+      height:205px;
+      object-fit:cover;
+      background:#e9efeb
     }
 
-    article img,
-    article video {
-      display: block;
-      width: 100%;
-      height: 205px;
-      object-fit: cover;
-      background: #e8eee9;
+    .card-body{padding:16px}
+
+    article small{
+      display:inline-block;
+      color:#16804e;
+      font-size:12px;
+      font-weight:800;
+      margin-bottom:5px
     }
 
-    .card-body {
-      padding: 15px;
+    article h3{
+      font-size:18px;
+      line-height:1.65;
+      margin:8px 0;
+      color:#173f2c
     }
 
-    article h3 {
-      font-size: 18px;
-      line-height: 1.65;
-      margin: 10px 0;
-      color: #173f2c;
+    article h3 a{color:inherit}
+    article h3 a:hover{color:#d52e2e}
+
+    article p{
+      color:#637168;
+      font-size:14px;
+      line-height:1.85;
+      margin:8px 0
     }
 
-    article h3 a {
-      color: inherit;
+    .read-more{
+      display:inline-block;
+      margin-top:8px;
+      color:#087345;
+      font-size:13px;
+      font-weight:800
     }
 
-    article h3 a:hover {
-      color: #d52e2e;
+    .video-label{
+      color:#d42c2c!important;
+      font-weight:800
     }
 
-    article p {
-      line-height: 1.8;
-      color: #58675e;
-      font-size: 14px;
-      margin: 8px 0;
+    .message{
+      background:#fff;
+      padding:25px;
+      border-radius:12px;
+      text-align:center;
+      color:#64736a;
+      grid-column:1/-1;
+      border:1px solid #e5ece7
     }
 
-    article small {
-      color: #16804e;
-      font-weight: 700;
-      font-size: 12px;
+    .contact{
+      background:#fff;
+      padding:25px;
+      border-radius:13px;
+      border:1px solid #e3ebe5;
+      box-shadow:0 4px 15px #153b2410;
+      line-height:1.9
     }
 
-    .video-label {
-      color: #d42c2c !important;
-      font-weight: bold;
+    .contact h2{
+      color:#087345;
+      margin-top:0
     }
 
-    .message {
-      background: white;
-      padding: 22px;
-      border-radius: 10px;
-      text-align: center;
-      color: #627268;
-      grid-column: 1 / -1;
+    .contact a{
+      color:#087345;
+      font-weight:800
     }
 
-    .contact {
-      background: white;
-      padding: 22px;
-      border-radius: 12px;
-      border: 1px solid #e4ece6;
-      line-height: 1.9;
+    footer{
+      background:#073d2b;
+      color:#fff;
+      text-align:center;
+      padding:30px 15px;
+      margin-top:40px
     }
 
-    .contact h2 {
-      color: #087345;
-      margin-top: 0;
+    footer p{
+      color:#d8ebe0;
+      font-size:14px;
+      margin:8px 0
     }
 
-    footer {
-      background: #073d2b;
-      color: white;
-      padding: 27px 15px;
-      text-align: center;
-      margin-top: 35px;
+    .footer-name{
+      font-size:23px;
+      font-weight:900
     }
 
-    footer p {
-      margin: 7px 0;
-      color: #d8ebe0;
-      font-size: 14px;
+    .footer-line{
+      max-width:1180px;
+      margin:18px auto 0;
+      border-top:1px solid #ffffff30;
+      padding-top:15px
     }
 
-    .footer-name {
-      font-size: 21px;
-      font-weight: 800;
-    }
-
-    @media(max-width:600px) {
-      .brand {
-        padding: 8px;
+    @media(max-width:850px){
+      #news,#video-news{
+        grid-template-columns:repeat(2,minmax(0,1fr))
       }
+    }
 
-      .brand-banner {
-        border-radius: 4px;
-      }
-
-      .nav-inner {
-        gap: 18px;
-      }
-
-      main {
-        margin-top: 14px;
-      }
-
-      article img,
-      article video {
-        height: 190px;
-      }
-
-      .section-title h2 {
-        font-size: 20px;
-      }
+    @media(max-width:560px){
+      .brand{padding:8px}
+      .brand-banner{border-radius:5px}
+      .nav-inner{gap:20px;padding:13px}
+      main{margin:15px auto}
+      #news,#video-news{grid-template-columns:1fr}
+      article img,article video{height:205px}
+      .section-title h2{font-size:20px}
+      .section-subtitle{display:none}
+      .breaking strong{padding:12px 10px;font-size:12px}
+      .breaking span{font-size:12px}
+      .banner-fallback{font-size:23px}
     }
   </style>
 </head>
@@ -308,7 +335,7 @@
 
   <div class="topbar">
     <div class="topbar-inner">
-      <span>মধুপুর, টাঙ্গাইল</span>
+      <span>📍 মধুপুর, টাঙ্গাইল</span>
       <span id="today"></span>
     </div>
   </div>
@@ -317,14 +344,14 @@
     <div class="brand-inner">
       <img
         src="madhupur-news-banner.png"
-        alt="মধুপুরের সকল নিউজ - সত্যের সন্ধানে, মানুষের পাশে"
+        alt="মধুপুরের সকল নিউজ"
         class="brand-banner"
         onerror="this.style.display='none';document.getElementById('banner-fallback').style.display='block';"
       >
+
       <div id="banner-fallback" class="banner-fallback" style="display:none">
         মধুপুরের সকল নিউজ
-        <br>
-        সত্যের সন্ধানে, মানুষের পাশে
+        <small>সত্যের সন্ধানে, মানুষের পাশে</small>
       </div>
     </div>
   </header>
@@ -332,9 +359,9 @@
   <nav>
     <div class="nav-inner">
       <a href="index.html">⌂ হোম</a>
-      <a href="index.html#news-section">সর্বশেষ সংবাদ</a>
-      <a href="index.html#video-section">ভিডিও সংবাদ</a>
-      <a href="index.html#contact">যোগাযোগ</a>
+      <a href="#news-section">সর্বশেষ সংবাদ</a>
+      <a href="#video-section">ভিডিও সংবাদ</a>
+      <a href="#contact">যোগাযোগ</a>
       <a href="admin.html">অ্যাডমিন</a>
     </div>
   </nav>
@@ -351,6 +378,7 @@
     <section id="news-section">
       <div class="section-title">
         <h2>সর্বশেষ সংবাদ</h2>
+        <span class="section-subtitle">সর্বশেষ প্রকাশিত খবর</span>
       </div>
 
       <div id="news">
@@ -363,41 +391,42 @@
     <section id="video-section">
       <div class="section-title">
         <h2>ভিডিও সংবাদ</h2>
+        <span class="section-subtitle">দেখুন সর্বশেষ ভিডিও প্রতিবেদন</span>
       </div>
 
       <div id="video-news">
-        <p class="message">
-          ভিডিও সংবাদ লোড হচ্ছে...
-        </p>
+        <p class="message">ভিডিও সংবাদ লোড হচ্ছে...</p>
       </div>
     </section>
 
     <section id="contact">
-    <section id="contact">
-  <div class="section-title">
-    <h2>যোগাযোগ</h2>
-  </div>
+      <div class="section-title">
+        <h2>যোগাযোগ</h2>
+      </div>
 
-  <div class="contact">
-    <h2>মধুপুরের সকল নিউজ</h2>
-    <p>সত্য ও নির্ভরযোগ্য সংবাদ প্রকাশে আমরা প্রতিশ্রুতিবদ্ধ।</p>
-    <p>এলাকা: মধুপুর, টাঙ্গাইল, বাংলাদেশ</p>
-    <p>
-      ইমেইল:
-      <a href="mailto:alamx2345@gmail.com" style="color:#087345;font-weight:bold;">
-        alamx2345@gmail.com
-      </a>
-    </p>
-  </div>
-</section>
+      <div class="contact">
+        <h2>মধুপুরের সকল নিউজ</h2>
+        <p>সত্য ও নির্ভরযোগ্য সংবাদ প্রকাশে আমরা প্রতিশ্রুতিবদ্ধ।</p>
+        <p>📍 এলাকা: মধুপুর, টাঙ্গাইল, বাংলাদেশ</p>
+        <p>
+          ✉ ইমেইল:
+          <a href="mailto:alamx2345@gmail.com">
+            alamx2345@gmail.com
+          </a>
+        </p>
+      </div>
+    </section>
 
   </main>
 
   <footer>
     <div class="footer-name">মধুপুরের সকল নিউজ</div>
     <p>সত্যের সন্ধানে, মানুষের পাশে</p>
-    <p>© <span id="year"></span> সর্বস্বত্ব সংরক্ষিত।</p>
-    <p>মধুপুর, টাঙ্গাইল, বাংলাদেশ</p>
+
+    <div class="footer-line">
+      <p>© <span id="year"></span> সর্বস্বত্ব সংরক্ষিত।</p>
+      <p>মধুপুর, টাঙ্গাইল, বাংলাদেশ</p>
+    </div>
   </footer>
 
   <script>
@@ -483,6 +512,12 @@
       body.appendChild(heading);
 
       addText(body, 'p', news.excerpt || '');
+
+      const readMore = document.createElement('a');
+      readMore.href = link.href;
+      readMore.className = 'read-more';
+      readMore.textContent = 'বিস্তারিত পড়ুন →';
+      body.appendChild(readMore);
 
       card.appendChild(body);
 
