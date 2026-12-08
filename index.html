@@ -705,14 +705,11 @@ document.querySelectorAll('#category-menu .category-btn')
       showNewsByCategory(button.dataset.category);
     });
   });
-    async function loadNews() {
+async function loadNews() {
+  const newsElement = document.getElementById('news');
+  const videoElement = document.getElementById('video-news');
 
-newsElement.replaceChildren();
-videoElement.replaceChildren();
-
-allNews = data || [];
-      
-      try {
+  try {
         if (
           !window.NEWS_CONFIG ||
           !NEWS_CONFIG.supabaseUrl ||
@@ -749,10 +746,12 @@ allNews = data || [];
           return;
         }
 
-        newsElement.replaceChildren();
-        videoElement.replaceChildren();
+        allNews = data || [];
 
-        if (!data || data.length === 0) {
+newsElement.replaceChildren();
+videoElement.replaceChildren();
+
+if (!data || data.length === 0) { {
           addText(
             newsElement,
             'p',
