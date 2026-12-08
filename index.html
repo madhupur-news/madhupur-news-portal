@@ -1005,56 +1005,7 @@ if (!data || data.length === 0) {
     }
 
     loadNews();
-    
-    // News Search Function
-    function searchNews() {
-      const input = য়>6<<document.getElementById('news-search');
-      const keyword = input.value.trim().toLowerCase();
-      const newsElement = document.getElementById('news');
-
-      if (!keyword) {
-        showNewsByCategory('সব সংবাদ');
-        return;
-      }
-
-      const filtered = allNews.filter(news => {
-        const searchableText = [
-          news.title,
-          news.category,
-          news.excerpt
-        ].join(' ').toLowerCase();
-
-        return searchableText.includes(keyword);
-      });
-
-      newsElement.replaceChildren();
-
-      if (filtered.length === 0) {
-        addText(
-          newsElement,
-          'p',
-          'দুঃখিত! কোনো সংবাদ পাওয়া যায়নি।',
-          'message'
-        );
-      } else {
-        filtered.forEach(news => {
-          newsElement.appendChild(createNewsCard(news));
-        });
-      }
-
-      document.getElementById('news-section').scrollIntoView({
-        behavior: 'smooth'
-      });
-    }
-
-    document.getElementById('search-btn').addEventListener(
-      'click',
-      searchNews
-    );
-
-    document.getElementById('news-search').addEventListener(
-      'keydown',
-      // News Search Function
+  // News Search Function
 function searchNews() {
   const input = document.getElementById('news-search');
   const keyword = input.value.trim().toLowerCase();
@@ -1075,12 +1026,7 @@ function searchNews() {
   newsElement.replaceChildren();
 
   if (filtered.length === 0) {
-    addText(
-      newsElement,
-      'p',
-      'দুঃখিত! কোনো সংবাদ পাওয়া যায়নি।',
-      'message'
-    );
+    addText(newsElement, 'p', 'দুঃখিত! কোনো সংবাদ পাওয়া যায়নি।', 'message');
   } else {
     filtered.forEach(news => {
       newsElement.appendChild(createNewsCard(news));
@@ -1099,11 +1045,6 @@ document.getElementById('news-search').addEventListener('keydown', function(even
 });
 
 // Live Search
-    // Clear Search
-document.getElementById('clear-search').addEventListener('click', function() {
-  document.getElementById('news-search').value = '';
-  showNewsByCategory('সব সংবাদ');
-});
 document.getElementById('news-search').addEventListener('input', searchNews);
 
 // Clear Search
@@ -1111,13 +1052,6 @@ document.getElementById('clear-search').addEventListener('click', function() {
   document.getElementById('news-search').value = '';
   showNewsByCategory('সব সংবাদ');
 });
-    document.getElementById('clear-search').addEventListener(
-      'click',
-      function() {
-        document.getElementById('news-search').value = '';
-        showNewsByCategory('সব সংবাদ');
-      }
-    );
 
   </script>
 
