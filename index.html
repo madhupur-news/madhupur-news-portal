@@ -416,6 +416,42 @@
         font-size: 23px;
       }
     }
+    .category-bar {
+  max-width: 1180px;
+  margin: 18px auto 0;
+  padding: 0 15px;
+}
+.category-inner {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #e1ebe4;
+  border-radius: 12px;
+  scrollbar-width: none;
+}
+.category-inner::-webkit-scrollbar {
+  display: none;
+}
+.category-btn {
+  flex: 0 0 auto;
+  border: 1px solid #cfe3d5;
+  border-radius: 20px;
+  background: #f1f8f3;
+  color: #075b3b;
+  padding: 8px 15px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.category-btn.active,
+.category-btn:hover {
+  background: #087345;
+  color: #fff;
+  border-color: #087345;
+}
   </style>
 </head>
 
@@ -631,11 +667,48 @@
 
       return card;
     }
+let allNews = [];
 
+function showNewsByCategory(category) {
+  const newsElement = document.getElementById('news');
+
+  const filtered = category === 'সব সংবাদ'
+    ? allNews
+    : allNews.filter(item =>
+        (item.category || '').trim() === category
+      );
+
+  newsElement.replaceChildren();
+
+  if (filtered.length === 0) {
+    addText(
+      newsElement,
+      'p',
+      'এই ক্যাটাগরিতে এখনো কোনো সংবাদ প্রকাশিত হয়নি।',
+      'message'
+    );
+    return;
+  }
+
+  filtered.forEach(news => {
+    newsElement.appendChild(createNewsCard(news));
+  });
+}
+
+document.querySelectorAll('#category-menu .category-btn')
+  .forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('#category-menu .category-btn')
+        .forEach(item => item.classList.remove('active'));
+
+      button.classList.add('active');
+      showNewsByCategory(button.dataset.category);
+    });
+  });
     async function loadNews() {
       const newsElement = document.getElementById('news');
       const videoElement = document.getElementById('video-news');
-
+allNews = data || [];
       try {
         if (
           !window.NEWS_CONFIG ||
@@ -696,9 +769,7 @@
 
         const videos = data.filter(news => news.video_url);
 
-        data.forEach(news => {
-          newsElement.appendChild(createNewsCard(news));
-        });
+        showNewsByCategory('সব সংবাদ');
 
         if (videos.length > 0) {
           videos.forEach(news => {
