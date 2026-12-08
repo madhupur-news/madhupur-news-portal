@@ -544,8 +544,93 @@
   }
 }
 
+/* News Search Box Design */
+.search-container {
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 12px;
+  display: flex;
+  gap: 10px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+}
+
+.search-container input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-container input:focus {
+  border-color: #087345;
+}
+
+.search-container button {
+  padding: 12px 18px;
+  background: #087345;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.search-container button:hover {
+  background: #065c37;
+}
   </style>
 </head>
+
+<script>
+// News Search Function
+function searchNews() {
+  const input = document.getElementById('news-search');
+  const keyword = input.value.trim().toLowerCase();
+
+  if (!keyword) {
+    alert('অনুগ্রহ করে সংবাদ খোঁজার শব্দ লিখুন।');
+    return;
+  }
+
+  const newsCards = document.querySelectorAll(
+    '#news-section .news-card'
+  );
+
+  let found = 0;
+
+  newsCards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+
+    if (text.includes(keyword)) {
+      card.style.display = '';
+      found++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  if (found === 0) {
+    alert('দুঃখিত! কোনো সংবাদ পাওয়া যায়নি।');
+  }
+
+  document.getElementById('news-section').scrollIntoView({
+    behavior: 'smooth'
+  });
+}
+
+document.getElementById('search-btn').addEventListener('click', searchNews);
+
+document.getElementById('news-search').addEventListener('keydown', function(event) {
+  if (event.key === 'Enter') {
+    searchNews();
+  }
+});
+</script>
 
 <body>
 
