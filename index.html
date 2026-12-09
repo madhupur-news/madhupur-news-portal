@@ -1369,8 +1369,8 @@ function searchNews() {
 
   if (filtered.length > 0) {
     filtered.forEach(news => {
-      newsElement.appendChild(createNewsCard(news));
-    });
+  newsElement.appendChild(createNewsCard(news, keyword));
+});
   }
 }
 
