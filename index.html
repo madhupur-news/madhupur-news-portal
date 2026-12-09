@@ -634,6 +634,69 @@
   }
 }
 
+/* Modern Red and White News Cards */
+#news article {
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#news article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 7px 20px rgba(0,0,0,0.12);
+}
+
+#news article img,
+#news article video {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  max-height: 260px;
+}
+
+#news .card-body {
+  padding: 16px;
+}
+
+#news .card-body small {
+  color: #c62828;
+  font-weight: 700;
+}
+
+#news .card-body h3 a {
+  color: #222222;
+  text-decoration: none;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+#news .card-body h3 a:hover {
+  color: #c62828;
+}
+
+#news .card-body p {
+  color: #555555;
+  line-height: 1.8;
+}
+
+#news .read-more {
+  display: inline-block;
+  background: #c62828;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+#news .read-more:hover {
+  background: #a51d1d;
+}
+
     </style>
 </head>
 
