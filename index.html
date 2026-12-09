@@ -1252,7 +1252,7 @@ function highlightText(element, text, keyword) {
 }
     function createNewsCard(news, keyword = '') {
       const card = document.createElement('article');
-
+card.className = 'news-card';
       let media = null;
 
       if (news.video_url) {
