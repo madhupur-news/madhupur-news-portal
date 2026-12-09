@@ -1091,7 +1091,7 @@ function highlightText(element, text, keyword) {
     start = index + keyword.length;
   }
 }
-    function createNewsCard(news) {
+    function createNewsCard(news, keyword = '') {
       const card = document.createElement('article');
 
       let media = null;
@@ -1154,12 +1154,14 @@ function highlightText(element, text, keyword) {
       link.href = 'article.html?slug=' +
         encodeURIComponent(news.slug || '');
 
-      link.textContent = news.title || 'শিরোনাম নেই';
+      highlightText(link, news.title || 'শিরোনাম নেই', keyword);
 
       heading.appendChild(link);
       body.appendChild(heading);
 
-      addText(body, 'p', news.excerpt || '');
+      const excerpt = document.createElement('p');
+highlightText(excerpt, news.excerpt || '', keyword);
+body.appendChild(excerpt);
 
       const readMore = document.createElement('a');
       readMore.href = link.href;
