@@ -821,6 +821,26 @@ nav {
   }
 }
 
+/* Mobile Navigation Fix */
+@media (max-width: 600px) {
+  .nav-inner {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  .nav-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-inner a {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
     </style>
 </head>
 
