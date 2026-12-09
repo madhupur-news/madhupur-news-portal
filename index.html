@@ -1292,8 +1292,12 @@ function highlightText(element, text, keyword) {
         const date = new Date(news.published_at);
 
         if (!isNaN(date.getTime())) {
-          dateText = date.toLocaleDateString('bn-BD');
-        }
+          dateText = date.toLocaleDateString('bn-BD') +
+  ' · ' +
+  date.toLocaleTimeString('bn-BD', {
+    hour: '2-digit',
+    minute: '2-digit'
+  });
       }
 
       addText(
