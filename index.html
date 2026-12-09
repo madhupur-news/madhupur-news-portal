@@ -1474,6 +1474,12 @@ document.getElementById('clear-search').addEventListener('click', function() {
   searchNews();
 });
 
+// News Sort Change
+document.getElementById('news-sort').addEventListener('change', function() {
+  selectedSort = this.value;
+  searchNews();
+});
+
   </script>
 
 </body>
