@@ -904,7 +904,52 @@ nav {
   padding: 2px 4px;
   border-radius: 4px;
 }
-  </style>
+
+/* News Sort Design */
+.sort-container {
+  max-width: 760px;
+  margin: 12px auto 18px;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #e5dada;
+  border-radius: 12px;
+}
+
+.sort-container label {
+  color: #a51d1d;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.sort-container select {
+  padding: 10px 14px;
+  border: 1px solid #c62828;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+  font-weight: 700;
+  outline: none;
+}
+
+@media (max-width: 560px) {
+  .sort-container {
+    margin: 10px 12px;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .sort-container select {
+    max-width: 65%;
+    font-size: 13px;
+  }
+}
+
+ </style>
 </head>
 
 <body>
