@@ -1363,14 +1363,20 @@ function searchNews() {
     newsElement.parentNode.insertBefore(resultCount, newsElement);
   }
 
-  if (filtered.length === 0) {
-    resultCount.textContent = 'দুঃখিত! কোনো সংবাদ পাওয়া যায়নি।';
-  } else if (keyword) {
-    resultCount.textContent = filtered.length + 'টি সংবাদ পাওয়া গেছে।';
-  } else {
-    resultCount.textContent = 'মোট ' + filtered.length + 'টি সংবাদ দেখানো হচ্ছে।';
-  }
+  const categoryName = selectedCategory === 'সব সংবাদ'
+  ? 'সব সংবাদ'
+  : selectedCategory + ' বিভাগ';
 
+if (filtered.length === 0) {
+  resultCount.textContent =
+    categoryName + ': দুঃখিত! কোনো সংবাদ পাওয়া যায়নি।';
+} else if (keyword) {
+  resultCount.textContent =
+    categoryName + ': ' + filtered.length + 'টি সংবাদ পাওয়া গেছে।';
+} else {
+  resultCount.textContent =
+    categoryName + ': মোট ' + filtered.length + 'টি সংবাদ দেখানো হচ্ছে।';
+}
   newsElement.replaceChildren();
 
   if (filtered.length > 0) {
