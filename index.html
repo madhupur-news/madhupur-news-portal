@@ -775,6 +775,52 @@ header.brand {
   }
 }
 
+/* Red and White Navigation Menu */
+nav {
+  background: #b71c1c;
+  width: 100%;
+  border-bottom: 3px solid #8e1515;
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 10px;
+}
+
+.nav-inner a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 17px;
+  padding: 13px 18px;
+  border-radius: 7px;
+  transition: 0.2s;
+}
+
+.nav-inner a:hover {
+  background: #ffffff;
+  color: #b71c1c;
+}
+
+@media (max-width: 600px) {
+  .nav-inner {
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 5px;
+  }
+
+  .nav-inner a {
+    font-size: 14px;
+    padding: 10px 9px;
+  }
+}
+
     </style>
 </head>
 
