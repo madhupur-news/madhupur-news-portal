@@ -865,6 +865,25 @@
       readMore.textContent = 'বিস্তারিত পড়ুন →';
       body.appendChild(readMore);
 
+// Facebook Share Button
+const shareButton = document.createElement('a');
+
+const articleUrl = new URL(
+  'article.html?slug=' + encodeURIComponent(news.slug || ''),
+  window.location.href
+).href;
+
+shareButton.href =
+  'https://www.facebook.com/sharer/sharer.php?u=' +
+  encodeURIComponent(articleUrl);
+
+shareButton.target = '_blank';
+shareButton.rel = 'noopener noreferrer';
+shareButton.className = 'facebook-share';
+shareButton.textContent = '🔵 Facebook-এ শেয়ার করুন';
+
+body.appendChild(shareButton);
+
       card.appendChild(body);
 
       return card;
