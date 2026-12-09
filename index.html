@@ -1227,7 +1227,8 @@ document.querySelectorAll('#category-menu .category-btn')
         .forEach(item => item.classList.remove('active'));
 
       button.classList.add('active');
-      showNewsByCategory(button.dataset.category);
+selectedCategory = button.dataset.category;
+showNewsByCategory(selectedCategory);
 
       document.getElementById('news-section').scrollIntoView({
         behavior: 'smooth',
