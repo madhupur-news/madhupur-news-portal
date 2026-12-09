@@ -1336,17 +1336,22 @@ function searchNews() {
   const keyword = input.value.trim().toLowerCase();
   const newsElement = document.getElementById('news');
 
-  const filtered = keyword
-    ? allNews.filter(news => {
-        const searchableText = [
-          news.title,
-          news.category,
-          news.excerpt
-        ].join(' ').toLowerCase();
+  const filtered = allNews.filter(news => {
+  const searchableText = [
+    news.title,
+    news.category,
+    news.excerpt
+  ].join(' ').toLowerCase();
 
-        return searchableText.includes(keyword);
-      })
-    : allNews;
+  const matchesKeyword =
+    !keyword || searchableText.includes(keyword);
+
+  const matchesCategory =
+    selectedCategory === 'সব সংবাদ' ||
+    (news.category || '').trim() === selectedCategory;
+
+  return matchesKeyword && matchesCategory;
+});
 
   // Search Result Count
   let resultCount = document.getElementById('search-result-count');
