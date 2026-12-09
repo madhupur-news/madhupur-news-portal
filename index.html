@@ -1058,7 +1058,39 @@ nav {
       parent.appendChild(node);
       return node;
     }
+// Highlight Search Keyword
+function highlightText(element, text, keyword) {
+  if (!keyword || !text) {
+    element.textContent = text || '';
+    return;
+  }
 
+  const lowerText = text.toLowerCase();
+  const lowerKeyword = keyword.toLowerCase();
+  let start = 0;
+
+  while (true) {
+    const index = lowerText.indexOf(lowerKeyword, start);
+
+    if (index === -1) {
+      element.appendChild(
+        document.createTextNode(text.substring(start))
+      );
+      break;
+    }
+
+    element.appendChild(
+      document.createTextNode(text.substring(start, index))
+    );
+
+    const mark = document.createElement('span');
+    mark.className = 'search-highlight';
+    mark.textContent = text.substring(index, index + keyword.length);
+    element.appendChild(mark);
+
+    start = index + keyword.length;
+  }
+}
     function createNewsCard(news) {
       const card = document.createElement('article');
 
