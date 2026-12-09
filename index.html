@@ -1289,6 +1289,9 @@ if (!data || data.length === 0) {
   // News Search Function
 function searchNews() {
   const input = document.getElementById('news-search');
+
+function searchNews() {
+  const input = document.getElementById('news-search');
   const keyword = input.value.trim().toLowerCase();
   const newsElement = document.getElementById('news');
 
@@ -1304,16 +1307,33 @@ function searchNews() {
       })
     : allNews;
 
-  newsElement.replaceChildren();
+  // Search Result Count
+  let resultCount = document.getElementById('search-result-count');
+
+  if (!resultCount) {
+    resultCount = document.createElement('p');
+    resultCount.id = 'search-result-count';
+    resultCount.className = 'message';
+    newsElement.parentNode.insertBefore(resultCount, newsElement);
+  }
 
   if (filtered.length === 0) {
-    addText(newsElement, 'p', 'দুঃখিত! কোনো সংবাদ পাওয়া যায়নি।', 'message');
+    resultCount.textContent = 'দুঃখিত! কোনো সংবাদ পাওয়া যায়নি।';
+  } else if (keyword) {
+    resultCount.textContent = filtered.length + 'টি সংবাদ পাওয়া গেছে।';
   } else {
+    resultCount.textContent = 'মোট ' + filtered.length + 'টি সংবাদ দেখানো হচ্ছে।';
+  }
+
+  newsElement.replaceChildren();
+
+  if (filtered.length > 0) {
     filtered.forEach(news => {
       newsElement.appendChild(createNewsCard(news));
     });
   }
 }
+
 
 // Search Button
 document.getElementById('search-btn').addEventListener('click', searchNews);
