@@ -1286,12 +1286,13 @@ function sortNews(newsList) {
 function showNewsByCategory(category) {
   const newsElement = document.getElementById('news');
 
-  const filtered = category === 'সব সংবাদ'
+    let filtered = category === 'সব সংবাদ'
     ? allNews
     : allNews.filter(item =>
         (item.category || '').trim() === category
       );
 
+  filtered = sortNews(filtered);
   newsElement.replaceChildren();
 
   if (filtered.length === 0) {
