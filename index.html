@@ -1404,7 +1404,7 @@ function searchNews() {
   const keyword = input.value.trim().toLowerCase();
   const newsElement = document.getElementById('news');
 
-  const filtered = allNews.filter(news => {
+  let filtered = allNews.filter(news => {
   const searchableText = [
     news.title,
     news.category,
@@ -1420,7 +1420,7 @@ function searchNews() {
 
   return matchesKeyword && matchesCategory;
 });
-
+filtered = sortNews(filtered);
   // Search Result Count
   let resultCount = document.getElementById('search-result-count');
 
