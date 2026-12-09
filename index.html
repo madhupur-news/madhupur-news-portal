@@ -1288,17 +1288,20 @@ function highlightText(element, text, keyword) {
 
       let dateText = '';
 
-      if (news.published_at) {
-        const date = new Date(news.published_at);
+      let dateText = '';
 
-        if (!isNaN(date.getTime())) {
-          dateText = date.toLocaleDateString('bn-BD') +
-  ' · ' +
-  date.toLocaleTimeString('bn-BD', {
-    hour: '2-digit',
-    minute: '2-digit'
-  });
-      }
+if (news.published_at) {
+  const date = new Date(news.published_at);
+
+  if (!isNaN(date.getTime())) {
+    dateText = date.toLocaleDateString('bn-BD') +
+      ' · ' +
+      date.toLocaleTimeString('bn-BD', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+  }
+}
 
       addText(
         body,
