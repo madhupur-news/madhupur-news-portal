@@ -572,13 +572,24 @@
 .search-container input {
   flex: 1;
   min-width: 0;
-  padding: 14px 16px;
-  border: 1px solid #e0e9e3;
-  border-radius: 10px;
-  background: #f8fbf9;
-  color: #173f2c;
+  padding: 15px 18px;
+  border: 2px solid #e5e5e5;
+  border-radius: 12px;
+  background: #fffafa;
+  color: #222;
   font-size: 16px;
   outline: none;
+  transition: all 0.3s ease;
+}
+
+.search-container input:focus {
+  border-color: #e60000;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(230, 0, 0, 0.15);
+}
+
+.search-container input::placeholder {
+  color: #999999;
 }
 
 .search-container input:focus {
