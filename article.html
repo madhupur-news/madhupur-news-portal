@@ -591,7 +591,56 @@ async function loadStory() {
     if (body) {
       addText(el, 'div', body, 'story-body');
     }
+    // সংবাদ শেয়ার বাটন
+const shareArea = document.createElement('div');
+shareArea.className = 'share-area';
 
+const articleUrl = window.location.href;
+const shareText = data.title + ' ' + articleUrl;
+
+// Facebook
+const facebookButton = document.createElement('a');
+facebookButton.href =
+  'https://www.facebook.com/sharer/sharer.php?u=' +
+  encodeURIComponent(articleUrl);
+facebookButton.target = '_blank';
+facebookButton.rel = 'noopener noreferrer';
+facebookButton.className = 'share-action facebook-share';
+facebookButton.textContent = '🔵 Facebook-এ শেয়ার';
+
+// WhatsApp
+const whatsappButton = document.createElement('a');
+whatsappButton.href =
+  'https://api.whatsapp.com/send?text=' +
+  encodeURIComponent(shareText);
+whatsappButton.target = '_blank';
+whatsappButton.rel = 'noopener noreferrer';
+whatsappButton.className = 'share-action whatsapp-share';
+whatsappButton.textContent = '🟢 WhatsApp-এ শেয়ার';
+
+// লিংক কপি
+const copyButton = document.createElement('button');
+copyButton.type = 'button';
+copyButton.className = 'share-action copy-share';
+copyButton.textContent = '🔗 লিংক কপি করুন';
+
+copyButton.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(articleUrl);
+    copyButton.textContent = '✓ লিংক কপি হয়েছে';
+  } catch (error) {
+    prompt('সংবাদের লিংক কপি করুন:', articleUrl);
+  }
+});
+
+shareArea.append(
+  facebookButton,
+  whatsappButton,
+  copyButton
+);
+
+el.appendChild(shareArea);
+    
     // Like এবং Comment যুক্ত করা
     const socialArea = createSocialArea();
     el.appendChild(socialArea);
