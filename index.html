@@ -1557,7 +1557,18 @@ async function loadNews() {
           console.error(error);
           return;
         }
+    const breakingElement = document.getElementById('breakingText');
 
+const { data: breakingData, error: breakingError } = await db
+  .from('breaking_news')
+  .select('message')
+  .eq('is_active', true)
+  .order('created_at', { ascending: false })
+  .limit(1);
+
+if (!breakingError && breakingData && breakingData.length > 0) {
+  breakingElement.textContent = breakingData[0].message;
+}
         allNews = data || [];
 
 newsElement.replaceChildren();
