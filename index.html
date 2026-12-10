@@ -1083,6 +1083,27 @@ nav {
 .facebook-share:hover {
   background: #0d5dbf;
 }
+.share-action {
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+  margin: 10px 5px 0 0;
+  padding: 10px 14px;
+  border-radius: 7px;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.whatsapp-share {
+  background: #168b45;
+}
+
+.share-action:hover {
+  opacity: 0.85;
+}
+
  </style>
 </head>
 
@@ -1380,7 +1401,35 @@ shareButton.rel = 'noopener noreferrer';
 shareButton.className = 'facebook-share';
 shareButton.textContent = '🔵 Facebook-এ শেয়ার করুন';
 
-body.appendChild(shareButton);
+// WhatsApp Share Button
+const whatsappButton = document.createElement('a');
+
+whatsappButton.href =
+  'https://api.whatsapp.com/send?text=' +
+  encodeURIComponent(news.title + ' ' + articleUrl);
+
+whatsappButton.target = '_blank';
+whatsappButton.className = 'share-action whatsapp-share';
+whatsappButton.textContent = '🟢 WhatsApp-এ শেয়ার করুন';
+
+body.appendChild(whatsappButton);
+
+// Copy Link Button
+const copyButton = document.createElement('button');
+
+copyButton.textContent = '🔗 লিংক কপি করুন';
+copyButton.className = 'share-action';
+
+copyButton.onclick = async function() {
+  try {
+    await navigator.clipboard.writeText(articleUrl);
+    copyButton.textContent = '✓ লিংক কপি হয়েছে';
+  } catch (error) {
+    prompt('লিংক কপি করুন:', articleUrl);
+  }
+};
+
+body.appendChild(copyButton);
 
       card.appendChild(body);
 
