@@ -165,6 +165,38 @@ async function start(u) {
 
   role = p.role;
 
+  if (role === "owner") {
+  $("breakingAdmin").hidden = false;
+
+  $("saveBreaking").onclick = async function () {
+    const text = $("breakingInput").value.trim();
+
+    if (!text) {
+      $("breakingStatus").textContent = "আগে ব্রেকিং নিউজ লিখুন।";
+      return;
+    }
+
+    $("saveBreaking").disabled = true;
+
+    const { error } = await db
+      .from("breaking_news")
+      .insert({
+        message: text,
+        is_active: true
+      });
+
+    $("saveBreaking").disabled = false;
+
+    if (error) {
+      $("breakingStatus").textContent = "সংরক্ষণ হয়নি। আবার চেষ্টা করুন।";
+      console.error(error);
+      return;
+    }
+
+    $("breakingStatus").textContent = "ব্রেকিং নিউজ সংরক্ষিত হয়েছে!";
+    $("breakingInput").value = "";
+  };
+}
   $("login").hidden = true;
   $("panel").hidden = false;
   $("identity").textContent =
