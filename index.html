@@ -1338,74 +1338,101 @@
       return card;
     }
 
-    // প্রধান সংবাদ কার্ড
-    function createFeaturedCard(news) {
-      const card = document.createElement('article');
-      card.className = 'featured-card';
+    
+// প্রধান সংবাদ কার্ড — Professional Design
+function createFeaturedCard(news) {
+  const card = document.createElement('article');
+  card.className = 'featured-card';
 
-      if (news.image_url) {
-        const image = document.createElement('img');
-        image.src = news.image_url;
-        image.alt = news.title || 'প্রধান সংবাদ';
-        image.className = 'featured-image';
+  // প্রধান সংবাদ ছবি
+  if (news.image_url) {
+    const image = document.createElement('img');
+    image.src = news.image_url;
+    image.alt = news.title || 'প্রধান সংবাদ';
+    image.className = 'featured-image';
+    image.loading = 'eager';
 
-        image.onerror = () => {
-          image.replaceWith(
-            createFeaturedPlaceholder()
-          );
-        };
+    image.onerror = () => {
+      image.replaceWith(createFeaturedPlaceholder());
+    };
 
-        const imageLink = document.createElement('a');
-        imageLink.href = getArticleUrl(news);
-        imageLink.appendChild(image);
+    const imageLink = document.createElement('a');
+    imageLink.href = getArticleUrl(news);
+    imageLink.setAttribute('aria-label', news.title || 'প্রধান সংবাদ');
+    imageLink.appendChild(image);
 
-        card.appendChild(imageLink);
-      } else {
-        card.appendChild(createFeaturedPlaceholder());
-      }
+    card.appendChild(imageLink);
+  } else {
+    card.appendChild(createFeaturedPlaceholder());
+  }
 
-      const content = document.createElement('div');
-      content.className = 'featured-content';
+  // প্রধান সংবাদ কনটেন্ট
+  const content = document.createElement('div');
+  content.className = 'featured-content';
 
-      addText(
-        content,
-        'div',
-        'প্রধান সংবাদ',
-        'featured-label'
-      );
+  addText(
+    content,
+    'div',
+    '★ প্রধান সংবাদ',
+    'featured-label'
+  );
 
-      addText(
-        content,
-        'small',
-        (news.category || 'সংবাদ') +
-        (getDateText(news) ? ' · ' + getDateText(news) : '')
-      );
+  // বিভাগ ও প্রকাশের তারিখ
+  const meta = document.createElement('div');
+  meta.className = 'featured-meta';
 
-      addText(
-        content,
-        'h2',
-        news.title || 'শিরোনাম নেই'
-      );
+  addText(
+    meta,
+    'span',
+    news.category || 'সংবাদ'
+  );
 
-      addText(
-        content,
-        'p',
-        news.excerpt || ''
-      );
+  const dateText = getDateText(news);
+  if (dateText) {
+    addText(meta, 'span', ' · ' + dateText);
+  }
 
-      const link = document.createElement('a');
-      link.className = 'read-more';
-      link.href = getArticleUrl(news);
-      link.textContent = 'বিস্তারিত পড়ুন →';
+  content.appendChild(meta);
 
-      content.appendChild(link);
+  // ক্লিকযোগ্য শিরোনাম
+  const titleLink = document.createElement('a');
+  titleLink.className = 'featured-title-link';
+  titleLink.href = getArticleUrl(news);
 
-      addShareButtons(content, news);
+  addText(
+    titleLink,
+    'h2',
+    news.title || 'শিরোনাম নেই'
+  );
 
-      card.appendChild(content);
+  content.appendChild(titleLink);
 
-      return card;
-    }
+  // সংবাদের সংক্ষিপ্ত বিবরণ
+  if (news.excerpt) {
+    addText(
+      content,
+      'p',
+      news.excerpt,
+      'featured-excerpt'
+    );
+  }
+
+  // বিস্তারিত পড়ুন বাটন
+  const link = document.createElement('a');
+  link.className = 'read-more';
+  link.href = getArticleUrl(news);
+  link.textContent = 'বিস্তারিত পড়ুন →';
+
+  content.appendChild(link);
+
+  // শেয়ার অপশন
+  addShareButtons(content, news);
+
+  card.appendChild(content);
+
+  return card;
+}
+
 
     function createFeaturedPlaceholder() {
       const placeholder = document.createElement('div');
