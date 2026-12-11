@@ -1690,6 +1690,126 @@ footer {
   }
 }
 
+/* ===== PROFESSIONAL NEWS GRID ===== */
+
+/* News section layout */
+#news-section {
+  margin-top: 30px;
+}
+
+#news {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+/* News card */
+#news article {
+  background: #fff;
+  border: 1px solid #e5e8ec;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,.07);
+  transition: .25s ease;
+}
+
+#news article:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 9px 24px rgba(0,0,0,.13);
+}
+
+/* News image */
+#news article img {
+  display: block;
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+  background: #eef1f4;
+}
+
+/* Card content */
+#news article .card-body {
+  padding: 16px;
+}
+
+#news article h3 {
+  font-size: 19px;
+  line-height: 1.65;
+  color: #17212b;
+  margin: 8px 0 10px;
+}
+
+#news article p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #606b76;
+}
+
+/* Featured image */
+.featured-card {
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 22px rgba(0,0,0,.10);
+}
+
+.featured-card img {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  object-fit: cover;
+}
+
+/* Video news cards */
+#video-news article {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,.08);
+}
+
+#video-news article img,
+#video-news article video {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+/* Mobile layout */
+@media(max-width: 700px) {
+  #news,
+  #video-news {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  #news article img {
+    height: 220px;
+  }
+
+  #news article h3 {
+    font-size: 18px;
+  }
+
+  .featured-card {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-card img {
+    min-height: 220px;
+    height: 220px;
+  }
+}
+
+/* Tablet layout */
+@media(min-width: 701px) and (max-width: 1000px) {
+  #news,
+  #video-news {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
   </style>
 </head>
 
