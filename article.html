@@ -291,7 +291,31 @@ header h1 a {
     max-height: 300px;
   }
 }
+/* Article Author, Date & Category */
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 13px 0;
+  margin: 10px 0 20px;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.8;
+}
 
+.article-meta span {
+  display: inline-block;
+}
+
+@media (max-width: 600px) {
+  .article-meta {
+    gap: 6px 12px;
+    font-size: 13px;
+  }
+}
   </style>
 </head>
 
@@ -689,29 +713,33 @@ async function loadStory() {
     addText(el, 'h1', data.title);
 
     // সংবাদদাতার নাম লোড
-    const { data: author, error: authorError } = await db
+    // সংবাদ তথ্য: লেখক, তারিখ ও ক্যাটাগরি
+const meta = document.createElement('div');
+meta.className = 'article-meta';
+
+const { data: author, error: authorError } = await db
   .rpc('get_public_author_name', {
     author_uuid: data.author_id
   });
 
-if (author) {
-  const authorInfo = document.createElement('p');
-  authorInfo.className = 'muted';
-  authorInfo.textContent = 'প্রকাশক: ' + author;
-  el.appendChild(authorInfo);
-} else if (authorError) {
+const authorText = document.createElement('span');
+authorText.textContent = '✍️ লেখক: ' + (author || 'নিজস্ব প্রতিবেদক');
+
+const dateText = document.createElement('span');
+dateText.textContent = '📅 প্রকাশ: ' +
+  (data.published_at
+    ? new Date(data.published_at).toLocaleDateString('bn-BD')
+    : 'তারিখ নেই');
+
+const categoryText = document.createElement('span');
+categoryText.textContent = '📂 বিভাগ: ' + (data.category || 'সাধারণ');
+
+meta.append(authorText, dateText, categoryText);
+el.appendChild(meta);
+
+if (authorError) {
   console.error('Author load error:', authorError);
 }
-
-    if (author && author.full_name) {
-      const authorInfo = document.createElement('p');
-      authorInfo.className = 'muted';
-      authorInfo.textContent =
-        'প্রকাশক: ' + author.full_name;
-      el.appendChild(authorInfo);
-    } else if (authorError) {
-      console.error('Author load error:', authorError);
-    }
     
     if (data.published_at) {
       const date = new Date(data.published_at);
