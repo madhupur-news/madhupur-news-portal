@@ -1042,14 +1042,7 @@ if (authorError) {
 
 // Google NewsArticle Schema যুক্ত করা
 addNewsArticleSchema(data, authorName);
-
-meta.append(authorText, dateText, categoryText);
-el.appendChild(meta);
-
-if (authorError) {
-  console.error('Author load error:', authorError);
-}
-    
+ 
     if (data.published_at) {
       const date = new Date(data.published_at);
 
