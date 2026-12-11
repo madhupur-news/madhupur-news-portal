@@ -1148,93 +1148,85 @@
     }
 
     /* সংবাদ প্রদর্শন */
-    function renderNews() {
-      featuredElement.replaceChildren();
-      sideElement.replaceChildren();
-      newsElement.replaceChildren();
+    
+function renderNews() {
+  featuredElement.replaceChildren();
+  sideElement.replaceChildren();
+  newsElement.replaceChildren();
 
-      const keyword = searchInput.value.trim().toLocaleLowerCase();
+  // প্রতিবার প্রদর্শনের আগে সংবাদ অংশ দৃশ্যমান করুন
+  newsElement.hidden = false;
 
-      let filtered = [...allNews];
+  const keyword = searchInput.value.trim().toLocaleLowerCase();
 
-      if (selectedCategory !== 'সব সংবাদ') {
-        filtered = filtered.filter(function (item) {
-          return (item.category || '').trim() === selectedCategory;
-        });
-      }
+  let filtered = [...allNews];
 
-      if (keyword) {
-        filtered = filtered.filter(function (item) {
-          const searchableText = [
-            item.title,
-            item.excerpt,
-            item.category
-          ].join(' ').toLocaleLowerCase();
+  if (selectedCategory !== 'সব সংবাদ') {
+    filtered = filtered.filter(function (item) {
+      return (item.category || '').trim() === selectedCategory;
+    });
+  }
 
-          return searchableText.includes(keyword);
-        });
-      }
+  if (keyword) {
+    filtered = filtered.filter(function (item) {
+      const searchableText = [
+        item.title,
+        item.excerpt,
+        item.category
+      ].join(' ').toLocaleLowerCase();
 
-      filtered = sortNews(filtered);
+      return searchableText.includes(keyword);
+    });
+  }
 
-      if (filtered.length === 0) {
-        leadLayout.hidden = true;
-        showMessage(
-          newsElement,
-          allNews.length === 0
-            ? 'এখনো কোনো প্রকাশিত সংবাদ পাওয়া যায়নি।'
-            : 'দুঃখিত, এই বিষয়ে কোনো সংবাদ পাওয়া যায়নি।'
-        );
-        return;
-      }
+  filtered = sortNews(filtered);
 
-      /*
-        সাধারণ অবস্থায়:
-        প্রথম সংবাদ = প্রধান সংবাদ
-        পরের তিনটি = ডান পাশের সংবাদ
-        বাকি সংবাদ = নিচের গ্রিড
+  if (filtered.length === 0) {
+    leadLayout.hidden = true;
+    showMessage(
+      newsElement,
+      allNews.length === 0
+        ? 'এখনো কোনো প্রকাশিত সংবাদ পাওয়া যায়নি।'
+        : 'দুঃখিত, এই বিষয়ে কোনো সংবাদ পাওয়া যায়নি।'
+    );
+    return;
+  }
 
-        সার্চ বা ক্যাটাগরি নির্বাচন করলে:
-        সব ফলাফল সাধারণ গ্রিডে দেখানো হবে।
-      */
-      const isDefaultView =
-        !keyword && selectedCategory === 'সব সংবাদ';
+  const isDefaultView =
+    !keyword && selectedCategory === 'সব সংবাদ';
 
-      if (isDefaultView) {
-        leadLayout.hidden = false;
+  if (isDefaultView) {
+    leadLayout.hidden = false;
 
-        featuredElement.appendChild(
-          createFeaturedCard(filtered[0], '')
-        );
+    featuredElement.appendChild(
+      createFeaturedCard(filtered[0], '')
+    );
 
-        filtered.slice(1, 4).forEach(function (item) {
-          sideElement.appendChild(
-            createSideNewsCard(item, '')
-          );
-        });
+    filtered.slice(1, 4).forEach(function (item) {
+      sideElement.appendChild(
+        createSideNewsCard(item, '')
+      );
+    });
 
-        filtered.slice(4).forEach(function (item) {
-          newsElement.appendChild(
-            createNewsCard(item, '')
-          );
-        });
+    filtered.slice(4).forEach(function (item) {
+      newsElement.appendChild(
+        createNewsCard(item, '')
+      );
+    });
 
-        if (filtered.length <= 4) {
-          newsElement.hidden = true;
-        } else {
-          newsElement.hidden = false;
-        }
-      } else {
-        leadLayout.hidden = true;
-        newsElement.hidden = false;
+    newsElement.hidden = filtered.length <= 4;
 
-        filtered.forEach(function (item) {
-          newsElement.appendChild(
-            createNewsCard(item, keyword)
-          );
-        });
-      }
-    }
+  } else {
+    leadLayout.hidden = true;
+    newsElement.hidden = false;
+
+    filtered.forEach(function (item) {
+      newsElement.appendChild(
+        createNewsCard(item, keyword)
+      );
+    });
+  }
+}
 
     /* ভিডিও URL থেকে Embed URL */
     function getVideoEmbedUrl(value) {
