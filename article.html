@@ -594,6 +594,75 @@ function getVisitorId() {
   return id;
 }
 
+function addNewsArticleSchema(data, authorName) {
+  // আগের Schema থাকলে সরিয়ে নতুনটি যুক্ত করবে
+  const oldSchema = document.getElementById('news-article-schema');
+  if (oldSchema) oldSchema.remove();
+
+  const articleUrl = new URL(
+    location.pathname + location.search,
+    location.origin
+  ).href;
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": articleUrl
+    },
+    "url": articleUrl,
+    "headline": data.title,
+    "description": (data.excerpt || data.body || data.title)
+      .replace(/\s+/g, ' ')
+      .slice(0, 300),
+    "inLanguage": "bn",
+    "articleSection": data.category || "সাধারণ",
+    "author": {
+      "@type": "Person",
+      "name": authorName || "নিজস্ব প্রতিবেদক"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "মধুপুরের সকল নিউজ"
+    },
+    "isAccessibleForFree": true
+  };
+
+  if (data.published_at) {
+    schema.datePublished = new Date(data.published_at).toISOString();
+  }
+
+  if (data.image_url) {
+    try {
+      schema.image = [
+        new URL(data.image_url, location.origin).href
+      ];
+    } catch (error) {
+      console.warn('Invalid article image URL');
+    }
+  }
+
+  const script = document.createElement('script');
+  script.id = 'news-article-schema';
+  script.type = 'application/ld+json';
+  script.textContent = JSON.stringify(schema)
+    .replace(/</g, '\\u003c');
+
+  document.head.appendChild(script);
+
+  // Canonical URL
+  let canonical = document.querySelector('link[rel="canonical"]');
+
+  if (!canonical) {
+    canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    document.head.appendChild(canonical);
+  }
+
+  canonical.href = articleUrl;
+}
+
 function getYouTubeId(value) {
   try {
     const url = new URL(value);
@@ -949,8 +1018,11 @@ const { data: author, error: authorError } = await db
     author_uuid: data.author_id
   });
 
+
+const authorName = author || 'নিজস্ব প্রতিবেদক';
+
 const authorText = document.createElement('span');
-authorText.textContent = '✍️ লেখক: ' + (author || 'নিজস্ব প্রতিবেদক');
+authorText.textContent = '✍️ লেখক: ' + authorName;
 
 const dateText = document.createElement('span');
 dateText.textContent = '📅 প্রকাশ: ' +
@@ -960,6 +1032,16 @@ dateText.textContent = '📅 প্রকাশ: ' +
 
 const categoryText = document.createElement('span');
 categoryText.textContent = '📂 বিভাগ: ' + (data.category || 'সাধারণ');
+
+meta.append(authorText, dateText, categoryText);
+el.appendChild(meta);
+
+if (authorError) {
+  console.error('Author load error:', authorError);
+}
+
+// Google NewsArticle Schema যুক্ত করা
+addNewsArticleSchema(data, authorName);
 
 meta.append(authorText, dateText, categoryText);
 el.appendChild(meta);
