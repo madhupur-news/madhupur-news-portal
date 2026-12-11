@@ -1201,6 +1201,71 @@ nav a:focus {
   }
 }
 
+/* ===== FINAL HEADER FIX ===== */
+
+.brand {
+  background: linear-gradient(120deg, #082f25, #075b3b, #087a50);
+  padding: 20px 15px;
+  border-bottom: 5px solid #c90024;
+}
+
+.brand-inner {
+  display: grid;
+  grid-template-columns: 125px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.brand-logo {
+  display: block;
+  width: 125px;
+  height: 125px;
+  object-fit: contain;
+  background: #fff;
+  border: 3px solid #fff;
+  border-radius: 15px;
+  padding: 5px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.20);
+}
+
+.brand-banner {
+  display: block;
+  width: 100%;
+  height: 150px;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.15);
+}
+
+@media (max-width: 600px) {
+  .brand {
+    padding: 12px 9px;
+  }
+
+  .brand-inner {
+    display: grid;
+    grid-template-columns: 75px minmax(0, 1fr);
+    flex-direction: initial;
+    gap: 10px;
+  }
+
+  .brand-logo {
+    width: 75px;
+    height: 75px;
+  }
+
+  .brand-banner {
+    width: 100%;
+    height: 90px;
+  }
+}
+
   </style>
 </head>
 
