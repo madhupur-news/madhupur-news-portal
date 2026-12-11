@@ -1108,6 +1108,111 @@ nav a:focus {
   }
 }
 
+/* ===== Professional News Header & Branding ===== */
+
+.brand {
+  width: 100%;
+  background: linear-gradient(135deg, #063d2b, #087747);
+  padding: 22px 15px;
+  border-bottom: 5px solid #d71936;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.16);
+}
+
+.brand-inner {
+  max-width: 1250px;
+  min-height: 155px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.brand-logo {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  flex-shrink: 0;
+  background: #fff;
+  padding: 8px;
+  border: 3px solid rgba(255,255,255,.85);
+  border-radius: 18px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.22);
+}
+
+.brand-banner {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: 155px;
+  object-fit: contain;
+  background: rgba(255,255,255,.97);
+  border: 3px solid rgba(255,255,255,.8);
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.18);
+}
+
+.banner-fallback {
+  flex: 1;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #fff;
+  color: #075b3b;
+  font-size: 32px;
+  font-weight: 900;
+  border-radius: 14px;
+  padding: 15px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.18);
+}
+
+.banner-fallback small {
+  display: block;
+  margin-top: 10px;
+  color: #c90024;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .brand {
+    padding: 14px 10px;
+  }
+
+  .brand-inner {
+    min-height: auto;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .brand-logo {
+    width: 105px;
+    height: 105px;
+    border-radius: 14px;
+  }
+
+  .brand-banner {
+    width: 100%;
+    height: auto;
+    max-height: 125px;
+    min-height: 85px;
+    object-fit: contain;
+  }
+
+  .banner-fallback {
+    width: 100%;
+    min-height: 95px;
+    font-size: 23px;
+  }
+
+  .banner-fallback small {
+    font-size: 13px;
+  }
+}
+
   </style>
 </head>
 
