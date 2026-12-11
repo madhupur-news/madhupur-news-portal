@@ -690,10 +690,18 @@ async function loadStory() {
 
     // সংবাদদাতার নাম লোড
     const { data: author, error: authorError } = await db
-      .from('profiles')
-      .select('full_name, role')
-      .eq('user_id', data.author_id)
-      .maybeSingle();
+  .rpc('get_public_author_name', {
+    author_uuid: data.author_id
+  });
+
+if (author) {
+  const authorInfo = document.createElement('p');
+  authorInfo.className = 'muted';
+  authorInfo.textContent = 'প্রকাশক: ' + author;
+  el.appendChild(authorInfo);
+} else if (authorError) {
+  console.error('Author load error:', authorError);
+}
 
     if (author && author.full_name) {
       const authorInfo = document.createElement('p');
