@@ -2,20 +2,40 @@
 <html lang="bn">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="google-site-verification" content="GFCDDgbsiOVMVPLxlcSIXWIvRHoS6-ibiJgst3YeKE0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>মধুপুরের সকল নিউজ | সত্যের সন্ধানে, মানুষের পাশে</title>
+
+  <meta name="description" content="মধুপুর, টাঙ্গাইলসহ দেশ-বিদেশের সর্বশেষ সংবাদ পড়ুন মধুপুরের সকল নিউজে।">
+  <meta name="theme-color" content="#b71c1c">
+  <meta name="robots" content="index, follow">
+
+  <meta name="google-site-verification" content="GFCDDgbsiOVMVPLxlcSIXWIvRHoS6-ibiJgst3YeKE0">
   <meta name="google-site-verification" content="z53CG20HfI12-myjObpEPT4pEdj98Nwr1k-mo3Abxx4">
   <meta name="google-site-verification" content="ah-ly9jxfHBdYNkLngsqJATcJJps4ygOsVCwoGQGAdY">
 
-  <title>মধুপুরের সকল নিউজ | সত্যের সন্ধানে, মানুষের পাশে</title>
-  <meta name="description" content="মধুপুরের সকল নিউজে পড়ুন মধুপুর, টাঙ্গাইল, জাতীয়, রাজনীতি, শিক্ষা, খেলাধুলা, কৃষি ও আন্তর্জাতিকসহ দেশ-বিদেশের সর্বশেষ সংবাদ। সত্যের সন্ধানে, মানুষের পাশে।">
-  <meta name="theme-color" content="#075b3b">
   <link rel="canonical" href="https://madhupurnews.com/">
-  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
 
   <style>
+    :root {
+      --red: #b71c1c;
+      --dark-red: #8e1515;
+      --green: #176b3a;
+      --dark: #242424;
+      --muted: #666;
+      --border: #e6e6e6;
+      --background: #f5f5f5;
+      --white: #fff;
+      --shadow: 0 3px 14px rgba(0,0,0,.07);
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -27,336 +47,561 @@
 
     body {
       margin: 0;
-      background: #f2f7f3;
-      color: #192a21;
-      font-family: system-ui, "Noto Sans Bengali", sans-serif;
+      background: var(--background);
+      color: var(--dark);
+      font-family: "Noto Sans Bengali", system-ui, sans-serif;
+      line-height: 1.7;
     }
 
     a {
+      color: inherit;
       text-decoration: none;
     }
 
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1200px, calc(100% - 30px));
+      margin: auto;
+    }
+
+    /* Top bar */
+
     .topbar {
-      background: #073d2b;
+      background: #252525;
       color: #fff;
-      padding: 9px 15px;
       font-size: 13px;
+      padding: 7px 0;
     }
 
     .topbar-inner {
-      max-width: 1180px;
-      margin: auto;
       display: flex;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
     }
 
+    /* Header */
+
     .brand {
-      background: linear-gradient(135deg, #ffffff, #eaf7ef);
-      padding: 18px 15px;
-      border-bottom: 5px solid #087345;
+      background: #fff;
+      border-bottom: 4px solid var(--red);
+      padding: 15px 0;
     }
 
     .brand-inner {
-      max-width: 1180px;
-      margin: auto;
-      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      min-height: 100px;
     }
 
     .brand-logo {
-      width: 110px;
-      height: 110px;
+      width: 95px;
+      height: 95px;
       object-fit: contain;
-      margin: 0 auto 10px;
-      display: block;
+      flex-shrink: 0;
     }
 
     .brand-banner {
       display: block;
-      width: 100%;
-      max-height: 320px;
+      width: min(700px, 100%);
+      max-height: 230px;
       object-fit: contain;
-      margin: auto;
-      border-radius: 14px;
-      box-shadow: 0 5px 20px #073d2b20;
     }
 
     .banner-fallback {
-      padding: 25px 10px;
-      color: #087345;
+      text-align: center;
+      color: var(--red);
       font-size: 28px;
       font-weight: 900;
     }
 
     .banner-fallback small {
       display: block;
-      font-size: 14px;
       color: #555;
-      margin-top: 5px;
+      font-size: 14px;
+      font-weight: 500;
     }
 
+    /* Navigation */
+
     nav {
+      background: var(--red);
+      border-bottom: 3px solid var(--dark-red);
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: linear-gradient(90deg, #06452f, #0a8b50);
-      box-shadow: 0 3px 12px #0002;
+      z-index: 100;
+      box-shadow: 0 3px 10px rgba(0,0,0,.13);
     }
 
     .nav-inner {
-      max-width: 1180px;
-      margin: auto;
       display: flex;
-      justify-content: center;
-      gap: 15px;
+      align-items: center;
+      gap: 5px;
       overflow-x: auto;
-      padding: 13px 15px;
       white-space: nowrap;
       scrollbar-width: none;
+      padding: 8px 0;
     }
 
     .nav-inner::-webkit-scrollbar {
       display: none;
     }
 
-    nav a {
+    .nav-inner a {
       color: #fff;
-      font-size: 14px;
-      font-weight: 800;
-      padding: 9px 13px;
-      border-radius: 20px;
+      padding: 10px 16px;
+      border-radius: 5px;
+      font-size: 15px;
+      font-weight: 700;
+      flex-shrink: 0;
       transition: .2s;
     }
 
-    nav a:hover {
-      background: #ffffff25;
-      color: #ffe17b;
+    .nav-inner a:hover {
+      background: #fff;
+      color: var(--red);
     }
 
+    /* Breaking news */
+
     .breaking {
-  display: flex;
-  align-items: center;
-  background: #fff;
-  border-bottom: 1px solid #e5eae6;
-  overflow: hidden;
-}
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #fff;
+      border-bottom: 2px solid var(--red);
+      min-height: 46px;
+    }
 
-.breaking strong {
-  background: #d92e2e;
-  color: #fff;
-  padding: 13px 17px;
-  white-space: nowrap;
-  font-size: 14px;
-  z-index: 1;
-}
+    .breaking-label {
+      background: var(--red);
+      color: #fff;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+      z-index: 2;
+    }
 
-.breaking-track {
-  flex: 1;
-  overflow: hidden;
-  white-space: nowrap;
-}
+    .breaking-track {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
 
-.breaking-text {
-  display: inline-block;
-  padding-left: 100%;
-  font-size: 14px;
-  color: #354c3d;
-  animation: breaking-scroll 18s linear infinite;
-}
+    .breaking-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: ticker 24s linear infinite;
+      font-size: 14px;
+      color: #333;
+    }
 
-@keyframes breaking-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-100%);
-  }
-}
+    .breaking:hover .breaking-text {
+      animation-play-state: paused;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-100%); }
+    }
+
+    /* Main */
 
     main {
-      max-width: 1180px;
-      margin: 25px auto;
-      padding: 0 15px;
+      padding-top: 20px;
+      padding-bottom: 35px;
     }
 
     .ad {
-      background: #edf2ee;
-      border: 1px dashed #bdcfc3;
-      border-radius: 10px;
+      background: #fff;
+      border: 1px dashed #ccc;
+      border-radius: 8px;
+      padding: 17px;
       text-align: center;
-      padding: 18px;
-      margin: 22px 0;
-      color: #78877e;
+      color: #888;
       font-size: 13px;
+      margin: 20px 0;
     }
+
+    /* Search */
+
+    .search-container {
+      display: flex;
+      gap: 8px;
+      max-width: 760px;
+      margin: 22px auto;
+      background: #fff;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-container input {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 13px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .search-container input:focus {
+      border-color: var(--red);
+    }
+
+    .search-container button {
+      border: 0;
+      border-radius: 7px;
+      padding: 10px 16px;
+      color: #fff;
+      background: var(--red);
+      font-weight: 800;
+    }
+
+    .search-container button:hover {
+      background: var(--dark-red);
+    }
+
+    .search-container #clear-search {
+      color: var(--red);
+      background: #fff;
+      border: 1px solid var(--red);
+    }
+
+    .search-container #clear-search:hover {
+      background: var(--red);
+      color: #fff;
+    }
+
+    /* Sorting */
+
+    .sort-container {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin: 12px auto 18px;
+    }
+
+    .sort-container label {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .sort-container select {
+      padding: 9px 12px;
+      border: 1px solid var(--red);
+      border-radius: 7px;
+      background: var(--red);
+      color: #fff;
+      outline: none;
+      max-width: 230px;
+    }
+
+    .sort-container option {
+      background: #fff;
+      color: #222;
+    }
+
+    /* Categories */
+
+    .category-inner {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      scrollbar-width: none;
+    }
+
+    .category-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-btn {
+      flex-shrink: 0;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      padding: 7px 15px;
+      color: var(--red);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .category-btn:hover,
+    .category-btn.active {
+      color: #fff;
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    /* Section heading */
 
     .section-title {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
-      border-bottom: 3px solid #dcebe0;
       margin: 30px 0 18px;
-      padding-bottom: 10px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--red);
     }
 
     .section-title h2 {
-      font-size: 23px;
-      color: #075b3b;
       margin: 0;
+      font-size: 23px;
+      color: var(--red);
       font-weight: 900;
     }
 
-    .section-title h2:before {
+    .section-title h2::before {
       content: "";
       display: inline-block;
       width: 6px;
-      height: 24px;
-      background: #df3434;
-      border-radius: 5px;
+      height: 23px;
       margin-right: 10px;
       vertical-align: -4px;
+      background: var(--red);
+      border-radius: 4px;
     }
 
     .section-subtitle {
-      color: #78877e;
       font-size: 12px;
+      color: #888;
     }
+
+    /* Featured news */
+
+    #featured-news {
+      margin-bottom: 22px;
+    }
+
+    .featured-card {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .featured-image {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      object-fit: cover;
+      background: #eee;
+    }
+
+    .featured-content {
+      padding: 25px;
+      align-self: center;
+    }
+
+    .featured-label {
+      color: var(--red);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .featured-content h2 {
+      margin: 9px 0;
+      font-size: 25px;
+      line-height: 1.7;
+    }
+
+    .featured-content p {
+      color: #666;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    /* News grid */
 
     #news, #video-news {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      gap: 18px;
     }
 
-    article {
-      background: #fff;
-      border: 1px solid #e1ebe4;
-      border-radius: 16px;
+    .news-card {
+      min-width: 0;
       overflow: hidden;
-      box-shadow: 0 5px 18px #123b2412;
-      transition: transform .25s, box-shadow .25s;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      box-shadow: var(--shadow);
+      transition: transform .2s, box-shadow .2s;
     }
 
-    article:hover {
+    .news-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 9px 24px #153b241c;
+      box-shadow: 0 8px 20px rgba(0,0,0,.12);
     }
 
-    article img, article video {
+    .news-media {
       display: block;
       width: 100%;
-      height: 205px;
+      height: 215px;
       object-fit: cover;
-      background: #e9efeb;
-    }
-
-    article img {
-      transition: transform .3s;
-    }
-
-    article:hover img {
-      transform: scale(1.03);
+      background: #eee;
     }
 
     .card-body {
-      padding: 18px;
+      padding: 16px;
     }
 
-    article small {
+    .card-meta {
       display: inline-block;
-      color: #16804e;
+      color: var(--red);
       font-size: 12px;
       font-weight: 800;
-      margin-bottom: 5px;
+      margin-bottom: 7px;
     }
 
-    article h3 {
-      font-size: 19px;
+    .card-body h3 {
+      margin: 7px 0 10px;
+      font-size: 18px;
       line-height: 1.7;
-      margin: 8px 0;
-      color: #173f2c;
+      font-weight: 900;
     }
 
-    article h3 a {
-      color: inherit;
+    .card-body h3 a:hover {
+      color: var(--red);
     }
 
-    article h3 a:hover {
-      color: #d52e2e;
-    }
-
-    article p {
-      color: #637168;
+    .card-body p {
+      color: #666;
       font-size: 14px;
       line-height: 1.85;
       margin: 8px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .video-label {
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 800;
     }
 
     .read-more {
       display: inline-block;
-      margin-top: 8px;
-      color: #087345;
+      margin-top: 10px;
+      padding: 8px 15px;
+      background: var(--red);
+      color: #fff;
+      border-radius: 5px;
       font-size: 13px;
       font-weight: 800;
-      background: #e9f6ee;
-      padding: 8px 14px;
-      border-radius: 20px;
-      transition: .2s;
     }
 
     .read-more:hover {
-      background: #087345;
-      color: white;
+      background: var(--dark-red);
     }
 
-    .video-label {
-      color: #d42c2c !important;
+    .share-action {
+      display: inline-block;
+      margin: 10px 5px 0 0;
+      padding: 8px 11px;
+      border: 0;
+      border-radius: 5px;
+      color: #fff;
+      font-size: 12px;
       font-weight: 800;
+      cursor: pointer;
     }
+
+    .facebook-share {
+      background: #1877f2;
+    }
+
+    .whatsapp-share {
+      background: #168b45;
+    }
+
+    .copy-share {
+      background: #555;
+    }
+
+    .share-action:hover {
+      opacity: .85;
+    }
+
+    /* Status messages */
 
     .message {
-      background: #fff;
-      padding: 25px;
-      border-radius: 12px;
-      text-align: center;
-      color: #64736a;
       grid-column: 1 / -1;
-      border: 1px solid #e5ece7;
+      padding: 25px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: #666;
+      text-align: center;
     }
+
+    .search-highlight {
+      background: #ffeb3b;
+      color: #9b1717;
+      font-weight: 900;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+
+    #search-result-count {
+      margin: 10px 0;
+      padding: 10px;
+      color: #555;
+      background: #fff;
+      border-radius: 7px;
+      font-size: 13px;
+    }
+
+    /* Contact */
 
     .contact {
       background: #fff;
-      padding: 25px;
-      border-radius: 13px;
-      border: 1px solid #e3ebe5;
-      box-shadow: 0 4px 15px #153b2410;
-      line-height: 1.9;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 22px;
+      box-shadow: var(--shadow);
     }
 
     .contact h2 {
-      color: #087345;
       margin-top: 0;
+      color: var(--red);
     }
 
     .contact a {
-      color: #087345;
+      color: var(--red);
       font-weight: 800;
     }
 
+    /* Footer */
+
     footer {
-      background: #073d2b;
+      background: #252525;
+      border-top: 4px solid var(--red);
       color: #fff;
       text-align: center;
-      padding: 30px 15px;
-      margin-top: 40px;
-    }
-
-    footer p {
-      color: #d8ebe0;
-      font-size: 14px;
-      margin: 8px 0;
+      padding: 28px 15px;
     }
 
     .footer-name {
@@ -364,997 +609,198 @@
       font-weight: 900;
     }
 
-    .footer-line {
-      max-width: 1180px;
-      margin: 18px auto 0;
-      border-top: 1px solid #ffffff30;
-      padding-top: 15px;
+    footer p {
+      color: #ddd;
+      font-size: 13px;
+      margin: 7px 0;
     }
 
-    @media(max-width: 850px) {
+    .footer-line {
+      max-width: 1200px;
+      margin: 15px auto 0;
+      padding-top: 13px;
+      border-top: 1px solid #ffffff30;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 850px) {
       #news, #video-news {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+
+      .featured-card {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .featured-image {
+        min-height: 260px;
+      }
     }
 
-    @media(max-width: 560px) {
-  .brand {
-    padding: 8px;
-  }
+    @media (max-width: 600px) {
+      .container {
+        width: calc(100% - 22px);
+      }
 
-  .brand-logo {
-    width: 85px;
-    height: 85px;
-  }
+      .brand {
+        padding: 9px 0;
+      }
 
-  .brand-banner {
-    border-radius: 5px;
-  }
+      .brand-inner {
+        flex-direction: column;
+        gap: 7px;
+      }
 
-  #news,
-  #video-news {
-    grid-template-columns: 1fr;
-  }
+      .brand-logo {
+        width: 65px;
+        height: 65px;
+      }
 
-  .news-card {
-    padding: 14px;
-    margin-bottom: 14px;
-  }
+      .brand-banner {
+        max-width: 100%;
+        max-height: 150px;
+      }
 
-  .news-card h3 {
-    font-size: 18px;
-  }
+      .banner-fallback {
+        font-size: 21px;
+      }
 
-  .news-card p {
-    font-size: 14px;
-  }
-}
       .nav-inner {
-        justify-content: flex-start;
-        gap: 8px;
-        padding: 11px;
+        padding: 7px 0;
       }
 
-      nav a {
+      .nav-inner a {
         padding: 8px 11px;
+        font-size: 13px;
       }
 
-      main {
-        margin: 15px auto;
+      .breaking-label {
+        padding: 9px 9px;
+        font-size: 11px;
       }
 
-      #news, #video-news {
-        grid-template-columns: 1fr;
+      .breaking-text {
+        font-size: 12px;
       }
 
-      article img, article video {
-        height: 205px;
+      .search-container {
+        margin: 14px auto;
+        padding: 7px;
+        gap: 5px;
+      }
+
+      .search-container input {
+        padding: 10px 7px;
+        font-size: 13px;
+      }
+
+      .search-container button {
+        padding: 9px 9px;
+        font-size: 12px;
+      }
+
+      .sort-container {
+        justify-content: space-between;
+      }
+
+      .sort-container label {
+        font-size: 12px;
+      }
+
+      .sort-container select {
+        max-width: 65%;
+        font-size: 12px;
       }
 
       .section-title h2 {
-        font-size: 20px;
+        font-size: 19px;
       }
 
       .section-subtitle {
         display: none;
       }
 
-      .breaking strong {
-        padding: 12px 10px;
-        font-size: 12px;
+      #news, #video-news {
+        grid-template-columns: 1fr;
+        gap: 14px;
       }
 
-      .breaking span {
-        font-size: 12px;
+      .news-media {
+        height: 210px;
       }
 
-      .banner-fallback {
-        font-size: 23px;
+      .card-body {
+        padding: 14px;
+      }
+
+      .card-body h3 {
+        font-size: 17px;
+      }
+
+      .featured-card {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-image {
+        height: 220px;
+        min-height: 0;
+      }
+
+      .featured-content {
+        padding: 15px;
+      }
+
+      .featured-content h2 {
+        font-size: 20px;
+      }
+
+      .contact {
+        padding: 16px;
       }
     }
-    .category-bar {
-  max-width: 1180px;
-  margin: 18px auto 0;
-  padding: 0 15px;
-}
-.category-inner {
-  display: flex;
-  gap: 9px;
-  overflow-x: auto;
-  padding: 10px;
-  background: #fff;
-  border: 1px solid #e1ebe4;
-  border-radius: 12px;
-  scrollbar-width: none;
-}
-.category-inner::-webkit-scrollbar {
-  display: none;
-}
-.category-btn {
-  flex: 0 0 auto;
-  border: 1px solid #cfe3d5;
-  border-radius: 20px;
-  background: #f1f8f3;
-  color: #075b3b;
-  padding: 8px 15px;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 800;
-  cursor: pointer;
-}
-.category-btn.active,
-.category-btn:hover {
-  background: #087345;
-  color: #fff;
-  border-color: #087345;
-}
-
-/* Modern News Card Design */
-#news article,
-#video-news article {
-  background: #ffffff;
-  border: 1px solid #e2eee5;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 5px 20px rgba(7, 91, 59, 0.09);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-#news article:hover,
-#video-news article:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 28px rgba(7, 91, 59, 0.16);
-}
-
-#news article img,
-#news article video,
-#video-news article img,
-#video-news article video {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  display: block;
-  background: #eaf2ec;
-}
-
-#news .card-body,
-#video-news .card-body {
-  padding: 19px;
-}
-
-#news article small,
-#video-news article small {
-  display: inline-block;
-  background: #e8f6ed;
-  color: #087345;
-  padding: 5px 11px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-#news article h3,
-#video-news article h3 {
-  font-size: 19px;
-  line-height: 1.65;
-  font-weight: 900;
-  margin: 12px 0;
-  color: #173f2c;
-}
-
-#news article p,
-#video-news article p {
-  color: #65746a;
-  line-height: 1.8;
-  font-size: 14px;
-}
-
-#news .read-more,
-#video-news .read-more {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 9px 17px;
-  border-radius: 25px;
-  background: #087345;
-  color: #ffffff;
-  font-weight: 800;
-  transition: background 0.2s ease;
-}
-
-#news .read-more:hover,
-#video-news .read-more:hover {
-  background: #06452f;
-}
-
-@media (max-width: 560px) {
-  #news article img,
-  #news article video,
-  #video-news article img,
-  #video-news article video {
-    height: 210px;
-  }
-
-  #news .card-body,
-  #video-news .card-body {
-    padding: 16px;
-  }
-}
-
-/* News Search Box Design */
-
-/* Modern News Search Box */
-.search-container {
-  max-width: 760px;
-  margin: 22px auto;
-  padding: 14px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: #ffffff;
-  border: 2px solid #e60000;
-  border-radius: 20px;
-  box-shadow: 0 5px 20px rgba(230, 0, 0, 0.12);
-  transition: all 0.3s ease;
-}
-.search-container:focus-within {
-  box-shadow: 0 0 12px rgba(230, 0, 0, 0.25);
-  border-color: #b30000;
-}
-
-.search-container:focus-within {
-  box-shadow: 0 7px 25px rgba(7, 91, 59, 0.18);
-}
-
-.search-container input {
-  flex: 1;
-  min-width: 0;
-  padding: 15px 18px;
-  border: 2px solid #e5e5e5;
-  border-radius: 12px;
-  background: #fffafa;
-  color: #222;
-  font-size: 16px;
-  outline: none;
-  transition: all 0.3s ease;
-}
-
-.search-container input:focus {
-  border-color: #e60000;
-  background: #ffffff;
-  box-shadow: 0 0 8px rgba(230, 0, 0, 0.15);
-}
-
-.search-container input::placeholder {
-  color: #999999;
-}
-
-.search-container input:focus {
-  border-color: #087345;
-  background: #ffffff;
-}
-
-.search-container button {
-  padding: 13px 17px;
-  background: linear-gradient(135deg, #087345, #0a9254);
-  color: #ffffff;
-  border: none;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.search-container button:hover {
-  background: #06452f;
-  transform: translateY(-2px);
-}
-
-.search-container #clear-search {
-  background: #ffffff;
-  color: #e60000;
-  border: 2px solid #e60000;
-  padding: 13px 17px;
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.search-container #clear-search:hover {
-  background: #e60000;
-  color: #ffffff;
-  transform: scale(1.05);
-}
-
-.search-container #clear-search:hover {
-  background: #d92e2e;
-  color: #ffffff;
-}
-
-@media (max-width: 560px) {
-  .search-container {
-    margin: 15px 12px;
-    padding: 9px;
-    gap: 6px;
-    border-radius: 13px;
-  }
-
-  .search-container input {
-    padding: 12px 9px;
-    font-size: 14px;
-  }
-
-  .search-container button {
-    padding: 12px 10px;
-    font-size: 13px;
-  }
-
-  .search-container #clear-search {
-    padding: 12px 10px;
-  }
-}
-
-/* Modern Red and White News Cards */
-#news article {
-  background: #ffffff;
-  border: 1px solid #eeeeee;
-  border-radius: 12px;
-  overflow: hidden;
-  margin-bottom: 20px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-#news article:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 7px 20px rgba(0,0,0,0.12);
-}
-
-#news article img,
-#news article video {
-  width: 100%;
-  display: block;
-  object-fit: cover;
-  max-height: 260px;
-}
-
-#news .card-body {
-  padding: 16px;
-}
-
-#news .card-body small {
-  color: #c62828;
-  font-weight: 700;
-}
-
-#news .card-body h3 a {
-  color: #222222;
-  text-decoration: none;
-  font-size: 19px;
-  line-height: 1.6;
-}
-
-#news .card-body h3 a:hover {
-  color: #c62828;
-}
-
-#news .card-body p {
-  color: #555555;
-  line-height: 1.8;
-}
-
-#news .read-more {
-  display: inline-block;
-  background: #c62828;
-  color: #ffffff;
-  padding: 8px 16px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-#news .read-more:hover {
-  background: #a51d1d;
-}
-
-/* Modern Red News Header */
-.topbar {
-  background: #a51d1d;
-  color: #ffffff;
-  padding: 9px 15px;
-  font-size: 13px;
-}
-
-.topbar-inner {
-  max-width: 1200px;
-  margin: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-
-header.brand {
-  background: #ffffff;
-  border-bottom: 4px solid #c62828;
-  padding: 18px 15px;
-}
-
-.brand-inner {
-  max-width: 1200px;
-  margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-}
-
-.brand-logo {
-  width: 95px;
-  height: 95px;
-  object-fit: contain;
-}
-
-.brand-banner {
-  max-width: 650px;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-.banner-fallback {
-  color: #b71c1c;
-  font-size: 28px;
-  font-weight: 800;
-  text-align: center;
-}
-
-.banner-fallback small {
-  display: block;
-  font-size: 14px;
-  color: #555555;
-  margin-top: 5px;
-}
-
-@media (max-width: 600px) {
-  .brand-inner {
-    gap: 10px;
-  }
-
-  .brand-logo {
-    width: 65px;
-    height: 65px;
-  }
-
-  .brand-banner {
-    max-width: calc(100% - 75px);
-  }
-
-  .banner-fallback {
-    font-size: 20px;
-  }
-}
-
-/* Red and White Navigation Menu */
-nav {
-  background: #b71c1c;
-  width: 100%;
-  border-bottom: 3px solid #8e1515;
-}
-
-.nav-inner {
-  max-width: 1200px;
-  margin: auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px;
-  padding: 10px;
-}
-
-.nav-inner a {
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 17px;
-  padding: 13px 18px;
-  border-radius: 7px;
-  transition: 0.2s;
-}
-
-.nav-inner a:hover {
-  background: #ffffff;
-  color: #b71c1c;
-}
-
-@media (max-width: 600px) {
-  .nav-inner {
-    justify-content: center;
-    gap: 4px;
-    padding: 8px 5px;
-  }
-
-  .nav-inner a {
-    font-size: 14px;
-    padding: 10px 9px;
-  }
-}
-
-/* Mobile Navigation Fix */
-@media (max-width: 600px) {
-  .nav-inner {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    overflow-x: auto;
-    white-space: nowrap;
-    scrollbar-width: none;
-  }
-
-  .nav-inner::-webkit-scrollbar {
-    display: none;
-  }
-
-  .nav-inner a {
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
-}
-.search-container #search-btn {
-  background: #e60000 !important;
-  background-color: #e60000 !important;
-  color: #ffffff !important;
-  border: 1px solid #e60000 !important;
-}
-
-.search-container #search-btn:hover {
-  background: #b30000 !important;
-  color: #ffffff !important;
-}
- @media (max-width: 600px) {
-  .search-container {
-    margin: 15px 10px;
-    padding: 9px;
-    gap: 7px;
-    border-radius: 14px;
-  }
-
-  .search-container input {
-    padding: 12px 10px;
-    font-size: 14px;
-  }
-
-  .search-container #search-btn,
-  .search-container #clear-search {
-    padding: 12px 10px;
-    font-size: 14px;
-  }
-}
- /* Search Highlight */
-.search-highlight {
-  background: #ffeb3b;
-  color: #b71c1c;
-  font-weight: 900;
-  padding: 2px 4px;
-  border-radius: 4px;
-}
-
-/* News Sort Design */
-.sort-container {
-  max-width: 760px;
-  margin: 12px auto 18px;
-  padding: 12px 15px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-  background: #ffffff;
-  border: 1px solid #e5dada;
-  border-radius: 12px;
-}
-
-.sort-container label {
-  color: #a51d1d;
-  font-size: 14px;
-  font-weight: 800;
-}
-
-.sort-container select {
-  padding: 10px 14px;
-  border: 1px solid #c62828;
-  border-radius: 8px;
-  background: #fff;
-  color: #333;
-  font-size: 14px;
-  font-weight: 700;
-  outline: none;
-}
-
-@media (max-width: 560px) {
-  .sort-container {
-    margin: 10px 12px;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .sort-container select {
-    max-width: 65%;
-    font-size: 13px;
-  }
-}
-
-/* News Sort Dropdown Design */
-#news-sort {
-  padding: 10px 14px;
-  border: 2px solid #e53935;
-  border-radius: 8px;
-  background: #ffffff;
-  color: #333333;
-  font-size: 15px;
-  font-weight: 600;
-  outline: none;
-  cursor: pointer;
-  margin: 10px 0;
-  max-width: 100%;
-}
-#news-sort {
-  background: #b71c1c;
-  color: #ffffff;
-  border: 1px solid #b71c1c;
-  border-radius: 8px;
-  padding: 10px 14px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  outline: none;
-  margin: 10px 0;
-  max-width: 100%;
-}
-
-#news-sort:hover {
-  background: #8e0000;
-  border-color: #8e0000;
-}
-
-#news-sort option {
-  background: #ffffff;
-  color: #b71c1c;
-  font-weight: bold;
-}
-
-#news-sort:focus {
-  border-color: #b71c1c;
-  box-shadow: 0 0 5px rgba(229, 57, 53, 0.3);
-}
-.news-card {
-  background: #ffffff;
-  border: 1px solid #e5e5e5;
-  border-radius: 14px;
-  padding: 18px;
-  margin-bottom: 18px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  transition: 0.3s ease;
-}
-
-.news-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
-}
-.news-card h3 {
-  color: #b71c1c;
-  font-size: 20px;
-  line-height: 1.5;
-  margin-bottom: 10px;
-}
-
-.news-card h3 a {
-  color: #b71c1c;
-  text-decoration: none;
-}
-
-.news-card h3 a:hover {
-  color: #8e0000;
-}
-}
-.news-card p {
-  color: #444444;
-  font-size: 15px;
-  line-height: 1.8;
-  margin-top: 8px;
-  overflow-wrap: break-word;
-  word-break: normal;
-}
-
-.news-card .read-more {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 9px 16px;
-  background: #b71c1c;
-  color: #ffffff;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: 0.3s ease;
-}
-
-.news-card .read-more:hover {
-  background: #8e0000;
-  transform: translateY(-2px);
-}
-
-.news-card .read-more:hover {
-  background: #8e0000;
-}
-.facebook-share {
-  display: inline-block;
-  background: #1877f2;
-  color: #ffffff !important;
-  padding: 9px 14px;
-  border-radius: 6px;
-  font-weight: bold;
-  text-decoration: none;
-  margin-top: 10px;
-}
-
-.facebook-share:hover {
-  background: #0d5dbf;
-}
-.share-action {
-  display: inline-block;
-  border: none;
-  cursor: pointer;
-  margin: 10px 5px 0 0;
-  padding: 10px 14px;
-  border-radius: 7px;
-  color: white;
-  font-size: 13px;
-  font-weight: bold;
-  text-decoration: none;
-}
-
-.whatsapp-share {
-  background: #168b45;
-}
-
-.share-action:hover {
-  opacity: 0.85;
-}
-
-/* Professional Bangladesh News Portal Design */
-body {
-  background: #f5f5f5;
-  color: #222;
-  font-family: "Noto Sans Bengali", system-ui, sans-serif;
-}
-
-.topbar {
-  background: #a51d1d;
-  color: #fff;
-}
-
-header.brand {
-  background: #fff;
-  border-bottom: 4px solid #b71c1c;
-}
-
-.brand-inner {
-  max-width: 1200px;
-}
-
-nav {
-  background: #b71c1c;
-  border-bottom: 3px solid #8e1515;
-}
-
-.nav-inner {
-  justify-content: flex-start;
-  gap: 5px;
-}
-
-nav a {
-  color: #fff;
-  border-radius: 5px;
-}
-
-nav a:hover {
-  background: #fff;
-  color: #b71c1c;
-}
-
-.breaking {
-  border-bottom: 2px solid #b71c1c;
-}
-
-.breaking strong {
-  background: #b71c1c;
-}
-
-main {
-  max-width: 1200px;
-}
-
-.section-title {
-  border-bottom: 2px solid #b71c1c;
-}
-
-.section-title h2 {
-  color: #a51d1d;
-}
-
-.section-title h2:before {
-  background: #b71c1c;
-}
-
-#news article,
-#video-news article {
-  border-radius: 8px;
-  border: 1px solid #e5e5e5;
-  box-shadow: 0 3px 12px #00000010;
-}
-
-#news article:first-child {
-  border-top: 4px solid #b71c1c;
-}
-
-#news article h3,
-#video-news article h3 {
-  color: #222;
-}
-
-#news article h3 a:hover {
-  color: #b71c1c;
-}
-
-#news article small {
-  color: #b71c1c;
-}
-
-.read-more {
-  background: #b71c1c;
-  color: #fff;
-  border-radius: 5px;
-}
-
-.read-more:hover {
-  background: #8e1515;
-}
-
-footer {
-  background: #252525;
-  border-top: 4px solid #b71c1c;
-}
-
-@media(max-width: 600px) {
-  .brand-inner {
-    flex-direction: column;
-  }
-
-  .nav-inner {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-  }
-
-  #news,
-  #video-news {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Featured Lead News Design */
-#featured-news {
-  margin: 0 0 24px;
-}
-
-.featured-card {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  background: #fff;
-  border: 1px solid #e2e2e2;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 4px 15px #00000012;
-}
-
-.featured-card img {
-  width: 100%;
-  height: 100%;
-  min-height: 320px;
-  object-fit: cover;
-}
-
-.featured-content {
-  padding: 24px;
-  align-self: center;
-}
-
-.featured-label {
-  color: #b71c1c;
-  font-size: 16px;
-  font-weight: 800;
-  margin-bottom: 10px;
-}
-
-.featured-card h2 {
-  color: #222;
-  font-size: 26px;
-  line-height: 1.6;
-  margin: 8px 0 12px;
-}
-
-.featured-card p {
-  color: #555;
-  font-size: 16px;
-  line-height: 1.8;
-}
-
-.featured-card .read-more {
-  display: inline-block;
-  padding: 9px 18px;
-  margin-top: 10px;
-  background: #b71c1c;
-  color: #fff;
-  text-decoration: none;
-  border-radius: 5px;
-}
-
-@media (max-width: 650px) {
-  .featured-card {
-    grid-template-columns: 1fr;
-  }
-
-  .featured-card img {
-    height: 220px;
-    min-height: 0;
-  }
-
-  .featured-content {
-    padding: 16px;
-  }
-
-  .featured-card h2 {
-    font-size: 21px;
-  }
-}
-
- </style>
+  </style>
 </head>
 
 <body>
 
-<div class="topbar">
-    <div class="topbar-inner">
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
       <span>📍 মধুপুর, টাঙ্গাইল</span>
-      <span id="today"></span>
+      <span id="today">তারিখ লোড হচ্ছে...</span>
     </div>
   </div>
 
+  <!-- Header -->
   <header class="brand">
-    <div class="brand-inner">
+    <div class="container brand-inner">
 
       <img
         src="madhupur-news-logo.png"
         alt="মধুপুরের সকল নিউজ লোগো"
         class="brand-logo"
+        onerror="this.style.display='none'"
       >
- <img
+
+      <img
         src="madhupur-news-banner.png"
         alt="মধুপুরের সকল নিউজ"
         class="brand-banner"
-        onerror="this.style.display='none';document.getElementById('banner-fallback').style.display='block';"
+        onerror="this.style.display='none';document.getElementById('banner-fallback').style.display='block'"
       >
- <div id="banner-fallback" class="banner-fallback" style="display:none">
+
+      <div id="banner-fallback" class="banner-fallback" style="display:none">
         মধুপুরের সকল নিউজ
         <small>সত্যের সন্ধানে, মানুষের পাশে</small>
       </div>
 
-    
     </div>
   </header>
 
+  <!-- Navigation -->
   <nav>
-    <div class="nav-inner">
+    <div class="container nav-inner">
       <a href="index.html">⌂ হোম</a>
       <a href="#news-section">সর্বশেষ সংবাদ</a>
       <a href="#video-section">ভিডিও সংবাদ</a>
@@ -1363,68 +809,79 @@ footer {
     </div>
   </nav>
 
-  <!-- News Search Box -->
-  <div class="search-container">
-    <input
-      type="text"
-      id="news-search"
-      placeholder="আপনার পছন্দের সংবাদ খুঁজুন..."
-    >
-    <button id="search-btn">🔍 খুঁজুন</button>
-    <button id="clear-search" type="button">✖</button>
-  </div>
-  
-<!-- News Sort Option -->
-<div class="sort-container">
-  <label for="news-sort">সংবাদ সাজান:</label>
-  <select id="news-sort">
-    <option value="newest">সর্বশেষ সংবাদ আগে</option>
-    <option value="oldest">পুরোনো সংবাদ আগে</option>
-  </select>
-</div>
+  <!-- Search -->
+  <div class="container">
+    <div class="search-container">
+      <input
+        type="search"
+        id="news-search"
+        placeholder="আপনার পছন্দের সংবাদ খুঁজুন..."
+        aria-label="সংবাদ খুঁজুন"
+      >
+      <button id="search-btn" type="button">🔍 খুঁজুন</button>
+      <button id="clear-search" type="button">✖</button>
+    </div>
 
-<div class="category-bar" aria-label="সংবাদের ক্যাটাগরি">
-  <div class="category-inner" id="category-menu">
-    <button class="category-btn active" data-category="সব সংবাদ">সব সংবাদ</button>
-    <button class="category-btn" data-category="মধুপুর">মধুপুর</button>
-    <button class="category-btn" data-category="টাঙ্গাইল">টাঙ্গাইল</button>
-    <button class="category-btn" data-category="জাতীয়">জাতীয়</button>
-    <button class="category-btn" data-category="রাজনীতি">রাজনীতি</button>
-    <button class="category-btn" data-category="শিক্ষা">শিক্ষা</button>
-    <button class="category-btn" data-category="খেলাধুলা">খেলাধুলা</button>
-    <button class="category-btn" data-category="আন্তর্জাতিক">আন্তর্জাতিক</button>
-    <button class="category-btn" data-category="কৃষি">কৃষি</button>
-  </div>
-</div>
-  <div class="breaking">
-  <strong>⚡ ব্রেকিং নিউজ</strong>
-  <div class="breaking-track">
-    <div class="breaking-text" id="breakingText">
-      মধুপুরসহ দেশ-বিদেশের সর্বশেষ সংবাদ জানতে আমাদের সঙ্গেই থাকুন।
+    <!-- Sort -->
+    <div class="sort-container">
+      <label for="news-sort">সংবাদ সাজান:</label>
+      <select id="news-sort">
+        <option value="newest">সর্বশেষ সংবাদ আগে</option>
+        <option value="oldest">পুরোনো সংবাদ আগে</option>
+      </select>
+    </div>
+
+    <!-- Categories -->
+    <div class="category-inner" id="category-menu" aria-label="সংবাদের ক্যাটাগরি">
+      <button type="button" class="category-btn active" data-category="সব সংবাদ">সব সংবাদ</button>
+      <button type="button" class="category-btn" data-category="মধুপুর">মধুপুর</button>
+      <button type="button" class="category-btn" data-category="টাঙ্গাইল">টাঙ্গাইল</button>
+      <button type="button" class="category-btn" data-category="জাতীয়">জাতীয়</button>
+      <button type="button" class="category-btn" data-category="রাজনীতি">রাজনীতি</button>
+      <button type="button" class="category-btn" data-category="শিক্ষা">শিক্ষা</button>
+      <button type="button" class="category-btn" data-category="খেলাধুলা">খেলাধুলা</button>
+      <button type="button" class="category-btn" data-category="আন্তর্জাতিক">আন্তর্জাতিক</button>
+      <button type="button" class="category-btn" data-category="কৃষি">কৃষি</button>
     </div>
   </div>
-</div>
 
-  <main>
+  <!-- Breaking News -->
+  <div class="breaking">
+    <strong class="breaking-label">⚡ ব্রেকিং নিউজ</strong>
+    <div class="breaking-track">
+      <div class="breaking-text" id="breakingText">
+        মধুপুরসহ দেশ-বিদেশের সর্বশেষ সংবাদ জানতে আমাদের সঙ্গেই থাকুন।
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
 
     <div class="ad">বিজ্ঞাপনের স্থান</div>
 
+    <!-- Latest News -->
     <section id="news-section">
-  <div class="section-title">
-    <h2>সর্বশেষ সংবাদ</h2>
-    <span class="section-subtitle">সর্বশেষ প্রকাশিত খবর</span>
-  </div>
 
-  <div id="featured-news"></div>
+      <div class="section-title">
+        <h2>সর্বশেষ সংবাদ</h2>
+        <span class="section-subtitle">সর্বশেষ প্রকাশিত খবর</span>
+      </div>
 
-  <div id="news">
-    <p class="message">সংবাদ লোড হচ্ছে...</p>
-  </div>
-</section>
+      <p id="search-result-count" style="display:none"></p>
+
+      <div id="featured-news"></div>
+
+      <div id="news">
+        <p class="message">সংবাদ লোড হচ্ছে...</p>
+      </div>
+
+    </section>
 
     <div class="ad">বিজ্ঞাপনের স্থান</div>
 
+    <!-- Video News -->
     <section id="video-section">
+
       <div class="section-title">
         <h2>ভিডিও সংবাদ</h2>
         <span class="section-subtitle">দেখুন সর্বশেষ ভিডিও প্রতিবেদন</span>
@@ -1433,9 +890,12 @@ footer {
       <div id="video-news">
         <p class="message">ভিডিও সংবাদ লোড হচ্ছে...</p>
       </div>
+
     </section>
 
+    <!-- Contact -->
     <section id="contact">
+
       <div class="section-title">
         <h2>যোগাযোগ</h2>
       </div>
@@ -1446,15 +906,15 @@ footer {
         <p>📍 এলাকা: মধুপুর, টাঙ্গাইল, বাংলাদেশ</p>
         <p>
           ✉ ইমেইল:
-          <a href="mailto:alamx2345@gmail.com">
-            alamx2345@gmail.com
-          </a>
+          <a href="mailto:alamx2345@gmail.com">alamx2345@gmail.com</a>
         </p>
       </div>
+
     </section>
 
   </main>
 
+  <!-- Footer -->
   <footer>
     <div class="footer-name">মধুপুরের সকল নিউজ</div>
     <p>সত্যের সন্ধানে, মানুষের পাশে</p>
@@ -1466,6 +926,36 @@ footer {
   </footer>
 
   <script>
+    'use strict';
+
+    // =====================================
+    // 1. Basic settings
+    // =====================================
+
+    const FALLBACK_BREAKING =
+      'মধুপুরসহ দেশ-বিদেশের সর্বশেষ সংবাদ জানতে আমাদের সঙ্গেই থাকুন।';
+
+    const ARTICLE_PAGE = 'article.html';
+
+    const newsElement = document.getElementById('news');
+    const videoElement = document.getElementById('video-news');
+    const featuredElement = document.getElementById('featured-news');
+    const breakingElement = document.getElementById('breakingText');
+    const searchInput = document.getElementById('news-search');
+    const sortSelect = document.getElementById('news-sort');
+    const resultCount = document.getElementById('search-result-count');
+
+    let db = null;
+    let allNews = [];
+    let selectedCategory = 'সব সংবাদ';
+    let selectedSort = 'newest';
+    let searchTimer = null;
+    let isLoading = false;
+
+    // =====================================
+    // 2. Date and year
+    // =====================================
+
     document.getElementById('year').textContent =
       new Date().getFullYear();
 
@@ -1477,106 +967,234 @@ footer {
         day: 'numeric'
       });
 
-    function addText(parent, tag, value, className) {
-      const node = document.createElement(tag);
-      node.textContent = value || '';
+    // =====================================
+    // 3. Safe text helper
+    // =====================================
+
+    function addText(parent, tag, value, className = '') {
+      const element = document.createElement(tag);
+
+      element.textContent = value || '';
 
       if (className) {
-        node.className = className;
+        element.className = className;
       }
 
-      parent.appendChild(node);
-      return node;
-    }
-// Highlight Search Keyword
-function highlightText(element, text, keyword) {
-  if (!keyword || !text) {
-    element.textContent = text || '';
-    return;
-  }
+      parent.appendChild(element);
 
-  const lowerText = text.toLowerCase();
-  const lowerKeyword = keyword.toLowerCase();
-  let start = 0;
-
-  while (true) {
-    const index = lowerText.indexOf(lowerKeyword, start);
-
-    if (index === -1) {
-      element.appendChild(
-        document.createTextNode(text.substring(start))
-      );
-      break;
+      return element;
     }
 
-    element.appendChild(
-      document.createTextNode(text.substring(start, index))
-    );
+    // =====================================
+    // 4. Date helper
+    // =====================================
 
-    const mark = document.createElement('span');
-    mark.className = 'search-highlight';
-    mark.textContent = text.substring(index, index + keyword.length);
-    element.appendChild(mark);
+    function getDateValue(value) {
+      if (!value) return 0;
 
-    start = index + keyword.length;
-  }
-}
-    function createNewsCard(news, keyword = '') {
-      const card = document.createElement('article');
-card.className = 'news-card';
-      let media = null;
+      const time = new Date(value).getTime();
 
-      if (news.video_url) {
-        media = document.createElement('video');
-        media.src = news.video_url;
-        media.controls = true;
-        media.preload = 'metadata';
-        media.playsInline = true;
-      } else if (news.image_url) {
-        media = document.createElement('img');
-        media.src = news.image_url;
-        media.alt = news.title || 'সংবাদের ছবি';
-        media.loading = 'lazy';
-        media.onerror = () => media.remove();
-      }
+      return Number.isFinite(time) ? time : 0;
+    }
 
-      if (media) {
-  if (news.image_url && !news.video_url) {
-    const imageLink = document.createElement('a');
+    function formatDate(value) {
+      if (!value) return '';
 
-    imageLink.href = 'article.html?slug=' +
-      encodeURIComponent(news.slug || '');
+      const date = new Date(value);
 
-    imageLink.appendChild(media);
-    card.appendChild(imageLink);
-  } else {
-    card.appendChild(media);
-  }
-}
+      if (isNaN(date.getTime())) return '';
 
-      const body = document.createElement('div');
-      body.className = 'card-body';
-
-      let dateText = '';
-
-if (news.published_at) {
-  const date = new Date(news.published_at);
-
-  if (!isNaN(date.getTime())) {
-    dateText = date.toLocaleDateString('bn-BD') +
-      ' · ' +
+      return date.toLocaleDateString('bn-BD', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      }) + ' · ' +
       date.toLocaleTimeString('bn-BD', {
         hour: '2-digit',
         minute: '2-digit'
       });
-  }
-}
+    }
+
+    // =====================================
+    // 5. Sort news
+    // =====================================
+
+    function sortNews(list) {
+      return [...list].sort((a, b) => {
+        const dateA = getDateValue(a.published_at);
+        const dateB = getDateValue(b.published_at);
+
+        return selectedSort === 'oldest'
+          ? dateA - dateB
+          : dateB - dateA;
+      });
+    }
+
+    // =====================================
+    // 6. Article URL
+    // =====================================
+
+    function getArticleUrl(news) {
+      const slug = news.slug;
+
+      if (!slug) {
+        return ARTICLE_PAGE;
+      }
+
+      return ARTICLE_PAGE + '?slug=' + encodeURIComponent(slug);
+    }
+
+    // =====================================
+    // 7. Search highlighting
+    // =====================================
+
+    function highlightText(element, text, keyword) {
+      const content = String(text || '');
+
+      if (!keyword) {
+        element.textContent = content;
+        return;
+      }
+
+      const lowerContent = content.toLocaleLowerCase();
+      const lowerKeyword = keyword.toLocaleLowerCase();
+
+      let start = 0;
+
+      while (start < content.length) {
+        const index = lowerContent.indexOf(lowerKeyword, start);
+
+        if (index === -1) {
+          element.appendChild(
+            document.createTextNode(content.substring(start))
+          );
+          break;
+        }
+
+        element.appendChild(
+          document.createTextNode(content.substring(start, index))
+        );
+
+        const mark = document.createElement('span');
+        mark.className = 'search-highlight';
+        mark.textContent = content.substring(
+          index,
+          index + keyword.length
+        );
+
+        element.appendChild(mark);
+
+        start = index + keyword.length;
+      }
+    }
+
+    // =====================================
+    // 8. Create share buttons
+    // =====================================
+
+    function addShareButtons(body, news) {
+      const articleUrl = new URL(
+        getArticleUrl(news),
+        window.location.href
+      ).href;
+
+      const title = news.title || 'মধুপুরের সকল নিউজ';
+
+      const facebook = document.createElement('a');
+
+      facebook.href =
+        'https://www.facebook.com/sharer/sharer.php?u=' +
+        encodeURIComponent(articleUrl);
+
+      facebook.target = '_blank';
+      facebook.rel = 'noopener noreferrer';
+      facebook.className = 'share-action facebook-share';
+      facebook.textContent = '🔵 Facebook';
+
+      body.appendChild(facebook);
+
+      const whatsapp = document.createElement('a');
+
+      whatsapp.href =
+        'https://api.whatsapp.com/send?text=' +
+        encodeURIComponent(title + ' ' + articleUrl);
+
+      whatsapp.target = '_blank';
+      whatsapp.rel = 'noopener noreferrer';
+      whatsapp.className = 'share-action whatsapp-share';
+      whatsapp.textContent = '🟢 WhatsApp';
+
+      body.appendChild(whatsapp);
+
+      const copy = document.createElement('button');
+
+      copy.type = 'button';
+      copy.className = 'share-action copy-share';
+      copy.textContent = '🔗 লিংক কপি';
+
+      copy.addEventListener('click', async function() {
+        try {
+          await navigator.clipboard.writeText(articleUrl);
+          copy.textContent = '✓ কপি হয়েছে';
+        } catch (error) {
+          window.prompt('লিংক কপি করুন:', articleUrl);
+        }
+      });
+
+      body.appendChild(copy);
+    }
+
+    // =====================================
+    // 9. Create news card
+    // =====================================
+
+    function createNewsCard(news, keyword = '') {
+      const card = document.createElement('article');
+      card.className = 'news-card';
+
+      const articleUrl = getArticleUrl(news);
+
+      // Video or image
+      if (news.video_url) {
+        const video = document.createElement('video');
+
+        video.className = 'news-media';
+        video.src = news.video_url;
+        video.controls = true;
+        video.preload = 'metadata';
+        video.playsInline = true;
+
+        card.appendChild(video);
+
+      } else if (news.image_url) {
+        const imageLink = document.createElement('a');
+
+        imageLink.href = articleUrl;
+
+        const image = document.createElement('img');
+
+        image.className = 'news-media';
+        image.src = news.image_url;
+        image.alt = news.title || 'সংবাদের ছবি';
+        image.loading = 'lazy';
+
+        image.onerror = function() {
+          image.remove();
+        };
+
+        imageLink.appendChild(image);
+        card.appendChild(imageLink);
+      }
+
+      const body = document.createElement('div');
+      body.className = 'card-body';
 
       addText(
         body,
         'small',
         (news.category || 'সংবাদ') +
-        (dateText ? ' · ' + dateText : '')
+        (news.published_at ? ' · ' + formatDate(news.published_at) : ''),
+        'card-meta'
       );
 
       if (news.video_url) {
@@ -1584,414 +1202,468 @@ if (news.published_at) {
       }
 
       const heading = document.createElement('h3');
-      const link = document.createElement('a');
+      const headingLink = document.createElement('a');
 
-      link.href = 'article.html?slug=' +
-        encodeURIComponent(news.slug || '');
+      headingLink.href = articleUrl;
 
-      highlightText(link, news.title || 'শিরোনাম নেই', keyword);
+      highlightText(
+        headingLink,
+        news.title || 'শিরোনাম নেই',
+        keyword
+      );
 
-      heading.appendChild(link);
+      heading.appendChild(headingLink);
       body.appendChild(heading);
 
       const excerpt = document.createElement('p');
-highlightText(excerpt, news.excerpt || '', keyword);
-body.appendChild(excerpt);
+
+      highlightText(
+        excerpt,
+        news.excerpt || '',
+        keyword
+      );
+
+      body.appendChild(excerpt);
 
       const readMore = document.createElement('a');
-      readMore.href = link.href;
+
+      readMore.href = articleUrl;
       readMore.className = 'read-more';
       readMore.textContent = 'বিস্তারিত পড়ুন →';
+
       body.appendChild(readMore);
 
-// Facebook Share Button
-const shareButton = document.createElement('a');
-
-const articleUrl = new URL(
-  'article.html?slug=' + encodeURIComponent(news.slug || ''),
-  window.location.href
-).href;
-
-shareButton.href =
-  'https://www.facebook.com/sharer/sharer.php?u=' +
-  encodeURIComponent(articleUrl);
-
-shareButton.target = '_blank';
-shareButton.rel = 'noopener noreferrer';
-shareButton.className = 'facebook-share';
-shareButton.textContent = '🔵 Facebook-এ শেয়ার করুন';
-
-body.appendChild(shareButton);
-// WhatsApp Share Button
-const whatsappButton = document.createElement('a');
-
-whatsappButton.href =
-  'https://api.whatsapp.com/send?text=' +
-  encodeURIComponent(news.title + ' ' + articleUrl);
-
-whatsappButton.target = '_blank';
-whatsappButton.className = 'share-action whatsapp-share';
-whatsappButton.textContent = '🟢 WhatsApp-এ শেয়ার করুন';
-
-body.appendChild(whatsappButton);
-
-// Copy Link Button
-const copyButton = document.createElement('button');
-
-copyButton.textContent = '🔗 লিংক কপি করুন';
-copyButton.className = 'share-action';
-
-copyButton.onclick = async function() {
-  try {
-    await navigator.clipboard.writeText(articleUrl);
-    copyButton.textContent = '✓ লিংক কপি হয়েছে';
-  } catch (error) {
-    prompt('লিংক কপি করুন:', articleUrl);
-  }
-};
-
-body.appendChild(copyButton);
+      addShareButtons(body, news);
 
       card.appendChild(body);
 
       return card;
     }
-let allNews = [];
-let selectedCategory = 'সব সংবাদ';
 
-let selectedSort = 'newest';
+    // =====================================
+    // 10. Featured news
+    // =====================================
 
-function sortNews(newsList) {
-  return [...newsList].sort((a, b) => {
-    const dateA = new Date(a.published_at).getTime() || 0;
-    const dateB = new Date(b.published_at).getTime() || 0;
+    function createFeaturedNews(news) {
+      const card = document.createElement('article');
+      card.className = 'featured-card';
 
-    return selectedSort === 'oldest'
-      ? dateA - dateB
-      : dateB - dateA;
-  });
-}
+      if (news.image_url) {
+        const image = document.createElement('img');
 
+        image.className = 'featured-image';
+        image.src = news.image_url;
+        image.alt = news.title || 'প্রধান সংবাদ';
+        image.loading = 'eager';
 
-function showNewsByCategory(category) {
-  const newsElement = document.getElementById('news');
-  const featuredElement = document.getElementById('featured-news');
+        image.onerror = function() {
+          image.remove();
+        };
 
-  let filtered = category === 'সব সংবাদ'
-    ? allNews
-    : allNews.filter(item =>
-        (item.category || '').trim() === category
+        card.appendChild(image);
+      }
+
+      const content = document.createElement('div');
+      content.className = 'featured-content';
+
+      addText(content, 'div', '★ প্রধান সংবাদ', 'featured-label');
+
+      addText(
+        content,
+        'small',
+        (news.category || 'সংবাদ') +
+        (news.published_at ? ' · ' + formatDate(news.published_at) : ''),
+        'card-meta'
       );
 
-  filtered = sortNews(filtered);
+      addText(
+        content,
+        'h2',
+        news.title || 'শিরোনাম নেই'
+      );
 
-  newsElement.replaceChildren();
-  featuredElement.replaceChildren();
+      addText(
+        content,
+        'p',
+        news.excerpt || ''
+      );
 
-  if (filtered.length === 0) {
-    addText(
-      newsElement,
-      'p',
-      'এই ক্যাটাগরিতে এখনো কোনো সংবাদ প্রকাশিত হয়নি।',
-      'message'
-    );
-    return;
-  }
+      const link = document.createElement('a');
 
-  // সব সংবাদে প্রথম সংবাদটি প্রধান শিরোনাম হবে
-  if (category === 'সব সংবাদ') {
-    const leadNews = filtered[0];
+      link.href = getArticleUrl(news);
+      link.className = 'read-more';
+      link.textContent = 'বিস্তারিত পড়ুন →';
 
-    const leadCard = document.createElement('article');
-    leadCard.className = 'featured-card';
+      content.appendChild(link);
 
-    const image = document.createElement('img');
-    image.src = leadNews.image_url || '';
-    image.alt = leadNews.title || 'প্রধান সংবাদ';
+      card.appendChild(content);
 
-    const content = document.createElement('div');
-    content.className = 'featured-content';
+      return card;
+    }
 
-    const label = document.createElement('div');
-    label.className = 'featured-label';
-    label.textContent = 'প্রধান সংবাদ';
+    // =====================================
+    // 11. Filter news
+    // =====================================
 
-    const title = document.createElement('h2');
-    title.textContent = leadNews.title || '';
+    function getFilteredNews() {
+      const keyword = searchInput.value.trim().toLocaleLowerCase();
 
-    const excerpt = document.createElement('p');
-    excerpt.textContent = leadNews.excerpt || '';
+      let filtered = allNews.filter(news => {
+        const category = String(news.category || '').trim();
 
-    const link = document.createElement('a');
-    link.className = 'read-more';
-    link.href = `article.html?id=${encodeURIComponent(leadNews.id)}`;
-    link.textContent = 'বিস্তারিত পড়ুন';
+        const categoryMatch =
+          selectedCategory === 'সব সংবাদ' ||
+          category === selectedCategory;
 
-    content.append(label, title, excerpt, link);
-    leadCard.append(image, content);
-    featuredElement.appendChild(leadCard);
+        const searchableText = [
+          news.title,
+          news.category,
+          news.excerpt
+        ].join(' ').toLocaleLowerCase();
 
-    filtered = filtered.slice(1);
-  }
+        const searchMatch =
+          !keyword || searchableText.includes(keyword);
 
-  filtered.forEach(news => {
-    newsElement.appendChild(createNewsCard(news));
-  });
-}
-
-
-document.querySelectorAll('#category-menu .category-btn')
-  .forEach(button => {
-    button.addEventListener('click', () => {
-      document.querySelectorAll('#category-menu .category-btn')
-        .forEach(item => item.classList.remove('active'));
-
-      button.classList.add('active');
-selectedCategory = button.dataset.category;
-searchNews();
-
-      document.getElementById('news-section').scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
+        return categoryMatch && searchMatch;
       });
-    });
-  });
-async function loadNews() {
-  const newsElement = document.getElementById('news');
-  const videoElement = document.getElementById('video-news');
 
-  try {
+      return sortNews(filtered);
+    }
+
+    // =====================================
+    // 12. Render all news
+    // =====================================
+
+    function renderNews() {
+      const keyword = searchInput.value.trim();
+
+      const filtered = getFilteredNews();
+
+      newsElement.replaceChildren();
+      featuredElement.replaceChildren();
+      videoElement.replaceChildren();
+
+      const categoryName = selectedCategory === 'সব সংবাদ'
+        ? 'সব সংবাদ'
+        : selectedCategory + ' বিভাগ';
+
+      resultCount.style.display = 'block';
+
+      resultCount.textContent =
+        categoryName + ': মোট ' +
+        filtered.length + 'টি সংবাদ পাওয়া গেছে।';
+
+      if (filtered.length === 0) {
+        addText(
+          newsElement,
+          'p',
+          'দুঃখিত! আপনার অনুসন্ধানে কোনো সংবাদ পাওয়া যায়নি।',
+          'message'
+        );
+
+        addText(
+          videoElement,
+          'p',
+          'এই বিভাগে কোনো ভিডিও সংবাদ পাওয়া যায়নি।',
+          'message'
+        );
+
+        return;
+      }
+
+      let normalNews = [...filtered];
+
+      // Featured news only on unfiltered homepage view
+      if (!keyword && selectedCategory === 'সব সংবাদ') {
+        const leadNews = normalNews[0];
+
+        featuredElement.appendChild(
+          createFeaturedNews(leadNews)
+        );
+
+        normalNews = normalNews.slice(1);
+      }
+
+      // Normal news
+      if (normalNews.length > 0) {
+        normalNews.forEach(news => {
+          newsElement.appendChild(
+            createNewsCard(news, keyword)
+          );
+        });
+      } else {
+        addText(
+          newsElement,
+          'p',
+          'আর কোনো সংবাদ নেই।',
+          'message'
+        );
+      }
+
+      // Video news
+      const videos = filtered.filter(news => news.video_url);
+
+      if (videos.length > 0) {
+        videos.forEach(news => {
+          videoElement.appendChild(
+            createNewsCard(news, keyword)
+          );
+        });
+      } else {
+        addText(
+          videoElement,
+          'p',
+          'এখনো কোনো ভিডিও সংবাদ প্রকাশিত হয়নি।',
+          'message'
+        );
+      }
+    }
+
+    // =====================================
+    // 13. Load breaking news
+    // =====================================
+
+    async function loadBreakingNews() {
+      breakingElement.textContent = FALLBACK_BREAKING;
+
+      if (!db) return;
+
+      try {
+        const { data, error } = await db
+          .from('breaking_news')
+          .select('message')
+          .eq('is_active', true)
+          .order('created_at', { ascending: false })
+          .limit(1);
+
+        if (error) {
+          console.error('Breaking news error:', error);
+          return;
+        }
+
+        if (data && data.length > 0 && data[0].message) {
+          breakingElement.textContent = data[0].message;
+        }
+
+      } catch (error) {
+        console.error('Breaking news loading error:', error);
+      }
+    }
+
+    // =====================================
+    // 14. Load news from Supabase
+    // =====================================
+
+    async function loadNews() {
+      if (isLoading || !db) return;
+
+      isLoading = true;
+
+      try {
+        const { data, error } = await db
+          .from('articles')
+          .select('id,title,slug,category,excerpt,image_url,video_url,published_at')
+          .eq('status', 'published')
+          .order('published_at', { ascending: false });
+
+        if (error) {
+          console.error('Supabase news error:', error);
+
+          newsElement.replaceChildren();
+
+          addText(
+            newsElement,
+            'p',
+            'সংবাদ লোড করা যায়নি। ডেটাবেজের সংযোগ ও অনুমতি পরীক্ষা করুন।',
+            'message'
+          );
+
+          videoElement.replaceChildren();
+
+          addText(
+            videoElement,
+            'p',
+            'ভিডিও সংবাদ লোড করা যায়নি।',
+            'message'
+          );
+
+          return;
+        }
+
+        allNews = Array.isArray(data) ? data : [];
+
+        renderNews();
+
+      } catch (error) {
+        console.error('News loading error:', error);
+
+        newsElement.replaceChildren();
+
+        addText(
+          newsElement,
+          'p',
+          'সংবাদ লোড করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।',
+          'message'
+        );
+
+      } finally {
+        isLoading = false;
+      }
+    }
+
+    // =====================================
+    // 15. Search events
+    // =====================================
+
+    document.getElementById('search-btn')
+      .addEventListener('click', renderNews);
+
+    searchInput.addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') {
+        renderNews();
+      }
+    });
+
+    searchInput.addEventListener('input', function() {
+      clearTimeout(searchTimer);
+
+      searchTimer = setTimeout(function() {
+        renderNews();
+      }, 180);
+    });
+
+    document.getElementById('clear-search')
+      .addEventListener('click', function() {
+        searchInput.value = '';
+        renderNews();
+        searchInput.focus();
+      });
+
+    // =====================================
+    // 16. Sort events
+    // =====================================
+
+    sortSelect.addEventListener('change', function() {
+      selectedSort = this.value;
+      renderNews();
+    });
+
+    // =====================================
+    // 17. Category events
+    // =====================================
+
+    document.querySelectorAll(
+      '#category-menu .category-btn'
+    ).forEach(button => {
+
+      button.addEventListener('click', function() {
+
+        document.querySelectorAll(
+          '#category-menu .category-btn'
+        ).forEach(item => {
+          item.classList.remove('active');
+        });
+
+        this.classList.add('active');
+
+        selectedCategory = this.dataset.category;
+
+        renderNews();
+
+        document.getElementById('news-section')
+          .scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+      });
+
+    });
+
+    // =====================================
+    // 18. Initialize Supabase
+    // =====================================
+
+    async function initializeWebsite() {
+
+      try {
+        if (
+          !window.supabase ||
+          !window.supabase.createClient
+        ) {
+          throw new Error('Supabase library পাওয়া যায়নি।');
+        }
+
         if (
           !window.NEWS_CONFIG ||
           !NEWS_CONFIG.supabaseUrl ||
           !NEWS_CONFIG.supabaseAnonKey
         ) {
-          newsElement.textContent =
-            'Supabase configuration পরীক্ষা করুন।';
-
-          videoElement.textContent =
-            'ভিডিও সংবাদ লোড করা যায়নি।';
-
-          return;
+          throw new Error('config.js সেটিংস পাওয়া যায়নি।');
         }
 
-        const db = window.supabase.createClient(
+        db = window.supabase.createClient(
           NEWS_CONFIG.supabaseUrl,
           NEWS_CONFIG.supabaseAnonKey
         );
 
-        const { data, error } = await db
-          .from('articles')
-          .select('title,slug,category,excerpt,image_url,video_url,published_at')
-          .eq('status', 'published')
-          .order('published_at', { ascending: false });
+        await Promise.all([
+          loadNews(),
+          loadBreakingNews()
+        ]);
 
-        if (error) {
-          newsElement.textContent =
-            'সংবাদ লোড হয়নি। Supabase সেটিংস পরীক্ষা করুন।';
-
-          videoElement.textContent =
-            'ভিডিও সংবাদ লোড করা যায়নি।';
-
-          console.error(error);
-          return;
-        }
-    const breakingElement = document.getElementById('breakingText');
-
-const { data: breakingData, error: breakingError } = await db
-  .from('breaking_news')
-  .select('message')
-  .eq('is_active', true)
-  .order('created_at', { ascending: false })
-  .limit(1);
-
-if (!breakingError && breakingData && breakingData.length > 0) {
-  breakingElement.textContent = breakingData[0].message;
-}
-        allNews = data || [];
-
-newsElement.replaceChildren();
-videoElement.replaceChildren();
-
-if (!data || data.length === 0) {
-          addText(
-            newsElement,
-            'p',
-            'এখনো কোনো সংবাদ প্রকাশিত হয়নি।',
-            'message'
-          );
-
-          addText(
-            videoElement,
-            'p',
-            'এখনো কোনো ভিডিও সংবাদ প্রকাশিত হয়নি।',
-            'message'
-          );
-
-          return;
-        }
-
-        const videos = data.filter(news => news.video_url);
-
-        showNewsByCategory('সব সংবাদ');
-
-        if (videos.length > 0) {
-          videos.forEach(news => {
-            videoElement.appendChild(createNewsCard(news));
-          });
-        } else {
-          addText(
-            videoElement,
-            'p',
-            'এখনো কোনো ভিডিও সংবাদ প্রকাশিত হয়নি।',
-            'message'
-          );
-        }
+        // Live updates when database changes
+        db.channel('homepage-live-updates')
+          .on(
+            'postgres_changes',
+            {
+              event: '*',
+              schema: 'public',
+              table: 'articles'
+            },
+            function() {
+              loadNews();
+            }
+          )
+          .on(
+            'postgres_changes',
+            {
+              event: '*',
+              schema: 'public',
+              table: 'breaking_news'
+            },
+            function() {
+              loadBreakingNews();
+            }
+          )
+          .subscribe();
 
       } catch (error) {
-        newsElement.textContent =
-          'সংবাদ লোড করতে সমস্যা হয়েছে।';
+        console.error('Website initialization error:', error);
 
-        videoElement.textContent =
-          'ভিডিও সংবাদ লোড করতে সমস্যা হয়েছে।';
+        newsElement.replaceChildren();
 
-        console.error(error);
+        addText(
+          newsElement,
+          'p',
+          'ওয়েবসাইটের ডেটাবেজ সংযোগ পাওয়া যাচ্ছে না। config.js পরীক্ষা করুন।',
+          'message'
+        );
+
+        videoElement.replaceChildren();
+
+        addText(
+          videoElement,
+          'p',
+          'ভিডিও সংবাদ আপাতত লোড করা যাচ্ছে না।',
+          'message'
+        );
+
+        breakingElement.textContent = FALLBACK_BREAKING;
       }
     }
 
-    loadNews();
-  // News Search Function
-    
-
-function searchNews() {
-  const input = document.getElementById('news-search');
-  const keyword = input.value.trim().toLowerCase();
-  const newsElement = document.getElementById('news');
-  const featuredElement = document.getElementById('featured-news');
-
-  let filtered = allNews.filter(news => {
-    const searchableText = [
-      news.title,
-      news.category,
-      news.excerpt
-    ].join(' ').toLowerCase();
-
-    const matchesKeyword =
-      !keyword || searchableText.includes(keyword);
-
-    const matchesCategory =
-      selectedCategory === 'সব সংবাদ' ||
-      (news.category || '').trim() === selectedCategory;
-
-    return matchesKeyword && matchesCategory;
-  });
-
-  filtered = sortNews(filtered);
-
-  // Search Result Count
-  let resultCount = document.getElementById('search-result-count');
-
-  if (!resultCount) {
-    resultCount = document.createElement('p');
-    resultCount.id = 'search-result-count';
-    resultCount.className = 'message';
-    newsElement.parentNode.insertBefore(resultCount, newsElement);
-  }
-
-  const categoryName = selectedCategory === 'সব সংবাদ'
-    ? 'সব সংবাদ'
-    : selectedCategory + ' বিভাগ';
-
-  if (filtered.length === 0) {
-    resultCount.textContent =
-      categoryName + ': দুঃখিত! কোনো সংবাদ পাওয়া যায়নি।';
-  } else if (keyword) {
-    resultCount.textContent =
-      categoryName + ': ' + filtered.length + 'টি সংবাদ পাওয়া গেছে।';
-  } else {
-    resultCount.textContent =
-      categoryName + ': মোট ' + filtered.length + 'টি সংবাদ দেখানো হচ্ছে।';
-  }
-
-  newsElement.replaceChildren();
-  featuredElement.replaceChildren();
-
-  if (filtered.length === 0) {
-    addText(
-      newsElement,
-      'p',
-      'কোনো সংবাদ পাওয়া যায়নি।',
-      'message'
-    );
-    return;
-  }
-
-  // শুধু সব সংবাদ এবং খালি সার্চে প্রধান সংবাদ দেখাবে
-  if (!keyword && selectedCategory === 'সব সংবাদ') {
-    const leadNews = filtered[0];
-
-    const leadCard = document.createElement('article');
-    leadCard.className = 'featured-card';
-
-    const image = document.createElement('img');
-    image.src = leadNews.image_url || '';
-    image.alt = leadNews.title || 'প্রধান সংবাদ';
-
-    const content = document.createElement('div');
-    content.className = 'featured-content';
-
-    const label = document.createElement('div');
-    label.className = 'featured-label';
-    label.textContent = 'প্রধান সংবাদ';
-
-    const title = document.createElement('h2');
-    title.textContent = leadNews.title || '';
-
-    const excerpt = document.createElement('p');
-    excerpt.textContent = leadNews.excerpt || '';
-
-    const link = document.createElement('a');
-    link.className = 'read-more';
-    link.href = `article.html?id=${encodeURIComponent(leadNews.id)}`;
-    link.textContent = 'বিস্তারিত পড়ুন';
-
-    content.append(label, title, excerpt, link);
-    leadCard.append(image, content);
-    featuredElement.appendChild(leadCard);
-
-    filtered = filtered.slice(1);
-  }
-
-  filtered.forEach(news => {
-    newsElement.appendChild(createNewsCard(news, keyword));
-  });
-}
-
-
-// Search Button
-document.getElementById('search-btn').addEventListener('click', searchNews);
-
-// Enter Key
-document.getElementById('news-search').addEventListener('keydown', function(event) {
-  if (event.key === 'Enter') {
-    searchNews();
-  }
-});
-
-// Live Search
-document.getElementById('news-search').addEventListener('input', searchNews);
-
-// Clear Search
-document.getElementById('clear-search').addEventListener('click', function() {
-  document.getElementById('news-search').value = '';
-  searchNews();
-});
-
-// News Sort Change
-document.getElementById('news-sort').addEventListener('change', function() {
-  selectedSort = this.value;
-  searchNews();
-});
+    // Start website
+    initializeWebsite();
 
   </script>
 
