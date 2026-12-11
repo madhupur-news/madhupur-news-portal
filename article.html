@@ -316,6 +316,233 @@ header h1 a {
     font-size: 13px;
   }
 }
+  
+/* ===== Madhupur News Professional Article Design ===== */
+
+body {
+  background: #f1f3f6;
+  color: #222;
+  font-family: "Noto Sans Bengali", system-ui, sans-serif;
+}
+
+header {
+  background: #fff;
+  padding: 20px 12px;
+  border-bottom: 4px solid #c90024;
+  box-shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+
+header h1 {
+  max-width: 1200px;
+  margin: auto;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+header h1 a {
+  color: #a80020;
+}
+
+#story {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 32px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 25px rgba(0,0,0,.06);
+}
+
+#story > h1 {
+  font-size: 34px;
+  line-height: 1.65;
+  color: #17212b;
+  font-weight: 800;
+  margin: 15px 0;
+}
+
+#story > .muted {
+  color: #c00024;
+  font-weight: 600;
+}
+
+.article-meta {
+  background: #f8f9fb;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 14px;
+  border-radius: 7px;
+  margin: 18px 0 22px;
+}
+
+.article-meta span {
+  color: #4b5563;
+}
+
+.story-image {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  background: #f5f5f5;
+  border-radius: 10px;
+  margin: 22px 0;
+}
+
+.story-video,
+.youtube-frame {
+  width: 100%;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.story-excerpt {
+  background: #fff8f0;
+  border-left: 5px solid #c90024;
+  padding: 18px;
+  margin: 22px 0;
+  border-radius: 6px;
+  color: #374151;
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+.story-body {
+  font-size: 19px;
+  line-height: 2.1;
+  color: #30343a;
+  margin-top: 25px;
+  text-align: justify;
+  overflow-wrap: anywhere;
+}
+
+.share-area {
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 20px 0;
+  margin: 30px 0;
+}
+
+.share-action {
+  padding: 12px 17px;
+  font-size: 14px;
+  border-radius: 7px;
+  transition: opacity .2s ease;
+}
+
+.share-action:hover {
+  opacity: .85;
+}
+
+.social-area {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-top: 4px solid #c90024;
+  padding: 22px;
+  margin-top: 30px;
+  border-radius: 10px;
+}
+
+.social-area h2,
+.social-area h3 {
+  color: #17212b;
+  margin-top: 15px;
+}
+
+.like-button {
+  background: #16834e;
+  padding: 12px 22px;
+  font-weight: 700;
+}
+
+.comment-form textarea {
+  background: #fff;
+  min-height: 120px;
+  resize: vertical;
+}
+
+.comment-form button {
+  background: #c90024;
+  padding: 12px 22px;
+  font-weight: 700;
+}
+
+.comment-item {
+  border: 1px solid #e5e7eb;
+  border-left: 4px solid #c90024;
+  margin: 12px 0;
+  padding: 15px;
+  border-radius: 7px;
+}
+
+.back-link {
+  display: inline-block;
+  background: #17212b;
+  color: #fff;
+  padding: 11px 18px;
+  border-radius: 7px;
+  text-decoration: none;
+  margin-top: 25px;
+}
+
+.back-link:hover {
+  background: #c90024;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 15px 10px;
+  }
+
+  header h1 {
+    font-size: 22px;
+  }
+
+  #story {
+    margin: 12px 8px;
+    padding: 17px;
+    border-radius: 9px;
+  }
+
+  #story > h1 {
+    font-size: 25px;
+    line-height: 1.6;
+  }
+
+  .article-meta {
+    padding: 11px;
+    gap: 5px 10px;
+  }
+
+  .story-image {
+    max-height: 320px;
+  }
+
+  .story-body {
+    font-size: 17px;
+    line-height: 1.95;
+    text-align: left;
+  }
+
+  .story-excerpt {
+    font-size: 16px;
+    padding: 13px;
+  }
+
+  .social-area {
+    padding: 15px;
+  }
+
+  .share-area {
+    gap: 8px;
+  }
+
+  .share-action {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
+
   </style>
 </head>
 
