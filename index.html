@@ -1318,6 +1318,351 @@ footer {
   }
 }
 
+/* ===== Madhupur News: Homepage Design Refresh ===== */
+
+body {
+  background: #f4f5f7;
+  color: #242424;
+  font-family: "Noto Sans Bengali", system-ui, sans-serif;
+}
+
+.topbar {
+  background: #292929;
+  color: #fff;
+  padding: 9px 15px;
+}
+
+header.brand {
+  background: #fff;
+  border-bottom: 4px solid #b71c1c;
+  padding: 18px 15px;
+}
+
+.brand-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.brand-logo {
+  width: 95px;
+  height: 95px;
+  object-fit: contain;
+}
+
+.brand-banner {
+  max-width: 750px;
+  width: 100%;
+  max-height: 230px;
+  object-fit: contain;
+}
+
+nav {
+  background: #a51d1d;
+  border-bottom: 3px solid #801414;
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 8px 12px;
+}
+
+nav a {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  padding: 11px 16px;
+  border-radius: 6px;
+}
+
+nav a:hover {
+  background: #fff;
+  color: #a51d1d;
+}
+
+.search-container {
+  max-width: 850px;
+  margin: 22px auto 12px;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px #0000000c;
+}
+
+.search-container input {
+  background: #fff;
+  border: 1px solid #ddd;
+}
+
+.search-container #search-btn {
+  background: #b71c1c !important;
+  border-color: #b71c1c !important;
+}
+
+.search-container #search-btn:hover {
+  background: #801414 !important;
+}
+
+.search-container #clear-search {
+  border-color: #ddd;
+  color: #a51d1d;
+}
+
+.sort-container {
+  max-width: 850px;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.category-inner {
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.category-btn {
+  background: #f8f8f8;
+  border-color: #ddd;
+  color: #444;
+}
+
+.category-btn.active,
+.category-btn:hover {
+  background: #a51d1d;
+  border-color: #a51d1d;
+  color: #fff;
+}
+
+.breaking {
+  margin-top: 12px;
+  border-bottom: 2px solid #a51d1d;
+  background: #fff;
+}
+
+.breaking strong {
+  background: #a51d1d;
+  padding: 14px 18px;
+}
+
+.breaking-text {
+  color: #333;
+  font-weight: 700;
+}
+
+main {
+  max-width: 1200px;
+  margin: 25px auto;
+}
+
+.ad {
+  background: #fff;
+  border: 1px dashed #ccc;
+  color: #888;
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-title {
+  border-bottom: 2px solid #a51d1d;
+  margin-top: 35px;
+}
+
+.section-title h2 {
+  color: #a51d1d;
+  font-size: 24px;
+}
+
+.section-title h2:before {
+  background: #a51d1d;
+}
+
+#featured-news {
+  margin-bottom: 25px;
+}
+
+.featured-card {
+  border-radius: 12px;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 5px 20px #00000012;
+}
+
+.featured-card img {
+  min-height: 340px;
+}
+
+.featured-label {
+  display: inline-block;
+  background: #a51d1d;
+  color: #fff;
+  padding: 6px 13px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.featured-card h2 {
+  font-size: 27px;
+  line-height: 1.65;
+}
+
+#news,
+#video-news {
+  gap: 22px;
+}
+
+#news article,
+#video-news article {
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px #0000000d;
+}
+
+#news article:hover,
+#video-news article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px #00000016;
+}
+
+#news article img,
+#news article video,
+#video-news article img,
+#video-news article video {
+  height: 220px;
+  object-fit: cover;
+}
+
+#news .card-body,
+#video-news .card-body {
+  padding: 18px;
+}
+
+#news article small,
+#video-news article small {
+  color: #a51d1d;
+  background: #fff0f0;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+#news article h3,
+#video-news article h3 {
+  color: #222;
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+#news article h3 a:hover {
+  color: #a51d1d;
+}
+
+#news .read-more,
+#video-news .read-more {
+  background: #a51d1d;
+  color: #fff;
+  border-radius: 5px;
+}
+
+#news .read-more:hover,
+#video-news .read-more:hover {
+  background: #801414;
+}
+
+.contact {
+  border-top: 4px solid #a51d1d;
+  border-radius: 10px;
+}
+
+.contact h2 {
+  color: #a51d1d;
+}
+
+.contact a {
+  color: #a51d1d;
+}
+
+footer {
+  background: #252525;
+  border-top: 4px solid #a51d1d;
+}
+
+@media (max-width: 650px) {
+  .brand-inner {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .brand-logo {
+    width: 75px;
+    height: 75px;
+  }
+
+  .brand-banner {
+    max-width: 100%;
+  }
+
+  .nav-inner {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+
+  .nav-inner a {
+    flex-shrink: 0;
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+
+  .search-container {
+    margin: 15px 10px;
+  }
+
+  .category-bar {
+    padding: 0 10px;
+  }
+
+  main {
+    padding: 0 10px;
+  }
+
+  .featured-card {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-card img {
+    height: 220px;
+    min-height: 0;
+  }
+
+  .featured-content {
+    padding: 17px;
+  }
+
+  .featured-card h2 {
+    font-size: 21px;
+  }
+
+  #news,
+  #video-news {
+    grid-template-columns: 1fr;
+  }
+
+  #news article img,
+  #video-news article img {
+    height: 215px;
+  }
+
+  .section-title h2 {
+    font-size: 20px;
+  }
+}
+
  </style>
 </head>
 
