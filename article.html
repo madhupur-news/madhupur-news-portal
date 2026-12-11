@@ -161,6 +161,137 @@
 .copy-share {
   background: #475569;
 }
+  
+/* Professional Article Page Design */
+
+body {
+  background: #f4f4f4;
+  color: #252525;
+  font-family: "Noto Sans Bengali", system-ui, sans-serif;
+}
+
+header {
+  background: #fff;
+  border-bottom: 4px solid #b71c1c;
+  padding: 15px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 27px;
+}
+
+header h1 a {
+  color: #a51d1d;
+  text-decoration: none;
+}
+
+#story {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 25px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px #0000000d;
+}
+
+#story h1 {
+  font-size: 32px;
+  line-height: 1.65;
+  color: #202020;
+  margin: 12px 0 18px;
+}
+
+#story .muted {
+  color: #a51d1d;
+  font-size: 14px;
+}
+
+.story-image {
+  width: 100%;
+  max-height: 500px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 18px 0;
+}
+
+.story-excerpt {
+  background: #f8f8f8;
+  border-left: 4px solid #b71c1c;
+  padding: 15px;
+  color: #444;
+  border-radius: 5px;
+}
+
+.story-body {
+  color: #292929;
+  font-size: 19px;
+  line-height: 2;
+  text-align: justify;
+  overflow-wrap: anywhere;
+}
+
+.social-area {
+  border-top: 3px solid #b71c1c;
+  margin-top: 35px;
+}
+
+.social-area h2,
+.social-area h3 {
+  color: #a51d1d;
+}
+
+.like-button {
+  background: #16834e;
+  font-weight: bold;
+}
+
+.comment-form button {
+  background: #a51d1d;
+}
+
+.comment-form button:hover {
+  background: #861616;
+}
+
+.comment-item {
+  border-left: 3px solid #b71c1c;
+}
+
+.back-link {
+  color: #a51d1d;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 22px;
+  }
+
+  #story {
+    margin: 12px auto;
+    padding: 15px;
+    border-radius: 0;
+  }
+
+  #story h1 {
+    font-size: 24px;
+    line-height: 1.6;
+  }
+
+  .story-body {
+    font-size: 17px;
+    line-height: 1.9;
+    text-align: left;
+  }
+
+  .story-image {
+    max-height: 300px;
+  }
+}
+
   </style>
 </head>
 
@@ -499,7 +630,7 @@ async function loadStory() {
     for (const candidate of candidates) {
       const result = await db
         .from('articles')
-        .select('id,title,category,excerpt,body,image_url,published_at,video_url,video_type')
+        .select('id,title,category,excerpt,body,image_url,published_at,video_url,video_type,author_id')
         .eq('slug', candidate)
         .eq('status', 'published')
         .maybeSingle();
@@ -557,6 +688,23 @@ async function loadStory() {
     addText(el, 'p', data.category, 'muted');
     addText(el, 'h1', data.title);
 
+    // সংবাদদাতার নাম লোড
+    const { data: author, error: authorError } = await db
+      .from('profiles')
+      .select('full_name, role')
+      .eq('user_id', data.author_id)
+      .maybeSingle();
+
+    if (author && author.full_name) {
+      const authorInfo = document.createElement('p');
+      authorInfo.className = 'muted';
+      authorInfo.textContent =
+        'প্রকাশক: ' + author.full_name;
+      el.appendChild(authorInfo);
+    } else if (authorError) {
+      console.error('Author load error:', authorError);
+    }
+    
     if (data.published_at) {
       const date = new Date(data.published_at);
 
