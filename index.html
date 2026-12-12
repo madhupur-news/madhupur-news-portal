@@ -1561,31 +1561,41 @@
     // =====================================
 
     async function loadBreakingNews() {
-      breakingElement.textContent = FALLBACK_BREAKING;
+    
+async function loadBreakingNews() {
+  breakingElement.textContent = FALLBACK_BREAKING;
 
-      if (!db) return;
+  if (!db) return;
 
-      try {
-        const { data, error } = await db
-          .from('breaking_news')
-          .select('message')
-          .eq('is_active', true)
-          .order('created_at', { ascending: false })
-          .limit(1);
+  try {
+    const { data, error } = await db
+      .from('breaking_news')
+      .select('message')
+      .eq('is_active', true)
+      .order('created_at', { ascending: false })
+      .limit(5);
 
-        if (error) {
-          console.error('Breaking news error:', error);
-          return;
-        }
+    if (error) {
+      console.error('Breaking news error:', error);
+      return;
+    }
 
-        if (data && data.length > 0 && data[0].message) {
-          breakingElement.textContent = data[0].message;
-        }
+    if (data && data.length > 0) {
+      const messages = data
+        .map(item => String(item.message || '').trim())
+        .filter(Boolean);
 
-      } catch (error) {
-        console.error('Breaking news loading error:', error);
+      if (messages.length > 0) {
+        breakingElement.textContent =
+          messages.join('　　●　　');
       }
     }
+
+  } catch (error) {
+    console.error('Breaking news loading error:', error);
+  }
+}
+
 
     // =====================================
     // 14. Load news from Supabase
