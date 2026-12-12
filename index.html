@@ -1187,8 +1187,18 @@
     padding: 16px;
   }
 }
-
  </style>
+  
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "756d79c6-8898-4a67-97db-96473a62510b",
+    });
+  });
+</script>
+  
 </head>
 
 <body>
