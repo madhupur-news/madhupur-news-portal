@@ -1078,17 +1078,29 @@ addNewsArticleSchema(data, authorName);
       addText(el, 'div', body, 'story-body');
     }
     // সংবাদ শেয়ার বাটন
+cons
+// সংবাদ শেয়ার বাটন
 const shareArea = document.createElement('div');
 shareArea.className = 'share-area';
 
-const articleUrl = window.location.href;
-const shareText = data.title + ' ' + articleUrl;
+// মূল সংবাদ লিংক
+const articleUrl = new URL(
+  '/article.html?slug=' + encodeURIComponent(slug),
+  location.origin
+).href;
+
+// Facebook ও WhatsApp-এর জন্য Preview লিংক
+const previewUrl = new URL('/share/article', location.origin);
+previewUrl.searchParams.set('slug', slug);
+
+const shareUrl = previewUrl.href;
+const shareText = data.title + ' ' + shareUrl;
 
 // Facebook
 const facebookButton = document.createElement('a');
 facebookButton.href =
   'https://www.facebook.com/sharer/sharer.php?u=' +
-  encodeURIComponent(articleUrl);
+  encodeURIComponent(shareUrl);
 facebookButton.target = '_blank';
 facebookButton.rel = 'noopener noreferrer';
 facebookButton.className = 'share-action facebook-share';
@@ -1112,10 +1124,10 @@ copyButton.textContent = '🔗 লিংক কপি করুন';
 
 copyButton.addEventListener('click', async () => {
   try {
-    await navigator.clipboard.writeText(articleUrl);
+    await navigator.clipboard.writeText(shareUrl);
     copyButton.textContent = '✓ লিংক কপি হয়েছে';
   } catch (error) {
-    prompt('সংবাদের লিংক কপি করুন:', articleUrl);
+    prompt('সংবাদের লিংক কপি করুন:', shareUrl);
   }
 });
 
@@ -1126,6 +1138,7 @@ shareArea.append(
 );
 
 el.appendChild(shareArea);
+
     
     // Like এবং Comment যুক্ত করা
     const socialArea = createSocialArea();
