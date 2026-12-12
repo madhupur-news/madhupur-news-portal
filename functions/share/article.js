@@ -60,10 +60,7 @@ export async function onRequest({ request, env }) {
       ? new URL(article.image_url, requestUrl.origin).toString()
       : "";
 
-    const canonical = new URL(
-      `/article.html?slug=${encodeURIComponent(article.slug || slug)}`,
-      requestUrl.origin
-    ).toString();
+    const canonical = requestUrl.toString();
 
     const escapeHTML = (value) =>
       String(value).replace(/[&<>"']/g, (char) => ({
