@@ -1238,18 +1238,16 @@
   </header>
   
   <!-- OneSignal Subscribe Button -->
-  <div style="text-align:center; padding:15px;">
-    <button onclick="OneSignalDeferred.push(async function(OneSignal) {
-      await OneSignal.Slidedown.promptPush();
-    });"
-    style="background:#087bdf; color:white; padding:12px 22px;
-    border:0; border-radius:8px; font-size:16px; font-weight:bold;">
-      🔔 নতুন সংবাদ পেতে সাবস্ক্রাইব করুন
-    </button>
-  </div>
+ <div style="text-align:center; padding:10px;">
+  <button onclick="OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.Notifications.requestPermission();
+  });"
+  style="background:#087bdf;color:white;padding:8px 14px;
+  border:0;border-radius:6px;font-size:13px;font-weight:bold;">
+    🔔 সাবস্ক্রাইব করুন
+  </button>
+</div>
 
-  <!-- Navigation -->
-  <nav>
   <!-- Navigation -->
   <nav>
     <div class="container nav-inner">
