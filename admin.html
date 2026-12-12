@@ -305,10 +305,6 @@ async function uploadVideo(file) {
     throw new Error("শুধু MP4 অথবা WebM ভিডিও দিন।");
   }
 
-  if (file.size > 50 * 1024 * 1024) {
-    throw new Error("ভিডিওর আকার 50 MB-এর বেশি হতে পারবে না।");
-  }
-
   const ext = file.type === "video/webm" ? "webm" : "mp4";
   const path = user.id + "/" + Date.now() + "." + ext;
 
