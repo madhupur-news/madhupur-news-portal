@@ -1051,6 +1051,143 @@
   }
 }
 
+/* Modern News Card Design */
+
+.news-card {
+  position: relative;
+  border: 1px solid #e8e8e8;
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0,0,0,.06);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.news-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,.12);
+}
+
+.news-media {
+  display: block;
+  width: 100%;
+  height: 225px;
+  object-fit: cover;
+  background: #f1f1f1;
+  transition: transform .35s ease;
+}
+
+.news-card:hover .news-media {
+  transform: scale(1.025);
+}
+
+.news-card > a {
+  display: block;
+  overflow: hidden;
+}
+
+.card-body {
+  padding: 17px;
+}
+
+.card-meta {
+  display: inline-block;
+  margin-bottom: 9px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  color: #a91515;
+  background: #fff0f0;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.card-body h3 {
+  margin: 5px 0 10px;
+  color: #222;
+  font-size: 18px;
+  line-height: 1.65;
+  font-weight: 900;
+}
+
+.card-body h3 a {
+  transition: color .2s ease;
+}
+
+.card-body h3 a:hover {
+  color: var(--red);
+}
+
+.card-body p {
+  color: #666;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.read-more {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 8px 14px;
+  border-radius: 7px;
+  background: linear-gradient(135deg,#d62828,#a50f19);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.share-action {
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 11px;
+}
+
+.featured-card {
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,.09);
+}
+
+.featured-image {
+  min-height: 340px;
+  object-fit: cover;
+}
+
+.featured-content {
+  padding: 26px;
+}
+
+@media (max-width: 600px) {
+  #news, #video-news {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .news-card {
+    border-radius: 12px;
+  }
+
+  .news-media {
+    height: 220px;
+  }
+
+  .card-body {
+    padding: 14px;
+  }
+
+  .card-body h3 {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  .featured-image {
+    height: 220px;
+    min-height: 0;
+  }
+
+  .featured-content {
+    padding: 16px;
+  }
+}
+
  </style>
 </head>
 
