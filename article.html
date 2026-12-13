@@ -1297,6 +1297,28 @@ async function loadStory() {
 
     currentArticleId = data.id;
 
+    // ===== সংবাদ পাঠক গণনা =====
+
+    try {
+      const { data: viewRecorded, error: viewError } =
+        await db.rpc('record_article_view', {
+          p_article_id: currentArticleId,
+          p_visitor_id: visitorId
+        });
+
+      if (viewError) {
+        console.error('View tracking error:', viewError);
+      } else {
+        console.log(
+          'Reader tracking:',
+          viewRecorded ? 'নতুন পাঠক রেকর্ড হয়েছে' : 'আজ আগেই গণনা হয়েছে'
+        );
+      }
+
+    } catch (viewError) {
+      console.error('Reader tracking failed:', viewError);
+    }
+
     document.title =
       data.title + ' | মধুপুরের সকল নিউজ';
 
