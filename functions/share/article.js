@@ -103,7 +103,7 @@ export async function onRequest({ request, env }) {
 <p>${escapeHTML(description)}</p>
 ${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(title)}" style="max-width:100%;height:auto;">` : ""}
 <p>
-<a href="${escapeHTML(canonical)}">সম্পূর্ণ সংবাদ পড়ুন</a>
+<a href="${escapeHTML(new URL(`/article.html?slug=${encodeURIComponent(slug)}`, requestUrl.origin).toString())}">সম্পূর্ণ সংবাদ পড়ুন</a>
 </p>
 </body>
 </html>`;
