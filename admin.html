@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="bn">
 <head>
@@ -7,112 +8,267 @@
 <link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
+
+<style>
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:9px;
+  margin:12px 0;
+}
+.gallery-item {
+  position:relative;
+  min-width:0;
+}
+.gallery-item img {
+  width:100%;
+  height:105px;
+  object-fit:cover;
+  border-radius:8px;
+  display:block;
+}
+.gallery-item button {
+  width:100%;
+  padding:5px;
+  margin-top:4px;
+  font-size:12px;
+}
+.gallery-label {
+  font-size:12px;
+  display:block;
+  margin-top:4px;
+  overflow-wrap:anywhere;
+}
+.gallery-help {
+  background:#f1f5f9;
+  color:#334155;
+  padding:10px;
+  border-radius:8px;
+  font-size:13px;
+  line-height:1.7;
+}
+#preview {
+  width:100%;
+  max-height:250px;
+  object-fit:contain;
+  margin-top:10px;
+  border-radius:8px;
+}
+#saveBtn {
+  margin-top:15px;
+}
+button:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+@media(max-width:420px) {
+  .gallery-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+</style>
 </head>
+
 <body>
+
 <header>
-<h1>অ্যাডমিন প্যানেল</h1>
-<a href="index.html">ওয়েবসাইট</a>
+  <h1>অ্যাডমিন প্যানেল</h1>
+  <a href="index.html">ওয়েবসাইট</a>
 </header>
 
 <main>
+
+<!-- LOGIN -->
 <section id="login">
-<h2>লগইন</h2>
-<form id="loginForm">
-<input id="email" type="email" placeholder="ইমেইল" required>
-<input id="password" type="password" placeholder="পাসওয়ার্ড" required>
-<button>লগইন</button>
-</form>
+  <h2>লগইন</h2>
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="ইমেইল" required>
+
+    <input id="password" type="password"
+      placeholder="পাসওয়ার্ড" required>
+
+    <button type="submit">লগইন</button>
+  </form>
 </section>
 
+<!-- ADMIN PANEL -->
 <section id="panel" hidden>
-<p id="identity"></p>
-<button id="logout" type="button">লগআউট</button>
 
-<div id="breakingAdmin" hidden>
-  <h2>⚡ ব্রেকিং নিউজ পরিচালনা</h2>
+  <p id="identity"></p>
 
-  <textarea
-    id="breakingInput"
-    placeholder="নতুন ব্রেকিং নিউজ লিখুন..."
-    rows="3"
-  ></textarea>
+  <button id="logout" type="button">লগআউট</button>
 
-  <button id="saveBreaking" type="button">
-    ব্রেকিং নিউজ সংরক্ষণ করুন
-  </button>
+  <!-- BREAKING NEWS -->
+  <div id="breakingAdmin" hidden>
+    <hr>
+    <h2>⚡ ব্রেকিং নিউজ পরিচালনা</h2>
 
-  <p id="breakingStatus"></p>
-</div>
-<h2 id="formHeading">সংবাদ লিখুন</h2>
-<form id="newsForm">
-<input id="title" placeholder="সংবাদের শিরোনাম" required>
+    <textarea id="breakingInput"
+      placeholder="নতুন ব্রেকিং নিউজ লিখুন..."
+      rows="3"></textarea>
 
-<select id="category">
-<option>মধুপুর</option>
-<option>জাতীয়</option>
-<option>আন্তর্জাতিক</option>
-<option>রাজনীতি</option>
-<option>শিক্ষা</option>
-<option>খেলাধুলা</option>
-<option>কৃষি</option>
-</select>
+    <button id="saveBreaking" type="button">
+      ব্রেকিং নিউজ সংরক্ষণ করুন
+    </button>
 
-<textarea id="excerpt" placeholder="সংক্ষিপ্ত বিবরণ"></textarea>
-<textarea id="body" placeholder="বিস্তারিত সংবাদ" required></textarea>
+    <p id="breakingStatus"></p>
+  </div>
 
-<label for="image">সংবাদের ছবি নির্বাচন করুন (বড় ছবিও আপলোড করা যাবে)</label>
-<input id="image" type="file" accept="image/jpeg,image/png,image/webp">
-<img id="preview" alt="ছবির প্রিভিউ" hidden style="max-width:100%;max-height:250px">
+  <hr>
 
-<hr>
-<h3>ভিডিও যুক্ত করুন</h3>
+  <h2 id="formHeading">সংবাদ লিখুন</h2>
 
-<label for="videoType">ভিডিওর ধরন নির্বাচন করুন</label>
-<select id="videoType">
-<option value="none">ভিডিও নেই</option>
-<option value="upload">মোবাইল থেকে ভিডিও আপলোড</option>
-<option value="youtube">YouTube লিংক</option>
-</select>
+  <form id="newsForm">
 
-<div id="videoUploadArea" hidden>
-<label for="videoFile">ভিডিও নির্বাচন করুন (Supabase-এর অনুমোদিত সীমা অনুযায়ী)</label>
-<input id="videoFile" type="file" accept="video/mp4,video/webm">
-<p>শুধু MP4 অথবা WebM ভিডিও।</p>
-</div>
+    <input id="title"
+      placeholder="সংবাদের শিরোনাম" required>
 
-<div id="youtubeArea" hidden>
-<label for="youtubeUrl">YouTube ভিডিও লিংক</label>
-<input id="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
-</div>
+    <select id="category">
+      <option>মধুপুর</option>
+      <option>জাতীয়</option>
+      <option>আন্তর্জাতিক</option>
+      <option>রাজনীতি</option>
+      <option>শিক্ষা</option>
+      <option>খেলাধুলা</option>
+      <option>কৃষি</option>
+    </select>
 
-<p id="videoInfo"></p>
+    <textarea id="excerpt"
+      placeholder="সংক্ষিপ্ত বিবরণ"></textarea>
 
-<hr>
+    <textarea id="body"
+      placeholder="বিস্তারিত সংবাদ"
+      required></textarea>
 
-<select id="status">
-<option value="draft">খসড়া</option>
-<option value="published">প্রকাশ</option>
-</select>
+    <!-- MAIN IMAGE -->
+    <hr>
+    <h3>🖼️ প্রধান ছবি</h3>
 
-<button id="saveBtn">সংরক্ষণ</button>
-<button id="cancelEdit" type="button" hidden>সম্পাদনা বাতিল</button>
-</form>
+    <label for="image">
+      সংবাদের প্রধান ছবি নির্বাচন করুন
+    </label>
 
-<p id="msg"></p>
+    <input id="image"
+      type="file"
+      accept="image/jpeg,image/png,image/webp">
 
-<h2>সংবাদ তালিকা</h2>
-<div id="list"></div>
+    <img id="preview"
+      alt="প্রধান ছবির প্রিভিউ"
+      hidden>
+
+    <!-- GALLERY -->
+    <hr>
+    <h3>📸 সংবাদ ফটো গ্যালারি</h3>
+
+    <p class="gallery-help">
+      একটি সংবাদে প্রধান ছবিসহ সর্বোচ্চ ২০টি ছবি দেওয়া যাবে।
+      JPG, PNG অথবা WEBP ছবি ব্যবহার করুন।
+      প্রতিটি ছবির সর্বোচ্চ সাইজ ৫ MB।
+      একসঙ্গে একাধিক ছবি নির্বাচন করতে পারবেন।
+    </p>
+
+    <label for="galleryImages">
+      অতিরিক্ত ছবি নির্বাচন করুন
+    </label>
+
+    <input id="galleryImages"
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      multiple>
+
+    <p id="galleryCount">
+      কোনো অতিরিক্ত ছবি নির্বাচন করা হয়নি।
+    </p>
+
+    <div id="galleryPreview"
+      class="gallery-grid"></div>
+
+    <!-- VIDEO -->
+    <hr>
+    <h3>🎬 ভিডিও যুক্ত করুন</h3>
+
+    <label for="videoType">ভিডিওর ধরন নির্বাচন করুন</label>
+
+    <select id="videoType">
+      <option value="none">ভিডিও নেই</option>
+      <option value="upload">মোবাইল থেকে ভিডিও আপলোড</option>
+      <option value="youtube">YouTube লিংক</option>
+    </select>
+
+    <div id="videoUploadArea" hidden>
+      <label for="videoFile">
+        ভিডিও নির্বাচন করুন
+      </label>
+
+      <input id="videoFile"
+        type="file"
+        accept="video/mp4,video/webm">
+
+      <p>শুধু MP4 অথবা WebM ভিডিও।</p>
+    </div>
+
+    <div id="youtubeArea" hidden>
+      <label for="youtubeUrl">
+        YouTube ভিডিও লিংক
+      </label>
+
+      <input id="youtubeUrl"
+        type="url"
+        placeholder="https://www.youtube.com/watch?v=...">
+    </div>
+
+    <p id="videoInfo"></p>
+
+    <!-- STATUS -->
+    <hr>
+
+    <label for="status">সংবাদের অবস্থা</label>
+
+    <select id="status">
+      <option value="draft">খসড়া</option>
+      <option value="published">প্রকাশ</option>
+    </select>
+
+    <button id="saveBtn" type="submit">
+      সংরক্ষণ
+    </button>
+
+    <button id="cancelEdit"
+      type="button" hidden>
+      সম্পাদনা বাতিল
+    </button>
+
+  </form>
+
+  <p id="msg"></p>
+
+  <hr>
+
+  <h2>সংবাদ তালিকা</h2>
+  <div id="list"></div>
+
 </section>
 </main>
 
 <script>
+"use strict";
+
 const $ = id => document.getElementById(id);
 
-let db, user, role;
+let db = null;
+let user = null;
+let role = null;
+
 let editingId = null;
 let currentImage = null;
+let currentGalleryUrls = [];
+
 let currentVideoUrl = null;
 let currentVideoType = null;
+
+let selectedGalleryFiles = [];
+let galleryObjectUrls = [];
 
 function message(text) {
   $("msg").textContent = text;
@@ -122,62 +278,112 @@ function canManage() {
   return ["owner","admin","editor"].includes(role);
 }
 
+// -------------------------
+// SUPABASE INITIALIZATION
+// -------------------------
+
 async function init() {
-  if (!window.NEWS_CONFIG ||
-      !NEWS_CONFIG.supabaseUrl ||
-      !NEWS_CONFIG.supabaseAnonKey ||
-      !NEWS_CONFIG.supabaseUrl.startsWith("https://") ||
-      !NEWS_CONFIG.supabaseAnonKey.startsWith("sb_publishable_")) {
-    $("login").textContent = "Supabase configuration পরীক্ষা করুন।";
-    return;
-  }
+  try {
+    if (!window.NEWS_CONFIG ||
+        !NEWS_CONFIG.supabaseUrl ||
+        !NEWS_CONFIG.supabaseAnonKey ||
+        !NEWS_CONFIG.supabaseUrl.startsWith("https://") ||
+        !NEWS_CONFIG.supabaseAnonKey.startsWith("sb_publishable_")) {
 
-  db = window.supabase.createClient(
-    NEWS_CONFIG.supabaseUrl,
-    NEWS_CONFIG.supabaseAnonKey
-  );
-
-  const { data, error } = await db.auth.getSession();
-
-  if (error) {
-    message(error.message);
-    return;
-  }
-
-  if (data.session) {
-    await start(data.session.user);
-  }
-}
-
-async function start(u) {
-  user = u;
-
-  const { data: p, error } = await db
-    .from("profiles")
-    .select("role,full_name")
-    .eq("user_id", u.id)
-    .single();
-
-  if (error || !p) {
-    message("Profile/role পাওয়া যায়নি।");
-    return;
-  }
-
-  role = p.role;
-
-  if (role === "owner") {
-  $("breakingAdmin").hidden = false;
-
-  $("saveBreaking").onclick = async function () {
-    const text = $("breakingInput").value.trim();
-
-    if (!text) {
-      $("breakingStatus").textContent = "আগে ব্রেকিং নিউজ লিখুন।";
+      $("login").textContent =
+        "Supabase configuration পরীক্ষা করুন।";
       return;
     }
 
-    $("saveBreaking").disabled = true;
+    db = window.supabase.createClient(
+      NEWS_CONFIG.supabaseUrl,
+      NEWS_CONFIG.supabaseAnonKey
+    );
 
+    const { data, error } = await db.auth.getSession();
+
+    if (error) throw error;
+
+    if (data.session) {
+      await start(data.session.user);
+    }
+
+  } catch (error) {
+    message("সমস্যা: " + error.message);
+  }
+}
+
+// -------------------------
+// START ADMIN PANEL
+// -------------------------
+
+async function start(u) {
+  try {
+    user = u;
+
+    const { data: p, error } = await db
+      .from("profiles")
+      .select("role,full_name")
+      .eq("user_id", u.id)
+      .single();
+
+    if (error || !p) {
+      message("Profile/role পাওয়া যায়নি।");
+      return;
+    }
+
+    role = p.role;
+
+    if (role === "owner") {
+      $("breakingAdmin").hidden = false;
+
+      $("saveBreaking").onclick =
+        saveBreakingNews;
+    }
+
+    $("login").hidden = true;
+    $("panel").hidden = false;
+
+    $("identity").textContent =
+      (p.full_name || u.email) + " — " + role;
+
+    if (!canManage()) {
+      $("status").value = "draft";
+      $("status").disabled = true;
+
+      $("image").disabled = true;
+      $("galleryImages").disabled = true;
+
+      $("videoType").disabled = true;
+      $("videoFile").disabled = true;
+      $("youtubeUrl").disabled = true;
+
+      message("আপনি শুধু খসড়া সংবাদ জমা দিতে পারবেন।");
+    }
+
+    await loadArticles();
+
+  } catch (error) {
+    message("অ্যাডমিন চালু করা যায়নি: " + error.message);
+  }
+}
+
+// -------------------------
+// BREAKING NEWS
+// -------------------------
+
+async function saveBreakingNews() {
+  const text = $("breakingInput").value.trim();
+
+  if (!text) {
+    $("breakingStatus").textContent =
+      "আগে ব্রেকিং নিউজ লিখুন।";
+    return;
+  }
+
+  $("saveBreaking").disabled = true;
+
+  try {
     const { error } = await db
       .from("breaking_news")
       .insert({
@@ -185,95 +391,122 @@ async function start(u) {
         is_active: true
       });
 
-    $("saveBreaking").disabled = false;
+    if (error) throw error;
 
-    if (error) {
-      $("breakingStatus").textContent = "সংরক্ষণ হয়নি। আবার চেষ্টা করুন।";
-      console.error(error);
-      return;
-    }
+    $("breakingStatus").textContent =
+      "ব্রেকিং নিউজ সংরক্ষিত হয়েছে!";
 
-    $("breakingStatus").textContent = "ব্রেকিং নিউজ সংরক্ষিত হয়েছে!";
     $("breakingInput").value = "";
-  };
-}
-  $("login").hidden = true;
-  $("panel").hidden = false;
-  $("identity").textContent =
-    (p.full_name || u.email) + " — " + role;
 
-  if (!canManage()) {
-    $("status").value = "draft";
-    $("status").disabled = true;
-    $("image").disabled = true;
-    $("videoType").disabled = true;
-    $("videoFile").disabled = true;
-    $("youtubeUrl").disabled = true;
-    message("আপনি শুধু খসড়া সংবাদ জমা দিতে পারবেন।");
+  } catch (error) {
+    $("breakingStatus").textContent =
+      "সমস্যা: " + error.message;
+
+  } finally {
+    $("saveBreaking").disabled = false;
   }
-
-  await loadArticles();
 }
+
+// -------------------------
+// SLUG
+// -------------------------
 
 function slugify(value) {
   return value.trim().toLowerCase()
     .replace(/[^\u0980-\u09ff\w]+/g, "-")
-    .replace(/^-+|-+$/g, "") + "-" + Date.now();
+    .replace(/^-+|-+$/g, "") +
+    "-" + Date.now();
 }
 
+// -------------------------
+// IMAGE COMPRESSION
+// -------------------------
 
-async function uploadImage(file) {
-  if (!file) return currentImage;
+async function compressImage(file) {
+  return new Promise((resolve, reject) => {
 
-  const allowed = ["image/jpeg", "image/png", "image/webp"];
-
-  if (!allowed.includes(file.type)) {
-    throw new Error("শুধু JPG, PNG অথবা WEBP ছবি দিন।");
-  }
-
-  const compressedFile = await new Promise((resolve, reject) => {
     const img = new Image();
-    const url = URL.createObjectURL(file);
+    const objectUrl = URL.createObjectURL(file);
 
     img.onload = () => {
-      URL.revokeObjectURL(url);
+      try {
+        URL.revokeObjectURL(objectUrl);
 
-      const canvas = document.createElement("canvas");
-      const maxSize = 1920;
+        const canvas = document.createElement("canvas");
+        const maxSize = 1920;
 
-      let width = img.width;
-      let height = img.height;
+        let width = img.width;
+        let height = img.height;
 
-      if (width > maxSize || height > maxSize) {
-        const scale = Math.min(maxSize / width, maxSize / height);
-        width = Math.round(width * scale);
-        height = Math.round(height * scale);
-      }
+        if (width > maxSize || height > maxSize) {
+          const scale = Math.min(
+            maxSize / width,
+            maxSize / height
+          );
 
-      canvas.width = width;
-      canvas.height = height;
-
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0, width, height);
-
-      canvas.toBlob(blob => {
-        if (!blob) {
-          reject(new Error("ছবি কমপ্রেস করা যায়নি।"));
-          return;
+          width = Math.round(width * scale);
+          height = Math.round(height * scale);
         }
-        resolve(blob);
-      }, "image/jpeg", 0.85);
+
+        canvas.width = width;
+        canvas.height = height;
+
+        const ctx = canvas.getContext("2d");
+
+        ctx.drawImage(img, 0, 0, width, height);
+
+        canvas.toBlob(blob => {
+          if (!blob) {
+            reject(new Error("ছবি কমপ্রেস করা যায়নি।"));
+            return;
+          }
+
+          resolve(blob);
+
+        }, "image/jpeg", 0.85);
+
+      } catch (error) {
+        reject(error);
+      }
     };
 
     img.onerror = () => {
-      URL.revokeObjectURL(url);
+      URL.revokeObjectURL(objectUrl);
       reject(new Error("ছবি পড়তে সমস্যা হয়েছে।"));
     };
 
-    img.src = url;
+    img.src = objectUrl;
   });
+}
 
-  const path = user.id + "/" + Date.now() + ".jpg";
+// -------------------------
+// IMAGE UPLOAD
+// -------------------------
+
+async function uploadImage(file) {
+  if (!file) return null;
+
+  const allowed = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  if (!allowed.includes(file.type)) {
+    throw new Error(
+      "শুধু JPG, PNG অথবা WEBP ছবি দিন।"
+    );
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    throw new Error("প্রতিটি ছবির সর্বোচ্চ সাইজ ৫ MB।");
+  }
+
+  const compressedFile = await compressImage(file);
+
+  const path =
+    user.id + "/" + Date.now() + "-" +
+    Math.random().toString(36).slice(2) + ".jpg";
 
   const { error } = await db.storage
     .from("news-images")
@@ -288,14 +521,43 @@ async function uploadImage(file) {
     .from("news-images")
     .getPublicUrl(path);
 
+  if (!data || !data.publicUrl) {
+    throw new Error("ছবির URL পাওয়া যায়নি।");
+  }
+
   return data.publicUrl;
 }
+
+// -------------------------
+// GALLERY UPLOAD
+// -------------------------
+
+async function uploadGalleryImages(files) {
+  const urls = [];
+
+  for (let i = 0; i < files.length; i++) {
+    message(
+      "গ্যালারির ছবি আপলোড হচ্ছে... " +
+      (i + 1) + "/" + files.length
+    );
+
+    const url = await uploadImage(files[i]);
+    urls.push(url);
+  }
+
+  return urls;
+}
+
+// -------------------------
+// VIDEO UPLOAD
+// -------------------------
 
 async function uploadVideo(file) {
   if (!file) {
     if (currentVideoType === "upload" && currentVideoUrl) {
       return currentVideoUrl;
     }
+
     throw new Error("ভিডিও ফাইল নির্বাচন করুন।");
   }
 
@@ -305,8 +567,13 @@ async function uploadVideo(file) {
     throw new Error("শুধু MP4 অথবা WebM ভিডিও দিন।");
   }
 
-  const ext = file.type === "video/webm" ? "webm" : "mp4";
-  const path = user.id + "/" + Date.now() + "." + ext;
+  const ext =
+    file.type === "video/webm" ? "webm" : "mp4";
+
+  const path =
+    user.id + "/" + Date.now() + "-" +
+    Math.random().toString(36).slice(2) +
+    "." + ext;
 
   const { error } = await db.storage
     .from("news-videos")
@@ -324,14 +591,20 @@ async function uploadVideo(file) {
   return data.publicUrl;
 }
 
+// -------------------------
+// YOUTUBE URL
+// -------------------------
+
 function getYouTubeId(value) {
   try {
     const url = new URL(value.trim());
     const host = url.hostname.replace(/^www\./, "");
+
     let id = "";
 
     if (host === "youtu.be") {
       id = url.pathname.split("/")[1] || "";
+
     } else if (
       host === "youtube.com" ||
       host === "m.youtube.com" ||
@@ -339,58 +612,241 @@ function getYouTubeId(value) {
     ) {
       if (url.pathname === "/watch") {
         id = url.searchParams.get("v") || "";
+
       } else {
-        const parts = url.pathname.split("/").filter(Boolean);
+        const parts =
+          url.pathname.split("/").filter(Boolean);
+
         if (["embed","shorts","live"].includes(parts[0])) {
           id = parts[1] || "";
         }
       }
     }
 
-    return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+    return /^[a-zA-Z0-9_-]{11}$/.test(id)
+      ? id
+      : null;
+
   } catch {
     return null;
   }
 }
 
+// -------------------------
+// VIDEO FIELD UPDATE
+// -------------------------
+
 function updateVideoFields() {
   const type = $("videoType").value;
+
   $("videoUploadArea").hidden = type !== "upload";
   $("youtubeArea").hidden = type !== "youtube";
 
-  if (type === "upload" && currentVideoType === "upload" && currentVideoUrl) {
-    $("videoInfo").textContent = "আগের আপলোড করা ভিডিও রাখা হবে, নতুন ফাইল দিলে সেটি বদলাবে।";
+  if (type === "upload" &&
+      currentVideoType === "upload" &&
+      currentVideoUrl) {
+
+    $("videoInfo").textContent =
+      "আগের আপলোড করা ভিডিও রাখা হবে, নতুন ফাইল দিলে সেটি বদলাবে।";
+
   } else if (type === "youtube") {
-    $("videoInfo").textContent = "YouTube ভিডিওর সম্পূর্ণ লিংক দিন।";
+
+    $("videoInfo").textContent =
+      "YouTube ভিডিওর সম্পূর্ণ লিংক দিন।";
+
   } else {
-    $("videoInfo").textContent = type === "none" ? "এই সংবাদে ভিডিও থাকবে না।" : "";
+
+    $("videoInfo").textContent =
+      type === "none"
+        ? "এই সংবাদে ভিডিও থাকবে না।"
+        : "";
   }
 }
 
-$("videoType").addEventListener("change", updateVideoFields);
+$("videoType").addEventListener(
+  "change",
+  updateVideoFields
+);
+
+// -------------------------
+// GALLERY PREVIEW
+// -------------------------
+
+function clearGalleryObjectUrls() {
+  galleryObjectUrls.forEach(url => {
+    URL.revokeObjectURL(url);
+  });
+
+  galleryObjectUrls = [];
+}
+
+function renderGalleryPreview() {
+  clearGalleryObjectUrls();
+
+  const box = $("galleryPreview");
+  box.replaceChildren();
+
+  currentGalleryUrls.forEach((url, index) => {
+    const item = document.createElement("div");
+    item.className = "gallery-item";
+
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = "পুরোনো গ্যালারি ছবি";
+
+    const label = document.createElement("span");
+    label.className = "gallery-label";
+    label.textContent = "সংরক্ষিত ছবি " + (index + 1);
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "ছবি বাদ দিন";
+
+    remove.addEventListener("click", () => {
+      currentGalleryUrls.splice(index, 1);
+      renderGalleryPreview();
+      updateGalleryCount();
+    });
+
+    item.append(img, label, remove);
+    box.append(item);
+  });
+
+  selectedGalleryFiles.forEach((file, index) => {
+    const item = document.createElement("div");
+    item.className = "gallery-item";
+
+    const img = document.createElement("img");
+    const objectUrl = URL.createObjectURL(file);
+
+    galleryObjectUrls.push(objectUrl);
+
+    img.src = objectUrl;
+    img.alt = "নতুন গ্যালারি ছবি";
+
+    const label = document.createElement("span");
+    label.className = "gallery-label";
+    label.textContent = "নতুন ছবি " + (index + 1);
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "ছবি বাদ দিন";
+
+    remove.addEventListener("click", () => {
+      selectedGalleryFiles.splice(index, 1);
+      renderGalleryPreview();
+      updateGalleryCount();
+    });
+
+    item.append(img, label, remove);
+    box.append(item);
+  });
+
+  updateGalleryCount();
+}
+
+function updateGalleryCount() {
+  const mainCount =
+    ($("image").files.length > 0 || currentImage) ? 1 : 0;
+
+  const total =
+    mainCount +
+    currentGalleryUrls.length +
+    selectedGalleryFiles.length;
+
+  $("galleryCount").textContent =
+    "মোট ছবি: " + total +
+    "/20 | গ্যালারির ছবি: " +
+    (currentGalleryUrls.length + selectedGalleryFiles.length);
+}
+
+// -------------------------
+// IMAGE INPUT
+// -------------------------
 
 $("image").addEventListener("change", () => {
   const file = $("image").files[0];
 
   if (!file) {
     $("preview").hidden = true;
+    updateGalleryCount();
     return;
   }
 
-  if (!["image/jpeg","image/png","image/webp"].includes(file.type) ||
-      file.size > 5 * 1024 * 1024) {
-    message("JPG, PNG বা WEBP ছবি দিন; সর্বোচ্চ 5 MB।");
+  if (
+    !["image/jpeg","image/png","image/webp"].includes(file.type) ||
+    file.size > 5 * 1024 * 1024
+  ) {
+    message("JPG, PNG বা WEBP ছবি দিন; সর্বোচ্চ ৫ MB।");
     $("image").value = "";
     $("preview").hidden = true;
+    updateGalleryCount();
+    return;
+  }
+
+  const total =
+    1 + currentGalleryUrls.length + selectedGalleryFiles.length;
+
+  if (total > 20) {
+    message("প্রধান ছবিসহ সর্বোচ্চ ২০টি ছবি রাখা যাবে।");
+    $("image").value = "";
+    updateGalleryCount();
     return;
   }
 
   $("preview").src = URL.createObjectURL(file);
   $("preview").hidden = false;
+
+  updateGalleryCount();
 });
+
+// -------------------------
+// GALLERY INPUT
+// -------------------------
+
+$("galleryImages").addEventListener("change", () => {
+  const files = Array.from($("galleryImages").files);
+
+  const mainCount =
+    ($("image").files.length > 0 || currentImage) ? 1 : 0;
+
+  if (
+    mainCount +
+    currentGalleryUrls.length +
+    files.length > 20
+  ) {
+    message("প্রধান ছবিসহ সর্বোচ্চ ২০টি ছবি নির্বাচন করুন।");
+    $("galleryImages").value = "";
+    return;
+  }
+
+  const invalid = files.find(file =>
+    !["image/jpeg","image/png","image/webp"].includes(file.type) ||
+    file.size > 5 * 1024 * 1024
+  );
+
+  if (invalid) {
+    message("সব ছবি JPG, PNG অথবা WEBP হতে হবে এবং সর্বোচ্চ ৫ MB হতে পারবে।");
+    $("galleryImages").value = "";
+    return;
+  }
+
+  selectedGalleryFiles = files;
+
+  renderGalleryPreview();
+});
+
+// -------------------------
+// LOGIN
+// -------------------------
 
 $("loginForm").addEventListener("submit", async e => {
   e.preventDefault();
+
+  if (!db) {
+    alert("Supabase চালু হয়নি।");
+    return;
+  }
 
   const { data, error } = await db.auth.signInWithPassword({
     email: $("email").value.trim(),
@@ -404,10 +860,18 @@ $("loginForm").addEventListener("submit", async e => {
   }
 });
 
+// -------------------------
+// LOGOUT
+// -------------------------
+
 $("logout").addEventListener("click", async () => {
   await db.auth.signOut();
   location.reload();
 });
+
+// -------------------------
+// SAVE / UPDATE NEWS
+// -------------------------
 
 $("newsForm").addEventListener("submit", async e => {
   e.preventDefault();
@@ -420,12 +884,51 @@ $("newsForm").addEventListener("submit", async e => {
     return;
   }
 
+  const mainFile = $("image").files[0];
+
+  const totalImages =
+    (mainFile || currentImage ? 1 : 0) +
+    currentGalleryUrls.length +
+    selectedGalleryFiles.length;
+
+  if (totalImages > 20) {
+    message("একটি সংবাদে সর্বোচ্চ ২০টি ছবি রাখা যাবে।");
+    return;
+  }
+
   $("saveBtn").disabled = true;
-  message("সংবাদ সংরক্ষণ হচ্ছে...");
+  $("cancelEdit").disabled = true;
 
   try {
-    const imageUrl = await uploadImage($("image").files[0]);
+    message("সংবাদ সংরক্ষণ হচ্ছে...");
 
+    // MAIN IMAGE
+    let imageUrl = currentImage;
+
+    if (mainFile && allowed) {
+      message("প্রধান ছবি আপলোড হচ্ছে...");
+      imageUrl = await uploadImage(mainFile);
+    }
+
+    // GALLERY IMAGES
+    let newGalleryUrls = [];
+
+    if (allowed && selectedGalleryFiles.length) {
+      newGalleryUrls = await uploadGalleryImages(
+        selectedGalleryFiles
+      );
+    }
+
+    const galleryUrls = [
+      ...currentGalleryUrls,
+      ...newGalleryUrls
+    ];
+
+    if ((imageUrl ? 1 : 0) + galleryUrls.length > 20) {
+      throw new Error("প্রধান ছবিসহ সর্বোচ্চ ২০টি ছবি রাখা যাবে।");
+    }
+
+    // VIDEO
     let videoUrl = null;
     let videoType = null;
 
@@ -433,21 +936,34 @@ $("newsForm").addEventListener("submit", async e => {
       const selectedType = $("videoType").value;
 
       if (selectedType === "upload") {
-        videoUrl = await uploadVideo($("videoFile").files[0]);
+        videoUrl = await uploadVideo(
+          $("videoFile").files[0]
+        );
+
         videoType = "upload";
+
       } else if (selectedType === "youtube") {
-        const id = getYouTubeId($("youtubeUrl").value);
+        const id = getYouTubeId(
+          $("youtubeUrl").value
+        );
 
         if (!id) {
           throw new Error("সঠিক YouTube ভিডিও লিংক দিন।");
         }
 
-        videoUrl = "https://www.youtube.com/watch?v=" + id;
+        videoUrl =
+          "https://www.youtube.com/watch?v=" + id;
+
         videoType = "youtube";
       }
+    } else {
+      videoUrl = currentVideoUrl;
+      videoType = currentVideoType;
     }
 
-    const status = allowed ? $("status").value : "draft";
+    const status = allowed
+      ? $("status").value
+      : "draft";
 
     const article = {
       title,
@@ -456,6 +972,7 @@ $("newsForm").addEventListener("submit", async e => {
       body: $("body").value.trim(),
       status,
       image_url: imageUrl,
+      gallery_urls: galleryUrls,
       video_url: videoUrl,
       video_type: videoType,
       published_at: status === "published"
@@ -466,50 +983,91 @@ $("newsForm").addEventListener("submit", async e => {
     let result;
 
     if (editingId) {
-      result = await db.from("articles")
+      result = await db
+        .from("articles")
         .update(article)
         .eq("id", editingId);
+
     } else {
       article.slug = slugify(title);
       article.author_id = user.id;
 
-      result = await db.from("articles").insert(article);
+      result = await db
+        .from("articles")
+        .insert(article);
     }
 
     if (result.error) throw result.error;
 
-    message(editingId ? "সংবাদ আপডেট হয়েছে।" : "সংবাদ সংরক্ষিত হয়েছে।");
+    message(
+      editingId
+        ? "সংবাদ সফলভাবে আপডেট হয়েছে।"
+        : "সংবাদ সফলভাবে সংরক্ষিত হয়েছে।"
+    );
+
     resetForm();
     await loadArticles();
 
   } catch (error) {
     message("সমস্যা: " + error.message);
+
   } finally {
     $("saveBtn").disabled = false;
+    $("cancelEdit").disabled = false;
   }
 });
+
+// -------------------------
+// RESET FORM
+// -------------------------
 
 function resetForm() {
   editingId = null;
   currentImage = null;
+  currentGalleryUrls = [];
+
   currentVideoUrl = null;
   currentVideoType = null;
 
+  selectedGalleryFiles = [];
+
+  clearGalleryObjectUrls();
+
   $("newsForm").reset();
+
   $("formHeading").textContent = "সংবাদ লিখুন";
   $("saveBtn").textContent = "সংরক্ষণ";
+
   $("cancelEdit").hidden = true;
+
   $("preview").hidden = true;
+  $("preview").removeAttribute("src");
+
+  $("galleryPreview").replaceChildren();
+
+  $("galleryCount").textContent =
+    "কোনো অতিরিক্ত ছবি নির্বাচন করা হয়নি।";
+
   $("videoInfo").textContent = "";
+
   updateVideoFields();
 }
 
-$("cancelEdit").addEventListener("click", resetForm);
+$("cancelEdit").addEventListener(
+  "click",
+  resetForm
+);
+
+// -------------------------
+// LOAD ARTICLES
+// -------------------------
 
 async function loadArticles() {
   const { data, error } = await db
     .from("articles")
-    .select("id,title,status,category,excerpt,body,image_url,video_url,video_type")
+    .select(
+      "id,title,status,category,excerpt,body,image_url,gallery_urls,video_url,video_type"
+    )
     .order("created_at", { ascending: false });
 
   $("list").replaceChildren();
@@ -526,6 +1084,7 @@ async function loadArticles() {
 
   data.forEach(article => {
     const item = document.createElement("div");
+
     item.style.padding = "12px";
     item.style.borderBottom = "1px solid #ccc";
 
@@ -533,37 +1092,66 @@ async function loadArticles() {
     heading.textContent = article.title;
 
     const info = document.createElement("p");
-    info.textContent = article.category + " — " + article.status;
+
+    info.textContent =
+      article.category + " — " + article.status;
 
     item.append(heading, info);
 
     if (article.image_url) {
       const img = document.createElement("img");
+
       img.src = article.image_url;
       img.alt = article.title;
       img.style.maxWidth = "180px";
       img.style.display = "block";
+
       item.append(img);
+    }
+
+    const galleryCount =
+      Array.isArray(article.gallery_urls)
+        ? article.gallery_urls.length
+        : 0;
+
+    if (galleryCount) {
+      const galleryInfo = document.createElement("p");
+
+      galleryInfo.textContent =
+        "📸 গ্যালারিতে " + galleryCount + "টি অতিরিক্ত ছবি";
+
+      item.append(galleryInfo);
     }
 
     if (article.video_url) {
       const videoInfo = document.createElement("p");
-      videoInfo.textContent = article.video_type === "youtube"
-        ? "YouTube ভিডিও যুক্ত আছে"
-        : "আপলোড করা ভিডিও যুক্ত আছে";
+
+      videoInfo.textContent =
+        article.video_type === "youtube"
+          ? "YouTube ভিডিও যুক্ত আছে"
+          : "আপলোড করা ভিডিও যুক্ত আছে";
+
       item.append(videoInfo);
     }
 
     if (canManage()) {
       const edit = document.createElement("button");
+
       edit.type = "button";
       edit.textContent = "সম্পাদনা";
-      edit.addEventListener("click", () => editArticle(article));
+
+      edit.addEventListener("click", () => {
+        editArticle(article);
+      });
 
       const del = document.createElement("button");
+
       del.type = "button";
       del.textContent = "মুছুন";
-      del.addEventListener("click", () => deleteArticle(article.id));
+
+      del.addEventListener("click", () => {
+        deleteArticle(article.id);
+      });
 
       item.append(edit, del);
     }
@@ -572,11 +1160,24 @@ async function loadArticles() {
   });
 }
 
+// -------------------------
+// EDIT ARTICLE
+// -------------------------
+
 function editArticle(article) {
   editingId = article.id;
+
   currentImage = article.image_url || null;
+
+  currentGalleryUrls =
+    Array.isArray(article.gallery_urls)
+      ? [...article.gallery_urls]
+      : [];
+
   currentVideoUrl = article.video_url || null;
   currentVideoType = article.video_type || null;
+
+  selectedGalleryFiles = [];
 
   $("title").value = article.title || "";
   $("category").value = article.category || "মধুপুর";
@@ -585,13 +1186,17 @@ function editArticle(article) {
   $("status").value = article.status || "draft";
 
   $("videoType").value = currentVideoType || "none";
+
   $("videoFile").value = "";
-  $("youtubeUrl").value = currentVideoType === "youtube"
-    ? currentVideoUrl || ""
-    : "";
+
+  $("youtubeUrl").value =
+    currentVideoType === "youtube"
+      ? currentVideoUrl || ""
+      : "";
 
   $("formHeading").textContent = "সংবাদ সম্পাদনা";
   $("saveBtn").textContent = "আপডেট করুন";
+
   $("cancelEdit").hidden = false;
 
   if (currentImage) {
@@ -601,12 +1206,26 @@ function editArticle(article) {
     $("preview").hidden = true;
   }
 
+  $("galleryImages").value = "";
+
+  renderGalleryPreview();
+
   updateVideoFields();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
+// -------------------------
+// DELETE ARTICLE
+// -------------------------
+
 async function deleteArticle(id) {
-  if (!confirm("এই সংবাদটি মুছে ফেলবেন?")) return;
+  if (!confirm("এই সংবাদটি মুছে ফেলবেন?")) {
+    return;
+  }
 
   const { error } = await db
     .from("articles")
@@ -615,14 +1234,21 @@ async function deleteArticle(id) {
 
   if (error) {
     message(error.message);
+
   } else {
     message("সংবাদ মুছে ফেলা হয়েছে।");
     await loadArticles();
   }
 }
 
+// -------------------------
+// START
+// -------------------------
+
 updateVideoFields();
 init();
+
 </script>
+
 </body>
 </html>
