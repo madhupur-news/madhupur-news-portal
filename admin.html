@@ -141,13 +141,67 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
-.admin-news-item img {
-  max-width: 180px;
-  max-height: 130px;
-  object-fit: cover;
-  display: block;
+/* সংবাদ মন্তব্য পরিচালনা */
+
+.comment-admin-section {
+  margin: 18px 0;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.admin-comment-item {
+  padding: 14px 0;
+  border-bottom: 1px solid #e2e8f0;
+  overflow-wrap: anywhere;
+}
+
+.admin-comment-item:last-child {
+  border-bottom: none;
+}
+
+.admin-comment-meta {
+  color: #64748b;
+  font-size: 12px;
+  margin: 6px 0;
+}
+
+.admin-comment-text {
+  white-space: pre-wrap;
+  line-height: 1.7;
   margin: 8px 0;
-  border-radius: 8px;
+}
+
+.admin-comment-reply {
+  background: #f0fdfa;
+  border-left: 3px solid #0f766e;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 6px;
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+
+.admin-comment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.admin-comment-actions button {
+  padding: 8px 12px;
+}
+
+.comment-reply-btn {
+  background: #0f766e;
+  color: #fff;
+}
+
+.comment-delete-btn {
+  background: #b91c1c;
+  color: #fff;
 }
 
 @media(max-width: 420px) {
@@ -242,6 +296,29 @@ button:disabled {
     <div id="topArticles">
       তথ্য লোড হচ্ছে...
     </div>
+
+  </section>
+
+  <!-- COMMENT MANAGEMENT -->
+  <section id="commentAdmin" class="comment-admin-section" hidden>
+
+    <hr>
+
+    <h2>💬 পাঠকের মন্তব্য পরিচালনা</h2>
+
+    <p class="reader-status">
+      সাম্প্রতিক পাঠকের মন্তব্য দেখুন, উত্তর দিন অথবা অনুপযুক্ত মন্তব্য মুছে ফেলুন।
+    </p>
+
+    <button id="refreshAdminComments" type="button">
+      🔄 মন্তব্য আপডেট করুন
+    </button>
+
+    <p id="adminCommentsStatus" class="reader-status">
+      মন্তব্য লোড হচ্ছে...
+    </p>
+
+    <div id="adminCommentsList"></div>
 
   </section>
 
@@ -455,6 +532,10 @@ function canManage() {
   return ["owner", "admin", "editor"].includes(role);
 }
 
+function canModerateComments() {
+  return ["owner", "admin"].includes(role);
+}
+
 // -------------------------
 // SUPABASE INITIALIZATION
 // -------------------------
@@ -466,8 +547,7 @@ async function init() {
       !window.NEWS_CONFIG ||
       !NEWS_CONFIG.supabaseUrl ||
       !NEWS_CONFIG.supabaseAnonKey ||
-      !NEWS_CONFIG.supabaseUrl.startsWith("https://") ||
-      !NEWS_CONFIG.supabaseAnonKey.startsWith("sb_publishable_")
+      !NEWS_CONFIG.supabaseUrl.startsWith("https://")
     ) {
 
       $("login").textContent =
@@ -533,6 +613,15 @@ async function start(u) {
 
       $("saveBreaking").onclick =
         saveBreakingNews;
+    }
+
+    // COMMENT MODERATION: OWNER AND ADMIN ONLY
+    if (canModerateComments()) {
+
+      $("commentAdmin").hidden = false;
+
+      await loadAdminComments();
+
     }
 
     // REPORTER PERMISSION
@@ -669,6 +758,300 @@ async function loadReaderStats() {
 $("refreshReaderStats").addEventListener(
   "click",
   loadReaderStats
+);
+
+// -------------------------
+// ADMIN COMMENT MANAGEMENT
+// -------------------------
+
+async function loadAdminComments() {
+
+  if (!canModerateComments()) {
+    return;
+  }
+
+  const box = $("adminCommentsList");
+  const status = $("adminCommentsStatus");
+  const refresh = $("refreshAdminComments");
+
+  refresh.disabled = true;
+
+  status.textContent = "মন্তব্য লোড হচ্ছে...";
+
+  box.replaceChildren();
+
+  try {
+
+    const { data: comments, error } = await db
+      .from("article_comments")
+      .select("id,article_id,visitor_name,comment,created_at,reply,replied_at")
+      .order("created_at", { ascending: false })
+      .limit(50);
+
+    if (error) throw error;
+
+    if (!comments || comments.length === 0) {
+
+      status.textContent = "এখনো কোনো মন্তব্য পাওয়া যায়নি।";
+
+      return;
+    }
+
+    // সংবাদ শিরোনাম সংগ্রহ
+    const articleIds = [
+      ...new Set(comments.map(item => item.article_id))
+    ];
+
+    let articleTitles = {};
+
+    if (articleIds.length) {
+
+      const { data: articles, error: articleError } = await db
+        .from("articles")
+        .select("id,title")
+        .in("id", articleIds);
+
+      if (articleError) throw articleError;
+
+      (articles || []).forEach(article => {
+        articleTitles[String(article.id)] = article.title;
+      });
+    }
+
+    comments.forEach(comment => {
+
+      const item = document.createElement("article");
+
+      item.className = "admin-comment-item";
+
+      const heading = document.createElement("strong");
+
+      heading.textContent =
+        comment.visitor_name || "নাম প্রকাশে অনিচ্ছুক";
+
+      const articleInfo = document.createElement("p");
+
+      articleInfo.className = "admin-comment-meta";
+
+      articleInfo.textContent =
+        "সংবাদ: " +
+        (articleTitles[String(comment.article_id)] || "সংবাদের তথ্য পাওয়া যায়নি");
+
+      const date = document.createElement("p");
+
+      date.className = "admin-comment-meta";
+
+      const parsedDate = comment.created_at
+        ? new Date(comment.created_at)
+        : null;
+
+      date.textContent =
+        parsedDate && !Number.isNaN(parsedDate.getTime())
+          ? "তারিখ: " + parsedDate.toLocaleString("bn-BD")
+          : "তারিখ পাওয়া যায়নি";
+
+      const commentText = document.createElement("p");
+
+      commentText.className = "admin-comment-text";
+
+      commentText.textContent = comment.comment || "";
+
+      item.append(heading, articleInfo, date, commentText);
+
+      // আগের উত্তর থাকলে দেখানো
+      if (comment.reply) {
+
+        const replyBox = document.createElement("div");
+
+        replyBox.className = "admin-comment-reply";
+
+        const replyHeading = document.createElement("strong");
+
+        replyHeading.textContent = "অ্যাডমিনের উত্তর:";
+
+        const replyText = document.createElement("p");
+
+        replyText.textContent = comment.reply;
+
+        replyText.style.margin = "6px 0 0";
+
+        replyBox.append(replyHeading, replyText);
+
+        item.append(replyBox);
+
+      }
+
+      const actions = document.createElement("div");
+
+      actions.className = "admin-comment-actions";
+
+      // উত্তর দেওয়ার বাটন
+      const replyButton = document.createElement("button");
+
+      replyButton.type = "button";
+
+      replyButton.className = "comment-reply-btn";
+
+      replyButton.textContent =
+        comment.reply ? "উত্তর পরিবর্তন" : "উত্তর দিন";
+
+      replyButton.addEventListener("click", () => {
+
+        replyToComment(comment);
+
+      });
+
+      // মন্তব্য মুছে ফেলার বাটন
+      const deleteButton = document.createElement("button");
+
+      deleteButton.type = "button";
+
+      deleteButton.className = "comment-delete-btn";
+
+      deleteButton.textContent = "মন্তব্য মুছুন";
+
+      deleteButton.addEventListener("click", () => {
+
+        deleteComment(comment.id);
+
+      });
+
+      actions.append(replyButton, deleteButton);
+
+      item.append(actions);
+
+      box.append(item);
+
+    });
+
+    status.textContent =
+      "সর্বশেষ " + comments.length + "টি মন্তব্য দেখানো হচ্ছে।";
+
+  } catch (error) {
+
+    status.textContent =
+      "মন্তব্য লোড হয়নি: " + error.message;
+
+  } finally {
+
+    refresh.disabled = false;
+
+  }
+}
+
+// -------------------------
+// REPLY TO COMMENT
+// -------------------------
+
+async function replyToComment(comment) {
+
+  if (!canModerateComments()) {
+
+    alert("আপনার এই কাজের অনুমতি নেই।");
+
+    return;
+  }
+
+  const existingReply = comment.reply || "";
+
+  const reply = prompt(
+    "পাঠকের মন্তব্যের উত্তর লিখুন:",
+    existingReply
+  );
+
+  if (reply === null) {
+    return;
+  }
+
+  const cleanReply = reply.trim();
+
+  if (!cleanReply) {
+
+    alert("উত্তর ফাঁকা রাখা যাবে না।");
+
+    return;
+  }
+
+  if (cleanReply.length > 1000) {
+
+    alert("উত্তর সর্বোচ্চ ১০০০ অক্ষরের হতে পারবে।");
+
+    return;
+  }
+
+  try {
+
+    const { error } = await db
+      .from("article_comments")
+      .update({
+        reply: cleanReply,
+        replied_at: new Date().toISOString()
+      })
+      .eq("id", comment.id);
+
+    if (error) throw error;
+
+    $("adminCommentsStatus").textContent =
+      "উত্তর সফলভাবে সংরক্ষণ হয়েছে।";
+
+    await loadAdminComments();
+
+  } catch (error) {
+
+    alert("উত্তর সংরক্ষণ করা যায়নি: " + error.message);
+
+  }
+}
+
+// -------------------------
+// DELETE COMMENT
+// -------------------------
+
+async function deleteComment(commentId) {
+
+  if (!canModerateComments()) {
+
+    alert("আপনার এই কাজের অনুমতি নেই।");
+
+    return;
+  }
+
+  const confirmed = confirm(
+    "আপনি কি নিশ্চিত যে এই মন্তব্যটি মুছে ফেলতে চান?\n\nমুছে ফেললে এটি আর ফিরিয়ে আনা যাবে না।"
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  try {
+
+    const { error } = await db
+      .from("article_comments")
+      .delete()
+      .eq("id", commentId);
+
+    if (error) throw error;
+
+    $("adminCommentsStatus").textContent =
+      "মন্তব্য সফলভাবে মুছে ফেলা হয়েছে।";
+
+    await loadAdminComments();
+
+  } catch (error) {
+
+    alert("মন্তব্য মুছতে সমস্যা হয়েছে: " + error.message);
+
+  }
+}
+
+// -------------------------
+// REFRESH ADMIN COMMENTS
+// -------------------------
+
+$("refreshAdminComments").addEventListener(
+  "click",
+  loadAdminComments
 );
 
 // -------------------------
