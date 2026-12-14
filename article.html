@@ -326,7 +326,6 @@
       width: 100%;
       min-height: 120px;
       padding: 12px;
-      box-sizing: border-box;
       border: 1px solid #ccc;
       border-radius: 8px;
       font-size: 16px;
@@ -343,6 +342,11 @@
       border-radius: 7px;
       font-weight: bold;
       cursor: pointer;
+    }
+
+    .comment-form button:disabled {
+      opacity: .65;
+      cursor: not-allowed;
     }
 
     .comment-item {
@@ -368,6 +372,62 @@
     #socialMessage {
       color: #b45309;
       font-size: 14px;
+    }
+
+    /* ===== মন্তব্যের Like ও Love ===== */
+
+    .comment-reactions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .comment-reaction-button {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #dbe2ea;
+      border-radius: 20px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .comment-reaction-button:hover {
+      background: #e2e8f0;
+    }
+
+    .comment-reaction-button:disabled {
+      opacity: .75;
+      cursor: not-allowed;
+    }
+
+    .comment-reaction-button.selected {
+      background: #fff0f2;
+      border-color: #c90024;
+      color: #b00020;
+    }
+
+    /* ===== অ্যাডমিনের উত্তর ===== */
+
+    .admin-reply {
+      background: #f0fdf4;
+      border-left: 4px solid #16834e;
+      border-radius: 7px;
+      padding: 12px;
+      margin-top: 14px;
+    }
+
+    .admin-reply strong {
+      color: #16834e;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .admin-reply p {
+      margin: 5px 0;
+      color: #26352b;
     }
 
     .back-link {
@@ -460,6 +520,10 @@
         padding: 10px 12px;
         font-size: 13px;
       }
+
+      .comment-item {
+        padding: 12px;
+      }
     }
   </style>
 
@@ -491,6 +555,8 @@
 </main>
 
 <script>
+'use strict';
+
 const el = document.getElementById('story');
 
 let db;
@@ -607,7 +673,6 @@ function addNewsArticleSchema(data, authorName) {
     }
   }
 
-  // প্রধান ছবি এবং গ্যালারির ছবি Schema-তে যুক্ত
   const schemaImages = [
     data.image_url,
     ...(Array.isArray(data.gallery_urls) ? data.gallery_urls : [])
@@ -635,7 +700,6 @@ function addNewsArticleSchema(data, authorName) {
 
   document.head.appendChild(script);
 
-  // Canonical URL
   let canonical = document.querySelector('link[rel="canonical"]');
 
   if (!canonical) {
@@ -787,7 +851,6 @@ function createGallery(data) {
       )
     : [];
 
-  // একই ছবি একাধিকবার থাকলে একবার দেখাবে
   galleryImages = [
     ...new Set([mainImage, ...extraImages].filter(Boolean))
   ].slice(0, 20);
@@ -796,14 +859,12 @@ function createGallery(data) {
 
   const mainImageElement = el.querySelector('.story-image');
 
-  // প্রধান ছবিতে ক্লিক করলে বড় হবে
   if (mainImageElement) {
     mainImageElement.addEventListener('click', () => {
       openGalleryImage(0);
     });
   }
 
-  // প্রধান ছবি বাদে অন্যান্য ছবি
   const visibleImages = mainImage
     ? galleryImages.slice(1)
     : galleryImages;
@@ -850,7 +911,6 @@ function createGallery(data) {
 
     section.appendChild(grid);
 
-    // ভিডিও থাকলে তার আগে গ্যালারি বসবে
     const video = el.querySelector(
       '.story-video, .youtube-frame'
     );
@@ -866,7 +926,6 @@ function createGallery(data) {
     }
   }
 
-  // পুরোনো Lightbox থাকলে সরিয়ে নতুন তৈরি
   if (lightboxElement) {
     lightboxElement.remove();
   }
@@ -882,37 +941,27 @@ function createGallery(data) {
   const closeButton = document.createElement('button');
 
   closeButton.className = 'lightbox-close';
-
   closeButton.type = 'button';
-
   closeButton.textContent = '×';
-
   closeButton.setAttribute('aria-label', 'বন্ধ করুন');
 
   const prevButton = document.createElement('button');
 
   prevButton.className = 'lightbox-prev';
-
   prevButton.type = 'button';
-
   prevButton.textContent = '‹';
-
   prevButton.setAttribute('aria-label', 'আগের ছবি');
 
   const nextButton = document.createElement('button');
 
   nextButton.className = 'lightbox-next';
-
   nextButton.type = 'button';
-
   nextButton.textContent = '›';
-
   nextButton.setAttribute('aria-label', 'পরের ছবি');
 
   const largeImage = document.createElement('img');
 
   largeImage.className = 'lightbox-image';
-
   largeImage.alt = 'সংবাদের ছবি';
 
   const count = document.createElement('div');
@@ -941,14 +990,12 @@ function createGallery(data) {
     openGalleryImage(galleryIndex + 1);
   });
 
-  // কালো জায়গায় চাপলে বন্ধ হবে
   lightbox.addEventListener('click', event => {
     if (event.target === lightbox) {
       closeGallery();
     }
   });
 
-  // কিবোর্ড দিয়ে ছবি পরিবর্তন
   document.addEventListener('keydown', event => {
 
     if (
@@ -971,7 +1018,7 @@ function createGallery(data) {
 }
 
 
-// ===== Like এবং Comment =====
+// ===== সংবাদে Like এবং Comment =====
 
 function createSocialArea() {
 
@@ -993,34 +1040,52 @@ function createSocialArea() {
 
   area.appendChild(likeButton);
 
+  const message = addText(area, 'p', '', 'muted');
+
+  message.id = 'socialMessage';
+
   likeButton.addEventListener('click', async () => {
 
     likeButton.disabled = true;
 
-    document.getElementById('socialMessage').textContent = '';
+    message.textContent = '';
 
-    const { error } = await db
-      .from('article_likes')
-      .insert({
-        article_id: currentArticleId,
-        visitor_id: visitorId
-      });
+    try {
 
-    if (error) {
+      const { error } = await db
+        .from('article_likes')
+        .insert({
+          article_id: currentArticleId,
+          visitor_id: visitorId
+        });
 
-      if (error.code === '23505') {
+      if (error) {
 
-        document.getElementById('socialMessage').textContent =
-          'আপনি ইতিমধ্যে এই সংবাদে লাইক দিয়েছেন।';
+        if (error.code === '23505') {
 
-      } else {
+          message.textContent =
+            'আপনি ইতিমধ্যে এই সংবাদে লাইক দিয়েছেন।';
 
-        document.getElementById('socialMessage').textContent =
-          'লাইক দেওয়া যায়নি। আবার চেষ্টা করুন।';
+        } else {
+
+          console.error('Article like error:', error);
+
+          message.textContent =
+            'লাইক দেওয়া যায়নি। আবার চেষ্টা করুন।';
+        }
       }
-    }
 
-    await loadLikes(likeCount, likeButton);
+      await loadLikes(likeCount, likeButton);
+
+    } catch (error) {
+
+      console.error(error);
+
+      message.textContent =
+        'লাইক দিতে সমস্যা হয়েছে। আবার চেষ্টা করুন।';
+
+      likeButton.disabled = false;
+    }
   });
 
   addText(area, 'h3', 'মন্তব্য লিখুন');
@@ -1046,10 +1111,6 @@ function createSocialArea() {
   form.append(textarea, submit);
 
   area.appendChild(form);
-
-  const message = addText(area, 'p', '', 'muted');
-
-  message.id = 'socialMessage';
 
   addText(area, 'h3', 'পাঠকদের মন্তব্য');
 
@@ -1115,7 +1176,7 @@ function createSocialArea() {
 }
 
 
-// ===== Like সংখ্যা লোড =====
+// ===== সংবাদে Like সংখ্যা লোড =====
 
 async function loadLikes(countElement, button) {
 
@@ -1129,7 +1190,11 @@ async function loadLikes(countElement, button) {
 
   if (error) {
 
+    console.error('Article like count error:', error);
+
     countElement.textContent = 'লাইক সংখ্যা লোড হয়নি।';
+
+    button.disabled = true;
 
     return;
   }
@@ -1137,12 +1202,21 @@ async function loadLikes(countElement, button) {
   countElement.textContent =
     'মোট লাইক: ' + (count || 0);
 
-  const { data } = await db
+  const { data, error: myLikeError } = await db
     .from('article_likes')
     .select('id')
     .eq('article_id', currentArticleId)
     .eq('visitor_id', visitorId)
     .limit(1);
+
+  if (myLikeError) {
+
+    console.error('My article like check error:', myLikeError);
+
+    button.disabled = true;
+
+    return;
+  }
 
   if (data && data.length > 0) {
 
@@ -1159,13 +1233,140 @@ async function loadLikes(countElement, button) {
 }
 
 
+// ===== মন্তব্যের Like ও Love তৈরি =====
+
+function createCommentReactionButtons(card, item, reactions, container) {
+
+  const reactionArea = document.createElement('div');
+
+  reactionArea.className = 'comment-reactions';
+
+  const likeButton = document.createElement('button');
+
+  likeButton.type = 'button';
+
+  likeButton.className = 'comment-reaction-button';
+
+  const loveButton = document.createElement('button');
+
+  loveButton.type = 'button';
+
+  loveButton.className = 'comment-reaction-button';
+
+  const commentReactions = reactions.filter(
+    reaction => Number(reaction.comment_id) === Number(item.id)
+  );
+
+  const likeCount = commentReactions.filter(
+    reaction => reaction.reaction === 'like'
+  ).length;
+
+  const loveCount = commentReactions.filter(
+    reaction => reaction.reaction === 'love'
+  ).length;
+
+  const myReaction = commentReactions.find(
+    reaction => reaction.visitor_id === visitorId
+  );
+
+  likeButton.textContent = '👍 Like ' + likeCount;
+
+  loveButton.textContent = '❤️ Love ' + loveCount;
+
+  if (myReaction) {
+
+    likeButton.disabled = true;
+
+    loveButton.disabled = true;
+
+    if (myReaction.reaction === 'like') {
+      likeButton.classList.add('selected');
+    }
+
+    if (myReaction.reaction === 'love') {
+      loveButton.classList.add('selected');
+    }
+
+  } else {
+
+    likeButton.disabled = false;
+
+    loveButton.disabled = false;
+  }
+
+  async function addReaction(reaction) {
+
+    if (likeButton.disabled || loveButton.disabled) return;
+
+    likeButton.disabled = true;
+
+    loveButton.disabled = true;
+
+    try {
+
+      const { error } = await db
+        .from('comment_reactions')
+        .insert({
+          comment_id: item.id,
+          visitor_id: visitorId,
+          reaction: reaction
+        });
+
+      if (error) {
+
+        if (error.code === '23505') {
+
+          console.log('এই মন্তব্যে আগে রিঅ্যাকশন দেওয়া হয়েছে।');
+
+        } else {
+
+          console.error('Comment reaction error:', error);
+
+          alert('রিঅ্যাকশন দেওয়া যায়নি। আবার চেষ্টা করুন।');
+        }
+      }
+
+      await loadComments(container);
+
+    } catch (error) {
+
+      console.error(error);
+
+      alert('রিঅ্যাকশন দিতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
+
+      likeButton.disabled = false;
+
+      loveButton.disabled = false;
+    }
+  }
+
+  likeButton.addEventListener('click', () => {
+    addReaction('like');
+  });
+
+  loveButton.addEventListener('click', () => {
+    addReaction('love');
+  });
+
+  reactionArea.append(likeButton, loveButton);
+
+  card.appendChild(reactionArea);
+}
+
+
 // ===== মন্তব্য লোড =====
 
 async function loadComments(container) {
 
+  container.replaceChildren();
+
+  addText(container, 'p', 'মন্তব্য লোড হচ্ছে...');
+
   const { data, error } = await db
     .from('article_comments')
-    .select('id,visitor_name,comment,created_at')
+    .select(
+      'id,visitor_name,comment,created_at,reply,replied_at'
+    )
     .eq('article_id', currentArticleId)
     .order('created_at', {
       ascending: false
@@ -1176,7 +1377,9 @@ async function loadComments(container) {
 
   if (error) {
 
-    addText(container, 'p', 'মন্তব্য লোড করা যায়নি.');
+    console.error('Comment load error:', error);
+
+    addText(container, 'p', 'মন্তব্য লোড করা যায়নি।');
 
     return;
   }
@@ -1188,20 +1391,47 @@ async function loadComments(container) {
     return;
   }
 
+  // সব মন্তব্যের ID
+  const commentIds = data.map(item => item.id);
+
+  // একবারেই সব মন্তব্যের রিঅ্যাকশন লোড
+  const { data: reactionsData, error: reactionsError } = await db
+    .from('comment_reactions')
+    .select('comment_id,visitor_id,reaction')
+    .in('comment_id', commentIds);
+
+  let reactions = [];
+
+  if (reactionsError) {
+
+    console.error('Comment reactions load error:', reactionsError);
+
+  } else {
+
+    reactions = reactionsData || [];
+  }
+
   data.forEach(item => {
 
     const card = document.createElement('div');
 
     card.className = 'comment-item';
 
+    // পাঠকের নাম
     addText(
       card,
       'strong',
       item.visitor_name || 'পাঠক'
     );
 
-    addText(card, 'p', item.comment);
+    // মন্তব্য
+    addText(
+      card,
+      'p',
+      item.comment || ''
+    );
 
+    // মন্তব্যের তারিখ
     if (item.created_at) {
 
       const date = new Date(item.created_at);
@@ -1215,6 +1445,68 @@ async function loadComments(container) {
           'comment-date'
         );
       }
+    }
+
+    // অ্যাডমিনের উত্তর
+    if (
+      typeof item.reply === 'string' &&
+      item.reply.trim()
+    ) {
+
+      const replyBox = document.createElement('div');
+
+      replyBox.className = 'admin-reply';
+
+      addText(
+        replyBox,
+        'strong',
+        '✓ অ্যাডমিনের উত্তর'
+      );
+
+      addText(
+        replyBox,
+        'p',
+        item.reply
+      );
+
+      if (item.replied_at) {
+
+        const replyDate = new Date(item.replied_at);
+
+        if (!isNaN(replyDate.getTime())) {
+
+          addText(
+            replyBox,
+            'small',
+            replyDate.toLocaleString('bn-BD'),
+            'comment-date'
+          );
+        }
+      }
+
+      card.appendChild(replyBox);
+    }
+
+    // Like ও Love
+    if (reactionsError) {
+
+      const unavailable = addText(
+        card,
+        'p',
+        'রিঅ্যাকশন লোড করা যায়নি।',
+        'comment-date'
+      );
+
+      card.appendChild(unavailable);
+
+    } else {
+
+      createCommentReactionButtons(
+        card,
+        item,
+        reactions,
+        container
+      );
     }
 
     container.appendChild(card);
@@ -1300,6 +1592,7 @@ async function loadStory() {
     // ===== সংবাদ পাঠক গণনা =====
 
     try {
+
       const { data: viewRecorded, error: viewError } =
         await db.rpc('record_article_view', {
           p_article_id: currentArticleId,
@@ -1307,8 +1600,11 @@ async function loadStory() {
         });
 
       if (viewError) {
+
         console.error('View tracking error:', viewError);
+
       } else {
+
         console.log(
           'Reader tracking:',
           viewRecorded ? 'নতুন পাঠক রেকর্ড হয়েছে' : 'আজ আগেই গণনা হয়েছে'
@@ -1316,7 +1612,8 @@ async function loadStory() {
       }
 
     } catch (viewError) {
-      console.error('Reader tracking failed:', viewError);
+
+      console.error('View tracking failed:', viewError);
     }
 
     document.title =
@@ -1484,13 +1781,11 @@ async function loadStory() {
 
     shareArea.className = 'share-area';
 
-    // মূল সংবাদ লিংক
     const articleUrl = new URL(
       '/article.html?slug=' + encodeURIComponent(slug),
       location.origin
     ).href;
 
-    // Facebook Preview লিংক
     const previewUrl = new URL(
       '/share/article',
       location.origin
@@ -1583,7 +1878,7 @@ async function loadStory() {
       socialArea.querySelector('.like-button');
 
     const likeCount =
-      socialArea.querySelector('p');
+      socialArea.querySelector('.social-area > p');
 
     await loadLikes(likeCount, likeButton);
 
