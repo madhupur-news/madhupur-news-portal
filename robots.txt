@@ -1,3 +1,1 @@
-Sitemap:
-https://madhupurnews.com
-/sitemap.xml
+Sitemap:https://madhupurnews.com/sitemap.xml
