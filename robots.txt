@@ -1,1 +1,4 @@
-Sitemap:https://madhupurnews.com/sitemap.xml
+User-agent: *
+
+Allow: /
+Sitemap: https://madhupurnews.com/sitemap.xml
