@@ -299,9 +299,13 @@ button:disabled {
 
   </section>
 
-  <!-- COMMENT MANAGEMENT -->
-  <section id="commentAdmin" class="comment-admin-section" hidden>
+  <!-- COMMENT MANAGEMENT DISABLED -->
+<section id="commentAdmin"
+         class="comment-admin-section"
+         hidden
+         style="display:none!important;">
 
+</section>
     <hr>
 
     <h2>💬 পাঠকের মন্তব্য পরিচালনা</h2>
@@ -613,15 +617,6 @@ async function start(u) {
 
       $("saveBreaking").onclick =
         saveBreakingNews;
-    }
-
-    // COMMENT MODERATION: OWNER AND ADMIN ONLY
-    if (canModerateComments()) {
-
-      $("commentAdmin").hidden = false;
-
-      await loadAdminComments();
-
     }
 
     // REPORTER PERMISSION
