@@ -391,6 +391,15 @@ button:disabled {
       alt="প্রধান ছবির প্রিভিউ"
       hidden>
 
+    <label for="mainImageCaption">
+      প্রধান ছবির ক্যাপশন (ঐচ্ছিক)
+    </label>
+    <textarea id="mainImageCaption"
+      maxlength="500"
+      rows="2"
+      placeholder="ছবিতে কী দেখা যাচ্ছে বা ছবির প্রাসঙ্গিক তথ্য লিখুন..."></textarea>
+    <small>সর্বোচ্চ ৫০০ অক্ষর। প্রকাশিত সংবাদের প্রধান ছবির নিচে দেখাবে।</small>
+
     <!-- GALLERY -->
     <hr>
 
@@ -1880,6 +1889,10 @@ $("newsForm").addEventListener("submit", async e => {
 
       image_url: imageUrl,
 
+      main_image_caption: imageUrl
+        ? $("mainImageCaption").value.trim().slice(0, 500)
+        : null,
+
       gallery_urls: galleryUrls,
 
       video_url: videoUrl,
@@ -1954,6 +1967,8 @@ function resetForm() {
 
   currentImage = null;
 
+  $("mainImageCaption").value = "";
+
   currentGalleryUrls = [];
 
   currentVideoUrl = null;
@@ -2003,7 +2018,7 @@ async function loadArticles() {
   const { data, error } = await db
     .from("articles")
     .select(
-      "id,title,status,category,excerpt,body,image_url,gallery_urls,video_url,video_type"
+      "id,title,status,category,excerpt,body,image_url,main_image_caption,gallery_urls,video_url,video_type"
     )
     .order("created_at", {
       ascending: false
@@ -2142,6 +2157,9 @@ function editArticle(article) {
 
   currentImage =
     article.image_url || null;
+
+  $("mainImageCaption").value =
+    article.main_image_caption || "";
 
   currentGalleryUrls =
     Array.isArray(article.gallery_urls)
