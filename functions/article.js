@@ -108,6 +108,33 @@ export async function onRequest({ request, env }) {
         const relatedData = await relatedResponse.json();
         relatedArticles = Array.isArray(relatedData) ? relatedData : [];
       }
+
+      // Older stories may have no recent articles in their category.
+      // Fall back to the latest published stories so every article can link onward.
+      if (relatedArticles.length < 5) {
+        const fallbackEndpoint = new URL("/rest/v1/articles", supabaseUrl);
+        fallbackEndpoint.searchParams.set("select", "title,slug,category,published_at");
+        fallbackEndpoint.searchParams.set("status", "eq.published");
+        fallbackEndpoint.searchParams.set("slug", "neq." + (article.slug || slug));
+        fallbackEndpoint.searchParams.set("order", "published_at.desc");
+        fallbackEndpoint.searchParams.set("limit", "5");
+
+        const fallbackResponse = await fetch(fallbackEndpoint.toString(), {
+          headers: {
+            apikey: supabaseKey,
+            Authorization: "Bearer " + supabaseKey
+          }
+        });
+
+        if (fallbackResponse.ok) {
+          const fallbackData = await fallbackResponse.json();
+          const existingSlugs = new Set(relatedArticles.map((item) => item.slug));
+          const fallbackArticles = Array.isArray(fallbackData) ? fallbackData : [];
+          relatedArticles = relatedArticles.concat(
+            fallbackArticles.filter((item) => item.slug && !existingSlugs.has(item.slug))
+          ).slice(0, 5);
+        }
+      }
     } catch (relatedError) {
       // Related links are optional; never prevent the main article from rendering.
     }
