@@ -1249,6 +1249,30 @@
     padding: 16px;
   }
 }
+
+/* Keep the lead-story image at its intrinsic 16:9 size.
+   Do not stretch it to the text column's height or force a separate mobile height. */
+.featured-card {
+  align-items: start;
+}
+
+.featured-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+@media (max-width: 600px) {
+  .featured-image {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+}
  </style>
   
 <script>
