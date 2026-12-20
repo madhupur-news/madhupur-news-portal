@@ -674,7 +674,9 @@ function addNewsArticleSchema(data, authorName) {
 
     "publisher": {
       "@type": "Organization",
-      "name": "মধুপুরের সকল নিউজ"
+      "@id": "https://madhupurnews.com/#organization",
+      "name": "মধুপুরের সকল নিউজ",
+      "url": "https://madhupurnews.com/"
     },
 
     "isAccessibleForFree": true
@@ -1742,6 +1744,8 @@ async function loadStory() {
 
         if (author) {
           authorText.textContent = '✍️ লেখক: ' + author;
+          // Keep NewsArticle structured data in sync with the resolved public author.
+          addNewsArticleSchema(data, author);
         }
       }).catch(error => {
         console.error('Author load error:', error);
