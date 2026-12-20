@@ -39,14 +39,14 @@ jobs:
             const image = sharp(input).rotate();
             const pipeline = input.includes('banner')
               ? image.resize({ width: 1200, withoutEnlargement: true })
-              : image;
+              : image.resize({ width: 256, height: 256, fit: 'inside', withoutEnlargement: true });
             await pipeline
               .webp({ quality, effort: 6 })
               .toFile(output);
           }
           Promise.all([
             convert('madhupur-news-banner.png', 'madhupur-news-banner.webp', 72),
-            convert('madhupur-news-logo.png', 'madhupur-news-logo.webp', 88)
+            convert('madhupur-news-logo.png', 'madhupur-news-logo.webp', 78)
           ]).catch(error => {
             console.error(error);
             process.exit(1);
