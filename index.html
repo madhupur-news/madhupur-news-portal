@@ -48,8 +48,7 @@
   <link rel="dns-prefetch" href="//kypjlgyoypoqyhhzqjdl.supabase.co">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&display=optional" rel="stylesheet">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&display=optional" rel="stylesheet"></noscript>
+  <!-- CLS font experiment: use the device system font; no remote web-font swap. -->
 
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="config.js"></script>
@@ -80,7 +79,7 @@
       margin: 0;
       background: var(--background);
       color: var(--dark);
-      font-family: "Noto Sans Bengali", system-ui, sans-serif;
+      font-family: system-ui, sans-serif;
       line-height: 1.7;
     }
 
