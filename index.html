@@ -1238,6 +1238,7 @@
           media="(max-width: 600px)"
           srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
         >
+        <source type="image/webp" srcset="madhupur-news-logo.webp">
         <img
           src="madhupur-news-logo.png"
           alt="মধুপুরের সকল নিউজ লোগো"
@@ -1247,13 +1248,16 @@
         >
       </picture>
 
-      <img
-        src="madhupur-news-banner.png"
-        alt="মধুপুরের সকল নিউজ"
-        class="brand-banner"
-        width="2048" height="768" loading="eager" fetchpriority="high" decoding="async"
-        onerror="this.style.display='none';document.getElementById('banner-fallback').style.display='block'"
-      >
+      <picture>
+        <source type="image/webp" srcset="madhupur-news-banner.webp">
+        <img
+          src="madhupur-news-banner.png"
+          alt="মধুপুরের সকল নিউজ"
+          class="brand-banner"
+          width="2048" height="768" loading="eager" fetchpriority="high" decoding="async"
+          onerror="this.style.display='none';document.getElementById('banner-fallback').style.display='block'"
+        >
+      </picture>
 
       <div id="banner-fallback" class="banner-fallback" style="display:none">
         মধুপুরের সকল নিউজ
