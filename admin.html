@@ -70,6 +70,23 @@
   margin-top: 15px;
 }
 
+#panel {
+  display: flex;
+  flex-direction: column;
+}
+
+#newsEditor {
+  order: 1;
+}
+
+#readerStats {
+  order: 2;
+}
+
+#breakingAdmin {
+  order: 3;
+}
+
 button:disabled {
   opacity: .6;
   cursor: not-allowed;
@@ -300,32 +317,8 @@ button:disabled {
 
   </section>
 
-  <!-- COMMENT MANAGEMENT DISABLED -->
-<section id="commentAdmin"
-         class="comment-admin-section"
-         hidden
-         style="display:none!important;">
-
-</section>
-    <hr>
-
-    <h2>💬 পাঠকের মন্তব্য পরিচালনা</h2>
-
-    <p class="reader-status">
-      সাম্প্রতিক পাঠকের মন্তব্য দেখুন, উত্তর দিন অথবা অনুপযুক্ত মন্তব্য মুছে ফেলুন।
-    </p>
-
-    <button id="refreshAdminComments" type="button">
-      🔄 মন্তব্য আপডেট করুন
-    </button>
-
-    <p id="adminCommentsStatus" class="reader-status">
-      মন্তব্য লোড হচ্ছে...
-    </p>
-
-    <div id="adminCommentsList"></div>
-
-  </section>
+  <!-- COMMENT MANAGEMENT DISABLED: hidden intentionally -->
+  <section id="commentAdmin" hidden style="display:none!important;"></section>
 
   <!-- BREAKING NEWS -->
   <div id="breakingAdmin" hidden>
@@ -346,6 +339,7 @@ button:disabled {
 
   </div>
 
+  <section id="newsEditor">
   <hr>
 
   <h2 id="formHeading">সংবাদ লিখুন</h2>
@@ -501,6 +495,7 @@ button:disabled {
   <h2>সংবাদ তালিকা</h2>
 
   <div id="list"></div>
+  </section>
 
 </section>
 
