@@ -247,18 +247,20 @@ button:disabled {
 <section id="login">
   <h2>লগইন</h2>
 
-  <form id="loginForm">
+  <form id="loginForm" autocomplete="off">
     <input id="email"
       type="email"
       placeholder="ইমেইল"
+      autocomplete="off"
       required>
 
     <input id="password"
       type="password"
       placeholder="পাসওয়ার্ড"
+      autocomplete="new-password"
       required>
 
-    <button type="submit">লগইন</button>
+    <button id="loginButton" type="button">লগইন</button>
   </form>
 </section>
 
@@ -1677,34 +1679,43 @@ $("galleryImages").addEventListener("change", () => {
 // LOGIN
 // -------------------------
 
-$("loginForm").addEventListener("submit", async e => {
+// কেবল লগইন বাটনে সরাসরি ক্লিক করলেই authentication শুরু হবে।
+$("loginButton").addEventListener("click", async () => {
 
-  e.preventDefault();
+  const email = $("email").value.trim();
+  const password = $("password").value;
 
-  if (!db) {
-
-    alert("Supabase চালু হয়নি।");
-
+  if (!email || !password) {
+    alert("ইমেইল ও পাসওয়ার্ড লিখুন।");
     return;
   }
 
-  const { data, error } =
-    await db.auth.signInWithPassword({
+  if (!db) {
+    alert("Supabase চালু হয়নি।");
+    return;
+  }
 
-      email: $("email").value.trim(),
+  const button = $("loginButton");
+  if (button.disabled) return;
+  button.disabled = true;
 
-      password: $("password").value
-
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email,
+      password
     });
 
-  if (error) {
-
-    alert(error.message);
-
-  } else {
+    if (error) {
+      alert(error.message);
+      return;
+    }
 
     await start(data.user);
 
+  } catch (error) {
+    alert("লগইন সমস্যা: " + error.message);
+  } finally {
+    button.disabled = false;
   }
 
 });
