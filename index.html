@@ -1113,6 +1113,53 @@
   }
 }
 
+/* CLS guard: keep the search/sort/category toolbar dimensions stable
+   while Bengali web fonts finish loading. */
+.search-container {
+  min-height: 62px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+.search-container input,
+.search-container button {
+  height: 44px;
+  min-height: 44px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.sort-container {
+  min-height: 62px;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+.sort-container label {
+  white-space: nowrap;
+  line-height: 1.2;
+}
+.sort-container select {
+  height: 40px;
+  min-height: 40px;
+  flex: 0 1 230px;
+  white-space: nowrap;
+}
+.category-inner {
+  height: 64px;
+  min-height: 64px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+.category-btn {
+  height: 40px;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+@media (max-width: 600px) {
+  .search-container { min-height: 58px; }
+  .sort-container { min-height: 58px; }
+  .sort-container select { flex-basis: 190px; }
+  .category-inner { height: 60px; min-height: 60px; }
+}
+
 /* Modern News Card Design */
 
 .news-card {
