@@ -1,0 +1,61 @@
+name: Generate optimized WebP brand images
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "index.html"
+      - "madhupur-news-banner.png"
+      - "madhupur-news-logo.png"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: optimize-brand-images
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install image converter
+        run: npm install --prefix /tmp/sharp sharp
+      - name: Convert PNG assets to WebP
+        run: |
+          node <<'NODE'
+          const sharp = require('/tmp/sharp/node_modules/sharp');
+          async function convert(input, output, quality) {
+            await sharp(input)
+              .rotate()
+              .webp({ quality, effort: 6 })
+              .toFile(output);
+          }
+          Promise.all([
+            convert('madhupur-news-banner.png', 'madhupur-news-banner.webp', 82),
+            convert('madhupur-news-logo.png', 'madhupur-news-logo.webp', 88)
+          ]).catch(error => {
+            console.error(error);
+            process.exit(1);
+          });
+          NODE
+      - name: Commit optimized images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add madhupur-news-banner.webp madhupur-news-logo.webp
+          if git diff --cached --quiet; then
+            echo "WebP assets are already up to date."
+            exit 0
+          fi
+          git commit -m "Add optimized WebP brand images"
+          git push
