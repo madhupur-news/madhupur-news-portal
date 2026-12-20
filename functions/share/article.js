@@ -1,5 +1,6 @@
 const SUPABASE_URL = "https://kypjlgyoypoqyhhzqjdl.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xa4WfcSIGTf0H1X2O0XFzw_DlEol7HH";
+const SITE_URL = "https://madhupurnews.com";
 
 export async function onRequest({ request, env }) {
   try {
@@ -59,7 +60,7 @@ export async function onRequest({ request, env }) {
       ? new URL(article.image_url, requestUrl.origin).toString()
       : "";
 
-    const canonical = requestUrl.toString();
+    const canonical = new URL('/share/article?slug=' + encodeURIComponent(slug), SITE_URL).toString();
 
     const escapeHTML = (value) =>
       String(value).replace(/[&<>"']/g, (char) => ({
@@ -102,7 +103,7 @@ export async function onRequest({ request, env }) {
 <p>${escapeHTML(description)}</p>
 ${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(title)}" style="max-width:100%;height:auto;">` : ""}
 <p>
-<a href="${escapeHTML(new URL(`/article.html?slug=${encodeURIComponent(slug)}`, requestUrl.origin).toString())}">সম্পূর্ণ সংবাদ পড়ুন</a>
+<a href="${escapeHTML(new URL('/article?slug=' + encodeURIComponent(slug), SITE_URL).toString())}">সম্পূর্ণ সংবাদ পড়ুন</a>
 </p>
 </body>
 </html>`;

@@ -49,7 +49,7 @@ export async function onRequest() {
       if (!article.slug) continue;
 
       const articleUrl =
-        SITE_URL + "/article.html?slug=" +
+        SITE_URL + "/article?slug=" +
         encodeURIComponent(article.slug);
 
       const date = article.published_at
