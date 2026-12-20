@@ -1311,6 +1311,24 @@
     var shifts = [];
     var panel = null;
 
+    function getMaxSessionValue() {
+      var maxValue = 0;
+      var sessionValue = 0;
+      var sessionStart = 0;
+      var previousTime = 0;
+      shifts.forEach(function (item) {
+        if (!sessionStart || item.time - previousTime > 1000 || item.time - sessionStart > 5000) {
+          sessionStart = item.time;
+          sessionValue = item.value;
+        } else {
+          sessionValue += item.value;
+        }
+        previousTime = item.time;
+        maxValue = Math.max(maxValue, sessionValue);
+      });
+      return maxValue;
+    }
+
     function describeNode(node) {
       if (!node || !node.tagName) return 'unknown';
       var label = node.tagName.toLowerCase();
@@ -1323,7 +1341,7 @@
 
     function render() {
       if (!panel) return;
-      var total = shifts.reduce(function (sum, item) { return sum + item.value; }, 0);
+      var total = getMaxSessionValue();
       var rows = shifts.slice(-12).map(function (item) {
         var details = item.sources.map(function (source) {
           return source.node + ' | ' +
@@ -1334,8 +1352,8 @@
           '</b> at ' + item.time + 'ms<br>' + (details || 'Source not exposed') + '</li>';
       }).join('');
       panel.innerHTML = '<b>CLS diagnostic (preview only)</b>' +
-        '<div>Total recorded: ' + total.toFixed(4) +
-        ' | Events: ' + shifts.length + '</div>' +
+        '<div>Max CLS session window: ' + total.toFixed(4) +
+        ' | Shift events: ' + shifts.length + '</div>' +
         '<ol style="margin:6px 0 0;padding-left:20px">' + rows + '</ol>';
     }
 
