@@ -18,7 +18,7 @@
 
   <title>মধুপুরের সকল নিউজ | সত্যের সন্ধানে, মানুষের পাশে</title>
 
-  <meta name="description" content="মধুপুর, টাঙ্গাইলসহ দেশ-বিদেশের সর্বশেষ সংবাদ পড়ুন মধুপুরের সকল নিউজে।">
+  <meta name="description" content="মধুপুর, টাঙ্গাইলসহ দেশ-বিদেশের সর্বশেষ সংবাদ, স্থানীয় খবর, শিক্ষা, রাজনীতি, কৃষি ও খেলাধুলার নির্ভরযোগ্য আপডেট পড়ুন মধুপুরের সকল নিউজে।">
   <meta name="theme-color" content="#b71c1c">
   <meta name="robots" content="index, follow">
 
@@ -30,7 +30,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
@@ -431,14 +432,14 @@
       border-bottom: 2px solid var(--red);
     }
 
-    .section-title h2 {
+    .section-title h1, .section-title h2 {
       margin: 0;
       font-size: 23px;
       color: var(--red);
       font-weight: 900;
     }
 
-    .section-title h2::before {
+    .section-title h1::before, .section-title h2::before {
       content: "";
       display: inline-block;
       width: 6px;
@@ -780,7 +781,7 @@
         font-size: 12px;
       }
 
-      .section-title h2 {
+      .section-title h1, .section-title h2 {
         font-size: 19px;
       }
 
@@ -1231,6 +1232,7 @@
         src="madhupur-news-logo.png"
         alt="মধুপুরের সকল নিউজ লোগো"
         class="brand-logo"
+        width="1261" height="1247" loading="eager" fetchpriority="high" decoding="async"
         onerror="this.style.display='none'"
       >
 
@@ -1238,6 +1240,7 @@
         src="madhupur-news-banner.png"
         alt="মধুপুরের সকল নিউজ"
         class="brand-banner"
+        width="2048" height="768" loading="eager" fetchpriority="high" decoding="async"
         onerror="this.style.display='none';document.getElementById('banner-fallback').style.display='block'"
       >
 
@@ -1254,7 +1257,7 @@
   <button onclick="OneSignalDeferred.push(async function(OneSignal) {
     await OneSignal.Notifications.requestPermission();
   });"
-  style="background:#087bdf;color:white;padding:8px 14px;
+  style="background:#0056a8;color:white;padding:8px 14px;
   border:0;border-radius:6px;font-size:13px;font-weight:bold;">
     🔔 সাবস্ক্রাইব করুন
   </button>
@@ -1325,7 +1328,7 @@
     <section id="news-section">
 
       <div class="section-title">
-        <h2>সর্বশেষ সংবাদ</h2>
+        <h1>মধুপুরের সর্বশেষ সংবাদ</h1>
         <span class="section-subtitle">সর্বশেষ প্রকাশিত খবর</span>
       </div>
 
@@ -1639,6 +1642,7 @@
         image.src = news.image_url;
         image.alt = news.title || 'সংবাদের ছবি';
         image.loading = 'lazy';
+        image.decoding = 'async';
 
         image.onerror = function() {
           image.remove();
@@ -1717,6 +1721,8 @@
         image.src = news.image_url;
         image.alt = news.title || 'প্রধান সংবাদ';
         image.loading = 'eager';
+        image.fetchPriority = 'high';
+        image.decoding = 'async';
 
         image.onerror = function() {
           image.remove();

@@ -34,14 +34,14 @@
       text-align: center;
     }
 
-    header h1 {
+    header .site-name {
       max-width: 1200px;
       margin: auto;
       font-size: 28px;
       font-weight: 800;
     }
 
-    header h1 a {
+    header .site-name a {
       color: #a80020;
       text-decoration: none;
     }
@@ -451,7 +451,7 @@
         padding: 15px 10px;
       }
 
-      header h1 {
+      header .site-name {
         font-size: 22px;
       }
 
@@ -545,9 +545,9 @@
 <body>
 
 <header>
-  <h1>
+  <div class="site-name">
     <a href="index.html">মধুপুরের সকল নিউজ</a>
-  </h1>
+  </div>
 </header>
 
 <main id="story">
@@ -897,6 +897,7 @@ function createGallery(data) {
       img.className = 'gallery-thumb';
 
       img.loading = 'lazy';
+      img.decoding = 'async';
 
       img.onerror = () => {
         img.remove();
@@ -1733,6 +1734,9 @@ async function loadStory() {
       img.alt = data.title;
 
       img.className = 'story-image';
+      img.loading = 'eager';
+      img.fetchPriority = 'high';
+      img.decoding = 'async';
 
       img.onerror = () => img.remove();
 
