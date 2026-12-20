@@ -897,6 +897,7 @@ function createGallery(data) {
       img.className = 'gallery-thumb';
 
       img.loading = 'lazy';
+      img.decoding = 'async';
 
       img.onerror = () => {
         img.remove();
@@ -1733,6 +1734,9 @@ async function loadStory() {
       img.alt = data.title;
 
       img.className = 'story-image';
+      img.loading = 'eager';
+      img.fetchPriority = 'high';
+      img.decoding = 'async';
 
       img.onerror = () => img.remove();
 
