@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://madhupurnews.com/sitemap.xml
+Sitemap: https://madhupurnews.com/news-sitemap.xml
