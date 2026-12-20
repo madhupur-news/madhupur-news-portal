@@ -19,15 +19,16 @@ function cleanText(value) {
     .trim();
 }
 
-function upsertMeta(documentHTML, attribute, name, content) {
-  const escaped = escapeHTML(content);
-  const pattern = new RegExp(
-    '<meta\\s+' + attribute + '=["\\']' + name.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&') + '["\\'][^>]*>',
-    'i'
+function upsertMeta(html, attribute, name, content) {
+  const tags = html.match(/<meta\b[^>]*>/gi) || [];
+  const existing = tags.find((tag) =>
+    tag.includes(attribute + '="' + name + '"') ||
+    tag.includes(attribute + "='" + name + "'")
   );
-  const tag = '<meta ' + attribute + '="' + escapeHTML(name) + '" content="' + escaped + '">';
-  if (pattern.test(documentHTML)) return documentHTML.replace(pattern, tag);
-  return documentHTML.replace('</head>', '  ' + tag + '\\n</head>');
+  const replacement = '<meta ' + attribute + '="' + escapeHTML(name) +
+    '" content="' + escapeHTML(content) + '">';
+  if (existing) return html.replace(existing, replacement);
+  return html.replace("</head>", "  " + replacement + "\n</head>");
 }
 
 function jsonForHTML(value) {
@@ -125,22 +126,22 @@ export async function onRequest({ request, env }) {
       image ? '<img class="story-image" src="' + escapeHTML(image) + '" alt="' + escapeHTML(title) + '" fetchpriority="high">' : "",
       excerpt && excerpt !== body ? '<p class="story-excerpt">' + escapeHTML(excerpt) + '</p>' : "",
       body ? '<div class="story-body">' + escapeHTML(body) + '</div>' : ""
-    ].join("\\n");
+    ].join("\n");
 
     html = html.replace(
-      /<title>[\\s\\S]*?<\\/title>/i,
+      /<title>[\s\S]*?<\/title>/i,
       "<title>" + escapeHTML(title) + " | মধুপুরের সকল নিউজ</title>"
     );
     html = html.replace(
-      /<main\\s+id=["']story["'][^>]*>[\\s\\S]*?<\\/main>/i,
+      /<main\s+id=["']story["'][^>]*>[\s\S]*?<\/main>/i,
       '<main id="story">' + renderedStory + '</main>'
     );
 
     const canonicalTag = '<link rel="canonical" href="' + escapeHTML(canonical) + '">';
-    if (/<link\\s+rel=["']canonical["'][^>]*>/i.test(html)) {
-      html = html.replace(/<link\\s+rel=["']canonical["'][^>]*>/i, canonicalTag);
+    if (/<link\s+rel=["']canonical["'][^>]*>/i.test(html)) {
+      html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, canonicalTag);
     } else {
-      html = html.replace("</head>", canonicalTag + "\\n</head>");
+      html = html.replace("</head>", canonicalTag + "\n</head>");
     }
 
     html = upsertMeta(html, "name", "description", description);
@@ -171,7 +172,7 @@ export async function onRequest({ request, env }) {
     };
     const schemaTag = '<script id="server-news-article-schema" type="application/ld+json">' +
       jsonForHTML(schema) + '</script>';
-    html = html.replace("</head>", schemaTag + "\\n</head>");
+    html = html.replace("</head>", schemaTag + "\n</head>");
 
     return new Response(html, {
       status: 200,
