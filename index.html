@@ -2259,5 +2259,14 @@ async function loadBreakingNews() {
 
   </script>
 
+  <script>
+    // Opt-in diagnostic only: runs when ?clsdebug=1 is added to the URL.
+    if (new URLSearchParams(location.search).get('clsdebug') === '1') {
+      const diagnosticScript = document.createElement('script');
+      diagnosticScript.src = '/cls-diagnostic.js';
+      diagnosticScript.defer = true;
+      document.head.appendChild(diagnosticScript);
+    }
+  </script>
 </body>
 </html>
