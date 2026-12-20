@@ -44,6 +44,41 @@
 
   <link rel="canonical" href="https://madhupurnews.com/">
 
+  <!-- Structured data: publisher and website identity -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://madhupurnews.com/#organization",
+        "name": "মধুপুরের সকল নিউজ",
+        "url": "https://madhupurnews.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://madhupurnews.com/madhupur-news-logo.png"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "মধুপুর",
+          "addressRegion": "টাঙ্গাইল",
+          "addressCountry": "BD"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://madhupurnews.com/#website",
+        "url": "https://madhupurnews.com/",
+        "name": "মধুপুরের সকল নিউজ",
+        "inLanguage": "bn-BD",
+        "publisher": {
+          "@id": "https://madhupurnews.com/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://kypjlgyoypoqyhhzqjdl.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="//kypjlgyoypoqyhhzqjdl.supabase.co">
   <link rel="preconnect" href="https://fonts.googleapis.com">
