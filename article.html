@@ -114,7 +114,10 @@
     .story-video {
       display: block;
       width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
       max-height: 500px;
+      object-fit: contain;
       background: #000;
       border-radius: 10px;
       margin: 20px 0;
@@ -1694,12 +1697,10 @@ async function loadStory() {
 
     meta.className = 'article-meta';
 
-    const { data: author, error: authorError } = await db
-      .rpc('get_public_author_name', {
-        author_uuid: data.author_id
-      });
-
-    const authorName = author || 'নিজস্ব প্রতিবেদক';
+    // Render the article immediately with a stable fallback author.
+    // Resolve the optional author lookup in the background so it cannot
+    // delay the image, video, excerpt, or article body.
+    const authorName = 'নিজস্ব প্রতিবেদক';
 
     const authorText = document.createElement('span');
 
@@ -1729,11 +1730,26 @@ async function loadStory() {
 
     el.appendChild(meta);
 
-    if (authorError) {
-      console.error('Author load error:', authorError);
+    // Fetch the public author name without blocking article rendering.
+    if (data.author_id) {
+      db.rpc('get_public_author_name', {
+        author_uuid: data.author_id
+      }).then(({ data: author, error: authorError }) => {
+        if (authorError) {
+          console.error('Author load error:', authorError);
+          return;
+        }
+
+        if (author) {
+          authorText.textContent = '✍️ লেখক: ' + author;
+        }
+      }).catch(error => {
+        console.error('Author load error:', error);
+      });
     }
 
-    // SEO Schema
+    // SEO Schema uses the immediate fallback; page content does not wait
+    // for the optional author lookup.
     addNewsArticleSchema(data, authorName);
 
     // ===== প্রধান ছবি =====
