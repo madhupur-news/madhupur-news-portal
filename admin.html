@@ -569,12 +569,29 @@ async function init() {
 
     db = window.supabase.createClient(
       NEWS_CONFIG.supabaseUrl,
-      NEWS_CONFIG.supabaseAnonKey
+      NEWS_CONFIG.supabaseAnonKey,
+      {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true
+        }
+      }
     );
 
-    // নিরাপত্তা: পেজ খোলার সময় সংরক্ষিত Supabase session দিয়ে
-    // স্বয়ংক্রিয়ভাবে অ্যাডমিন প্যানেল খুলবে না।
-    // অ্যাডমিন প্যানেল কেবল loginForm submit (লগইন বাটন) হলে খুলবে।
+    // আগে নিজে লগইন করা বৈধ সেশন থাকলে সেটি যাচাই করে পুনরুদ্ধার।
+    // সেশন না থাকলে login screen-ই দেখা যাবে।
+    const { data, error } = await db.auth.getSession();
+
+    if (error) {
+      console.error("Session restore failed:", error);
+      message("লগইন সেশন যাচাই করা যায়নি। আবার লগইন করুন।");
+      return;
+    }
+
+    if (data && data.session && data.session.user) {
+      await start(data.session.user);
+    }
 
   } catch (error) {
 
