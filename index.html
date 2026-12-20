@@ -2054,10 +2054,8 @@
 
       const filtered = getFilteredNews();
 
-      // Keep the initial layout reservation until all first-render cards
-      // have been inserted. The content classes preserve that space afterward.
-      featuredElement.classList.remove('has-content');
-      newsElement.classList.remove('has-content');
+      // Keep the existing layout reservation during refreshes. Removing
+      // has-content before replacing cards can collapse the news region.
       newsElement.replaceChildren();
       featuredElement.replaceChildren();
       videoElement.replaceChildren();
@@ -2087,6 +2085,9 @@
           'message'
         );
 
+        // The empty-state message is still content: preserve the reserved
+        // news height instead of collapsing the container to zero.
+        newsElement.classList.add('has-content');
         document.getElementById('news-section').classList.remove('is-loading');
         return;
       }
