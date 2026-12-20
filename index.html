@@ -1339,6 +1339,17 @@
       return {x:Math.round(r.x),y:Math.round(r.y),width:Math.round(r.width),height:Math.round(r.height)};
     }
 
+    window.__clsDiagEvent = function(kind, detail) {
+      var now = Math.round(performance.now() - startedAt);
+      mutations.push({
+        time: now,
+        kind: 'TRACE ' + kind,
+        node: String(detail || '').slice(0, 220),
+        rect: rectOf(document.getElementById('news'))
+      });
+      render();
+    };
+
     function render() {
       if (!panel) return;
       var rows = shifts.slice(-8).map(function(item) {
@@ -2019,7 +2030,26 @@
     // 12. Render all news
     // =====================================
 
+    let newsRenderCount = 0;
+
+    function traceNewsDiagnostic(stage, detail) {
+      if (typeof window.__clsDiagEvent === 'function') {
+        window.__clsDiagEvent(stage, detail);
+      }
+    }
+
     function renderNews() {
+      newsRenderCount += 1;
+      const renderId = newsRenderCount;
+      const beforeRect = newsElement.getBoundingClientRect();
+      traceNewsDiagnostic(
+        'renderNews #' + renderId + ' BEFORE',
+        'cards=' + newsElement.children.length +
+        ' height=' + Math.round(beforeRect.height) +
+        ' allNews=' + allNews.length +
+        ' category=' + selectedCategory +
+        ' search=' + (searchInput.value.trim() ? 'yes' : 'no')
+      );
       const keyword = searchInput.value.trim();
 
       const filtered = getFilteredNews();
@@ -2112,6 +2142,14 @@
 
       // Release the loading state only after the first-render layout is ready.
       document.getElementById('news-section').classList.remove('is-loading');
+      const afterRect = newsElement.getBoundingClientRect();
+      traceNewsDiagnostic(
+        'renderNews #' + renderId + ' AFTER',
+        'cards=' + newsElement.children.length +
+        ' height=' + Math.round(afterRect.height) +
+        ' allNews=' + allNews.length +
+        ' filtered=' + filtered.length
+      );
     }
 
     // =====================================
@@ -2157,7 +2195,16 @@ async function loadBreakingNews() {
     // 14. Load news from Supabase
     // =====================================
 
-    async function loadNews() {
+    let newsLoadCount = 0;
+
+    async function loadNews(trigger) {
+      const loadId = ++newsLoadCount;
+      traceNewsDiagnostic(
+        'loadNews #' + loadId + ' START',
+        'trigger=' + (trigger || 'unspecified') +
+        ' skipped=' + (isLoading || !db ? 'yes' : 'no') +
+        ' currentCards=' + newsElement.children.length
+      );
       if (isLoading || !db) return;
 
       isLoading = true;
@@ -2195,6 +2242,10 @@ async function loadBreakingNews() {
         }
 
         allNews = Array.isArray(data) ? data : [];
+        traceNewsDiagnostic(
+          'loadNews #' + loadId + ' DATA',
+          'rows=' + allNews.length + ' trigger=' + (trigger || 'unspecified')
+        );
 
         renderNews();
 
@@ -2212,6 +2263,11 @@ async function loadBreakingNews() {
 
       } finally {
         isLoading = false;
+        traceNewsDiagnostic(
+          'loadNews #' + loadId + ' END',
+          'trigger=' + (trigger || 'unspecified') +
+          ' cards=' + newsElement.children.length
+        );
       }
     }
 
@@ -2311,7 +2367,7 @@ async function loadBreakingNews() {
         );
 
         await Promise.all([
-          loadNews(),
+          loadNews('initial'),
           loadBreakingNews()
         ]);
 
@@ -2324,8 +2380,13 @@ async function loadBreakingNews() {
               schema: 'public',
               table: 'articles'
             },
-            function() {
-              loadNews();
+            function(payload) {
+              traceNewsDiagnostic(
+                'Supabase articles Realtime event',
+                'event=' + (payload && payload.eventType || 'unknown') +
+                ' table=articles'
+              );
+              loadNews('realtime:articles');
             }
           )
           .on(
