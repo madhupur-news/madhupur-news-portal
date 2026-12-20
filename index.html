@@ -480,24 +480,33 @@
       margin-bottom: 22px;
     }
 
-    /* Reserve the real mobile card footprint while Supabase news is loading.
-       Keep the reservation after rendering so the first card does not push
-       the following content down and create a large layout shift. */
+    /* Reserve the first visible news blocks on every viewport before
+       Supabase inserts the cards. Keep the reservation after first render. */
+    #news-section.is-loading #featured-news,
+    #news-section:not(.is-loading) #featured-news.has-content {
+      min-height: 520px;
+    }
+
+    #news-section.is-loading #news,
+    #news-section:not(.is-loading) #news.has-content {
+      min-height: 480px;
+    }
+
     @media (max-width: 600px) {
       #news-section.is-loading #featured-news,
       #news-section:not(.is-loading) #featured-news.has-content {
-        min-height: 460px;
+        min-height: 520px;
       }
 
       #news-section.is-loading #news,
       #news-section:not(.is-loading) #news.has-content {
         min-height: 520px;
       }
+    }
 
-      #news-section:not(.is-loading) #featured-news:empty,
-      #news-section:not(.is-loading) #news:not(.has-content) {
-        min-height: 0;
-      }
+    #news-section:not(.is-loading) #featured-news:empty,
+    #news-section:not(.is-loading) #news:not(.has-content) {
+      min-height: 0;
     }
 
     .featured-card {
