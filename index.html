@@ -480,18 +480,23 @@
       margin-bottom: 22px;
     }
 
-    /* Keep the first-screen news layout stable before and after Supabase renders. */
+    /* Reserve the real mobile card footprint while Supabase news is loading.
+       Keep the reservation after rendering so the first card does not push
+       the following content down and create a large layout shift. */
     @media (max-width: 600px) {
-      #news-section.is-loading #featured-news {
-        min-height: 300px;
+      #news-section.is-loading #featured-news,
+      #news-section:not(.is-loading) #featured-news.has-content {
+        min-height: 460px;
       }
 
-      #news-section:not(.is-loading) #featured-news:empty {
+      #news-section.is-loading #news,
+      #news-section:not(.is-loading) #news.has-content {
+        min-height: 520px;
+      }
+
+      #news-section:not(.is-loading) #featured-news:empty,
+      #news-section:not(.is-loading) #news:not(.has-content) {
         min-height: 0;
-      }
-
-      #news {
-        min-height: 380px;
       }
     }
 
@@ -1873,7 +1878,10 @@
 
       const filtered = getFilteredNews();
 
-      document.getElementById('news-section').classList.remove('is-loading');
+      // Keep the initial layout reservation until all first-render cards
+      // have been inserted. The content classes preserve that space afterward.
+      featuredElement.classList.remove('has-content');
+      newsElement.classList.remove('has-content');
       newsElement.replaceChildren();
       featuredElement.replaceChildren();
       videoElement.replaceChildren();
@@ -1903,6 +1911,7 @@
           'message'
         );
 
+        document.getElementById('news-section').classList.remove('is-loading');
         return;
       }
 
@@ -1915,6 +1924,7 @@
         featuredElement.appendChild(
           createFeaturedNews(leadNews)
         );
+        featuredElement.classList.add('has-content');
 
         normalNews = normalNews.slice(1);
       }
@@ -1926,6 +1936,7 @@
             createNewsCard(news, keyword)
           );
         });
+        newsElement.classList.add('has-content');
       } else {
         addText(
           newsElement,
@@ -1952,6 +1963,9 @@
           'message'
         );
       }
+
+      // Release the loading state only after the first-render layout is ready.
+      document.getElementById('news-section').classList.remove('is-loading');
     }
 
     // =====================================
