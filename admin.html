@@ -1227,6 +1227,7 @@ async function uploadImage(file) {
     .from("news-images")
     .upload(path, compressedFile, {
       contentType: "image/jpeg",
+      cacheControl: "31536000",
       upsert: false
     });
 
