@@ -1752,8 +1752,12 @@ async function loadStory() {
           return;
         }
 
-        if (author) {
-          authorText.textContent = '✍️ লেখক: ' + author;
+        if (typeof author === 'string' && author.trim()) {
+          const resolvedAuthor = author.trim();
+          authorText.textContent = '✍️ লেখক: ' + resolvedAuthor;
+
+          // Keep the visible author and NewsArticle structured data consistent.
+          addNewsArticleSchema(data, resolvedAuthor);
         }
       }).catch(error => {
         console.error('Author load error:', error);
