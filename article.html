@@ -111,6 +111,18 @@
       cursor: zoom-in;
     }
 
+    .story-image-caption {
+      margin: -12px 0 22px;
+      padding: 9px 12px;
+      color: #475569;
+      background: #f8fafc;
+      border-left: 3px solid #b91c1c;
+      border-radius: 0 6px 6px 0;
+      font-size: 14px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
     .story-video {
       display: block;
       width: 100%;
@@ -1579,7 +1591,7 @@ async function loadStory() {
       const result = await db
         .from('articles')
         .select(
-          'id,title,category,excerpt,body,image_url,gallery_urls,published_at,video_url,video_type,author_id'
+          'id,title,category,excerpt,body,image_url,main_image_caption,gallery_urls,published_at,video_url,video_type,author_id'
         )
         .eq('slug', candidate)
         .eq('status', 'published')
@@ -1775,6 +1787,18 @@ async function loadStory() {
 
       imageFrame.appendChild(img);
       el.appendChild(imageFrame);
+
+      const mainImageCaption =
+        typeof data.main_image_caption === 'string'
+          ? data.main_image_caption.trim()
+          : '';
+
+      if (mainImageCaption) {
+        const caption = document.createElement('p');
+        caption.className = 'story-image-caption';
+        caption.textContent = mainImageCaption;
+        el.appendChild(caption);
+      }
     }
 
     // ===== ভিডিও =====
