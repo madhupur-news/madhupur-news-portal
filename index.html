@@ -1303,6 +1303,82 @@
   }
 </script>
   
+  <script>
+  // Temporary CLS diagnostics. Runs only when the preview URL includes ?clsdebug=1.
+  (function () {
+    if (!new URLSearchParams(window.location.search).has('clsdebug')) return;
+
+    var shifts = [];
+    var panel = null;
+
+    function describeNode(node) {
+      if (!node || !node.tagName) return 'unknown';
+      var label = node.tagName.toLowerCase();
+      if (node.id) label += '#' + node.id;
+      if (node.classList && node.classList.length) {
+        label += '.' + Array.from(node.classList).slice(0, 4).join('.');
+      }
+      return label;
+    }
+
+    function render() {
+      if (!panel) return;
+      var total = shifts.reduce(function (sum, item) { return sum + item.value; }, 0);
+      var rows = shifts.slice(-12).map(function (item) {
+        var details = item.sources.map(function (source) {
+          return source.node + ' | ' +
+            JSON.stringify(source.previousRect) + ' → ' +
+            JSON.stringify(source.currentRect);
+        }).join('<br>');
+        return '<li><b>+' + item.value.toFixed(4) +
+          '</b> at ' + item.time + 'ms<br>' + (details || 'Source not exposed') + '</li>';
+      }).join('');
+      panel.innerHTML = '<b>CLS diagnostic (preview only)</b>' +
+        '<div>Total recorded: ' + total.toFixed(4) +
+        ' | Events: ' + shifts.length + '</div>' +
+        '<ol style="margin:6px 0 0;padding-left:20px">' + rows + '</ol>';
+    }
+
+    try {
+      var observer = new PerformanceObserver(function (list) {
+        list.getEntries().forEach(function (entry) {
+          if (entry.hadRecentInput) return;
+          shifts.push({
+            value: entry.value,
+            time: Math.round(entry.startTime),
+            sources: (entry.sources || []).map(function (source) {
+              function rect(value) {
+                return {
+                  x: Math.round(value.x),
+                  y: Math.round(value.y),
+                  width: Math.round(value.width),
+                  height: Math.round(value.height)
+                };
+              }
+              return {
+                node: describeNode(source.node),
+                previousRect: rect(source.previousRect),
+                currentRect: rect(source.currentRect)
+              };
+            })
+          });
+          render();
+        });
+      });
+      observer.observe({ type: 'layout-shift', buffered: true });
+
+      document.addEventListener('DOMContentLoaded', function () {
+        panel = document.createElement('aside');
+        panel.id = 'cls-debug-panel';
+        panel.style.cssText = 'position:fixed;right:6px;bottom:6px;z-index:2147483647;max-width:94vw;max-height:38vh;overflow:auto;background:#111;color:#fff;padding:10px;border:2px solid #f0c000;border-radius:8px;font:12px/1.45 monospace;overflow-wrap:anywhere;box-shadow:0 2px 14px #0008';
+        document.body.appendChild(panel);
+        render();
+      }, { once: true });
+    } catch (error) {
+      console.error('CLS diagnostic unavailable:', error);
+    }
+  })();
+  </script>
 </head>
 
 <body>
