@@ -1231,13 +1231,20 @@
   <header class="brand">
     <div class="container brand-inner">
 
-      <img
-        src="madhupur-news-logo.png"
-        alt="মধুপুরের সকল নিউজ লোগো"
-        class="brand-logo"
-        width="1261" height="1247" loading="eager" fetchpriority="high" decoding="async"
-        onerror="this.style.display='none'"
-      >
+      <picture>
+        <!-- The logo is hidden on mobile; use a tiny transparent source to avoid downloading the 2 MB desktop logo. -->
+        <source
+          media="(max-width: 600px)"
+          srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+        >
+        <img
+          src="madhupur-news-logo.png"
+          alt="মধুপুরের সকল নিউজ লোগো"
+          class="brand-logo"
+          width="1261" height="1247" loading="eager" fetchpriority="high" decoding="async"
+          onerror="this.style.display='none'"
+        >
+      </picture>
 
       <img
         src="madhupur-news-banner.png"
