@@ -144,7 +144,8 @@
     .brand-banner {
       display: block;
       width: min(700px, 100%);
-      max-height: 230px;
+      height: auto;
+      aspect-ratio: 8 / 3;
       object-fit: contain;
     }
 
@@ -479,13 +480,17 @@
       margin-bottom: 22px;
     }
 
-    /* Reserve the first-screen news area while Supabase content is loading. */
+    /* Keep the first-screen news layout stable before and after Supabase renders. */
     @media (max-width: 600px) {
       #news-section.is-loading #featured-news {
         min-height: 300px;
       }
 
-      #news-section.is-loading #news {
+      #news-section:not(.is-loading) #featured-news:empty {
+        min-height: 0;
+      }
+
+      #news {
         min-height: 380px;
       }
     }
