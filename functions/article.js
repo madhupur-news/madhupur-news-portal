@@ -229,7 +229,7 @@ export async function onRequest({ request, env }) {
       "description": description,
       "inLanguage": "bn",
       "articleSection": article.category || "সাধারণ",
-      "author": { "@type": "Organization", "name": "মধুপুরের সকল নিউজ" },
+      "author": { "@type": "Organization", "name": "মধুপুরের সকল নিউজ", "url": "https://www.madhupurnews.com/" },
       "publisher": { "@type": "Organization", "name": "মধুপুরের সকল নিউজ" },
       "isAccessibleForFree": true,
       ...(published ? { "datePublished": published } : {}),
