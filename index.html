@@ -479,6 +479,17 @@
       margin-bottom: 22px;
     }
 
+    /* Reserve the first-screen news area while Supabase content is loading. */
+    @media (max-width: 600px) {
+      #news-section.is-loading #featured-news {
+        min-height: 300px;
+      }
+
+      #news-section.is-loading #news {
+        min-height: 380px;
+      }
+    }
+
     .featured-card {
       display: grid;
       grid-template-columns: 1.2fr 1fr;
@@ -1373,7 +1384,7 @@
     <div class="ad">বিজ্ঞাপনের স্থান</div>
 
     <!-- Latest News -->
-    <section id="news-section">
+    <section id="news-section" class="is-loading">
 
       <div class="section-title">
         <h1>মধুপুরের সর্বশেষ সংবাদ</h1>
@@ -1857,6 +1868,7 @@
 
       const filtered = getFilteredNews();
 
+      document.getElementById('news-section').classList.remove('is-loading');
       newsElement.replaceChildren();
       featuredElement.replaceChildren();
       videoElement.replaceChildren();
@@ -1995,6 +2007,7 @@ async function loadBreakingNews() {
         if (error) {
           console.error('Supabase news error:', error);
 
+          document.getElementById('news-section').classList.remove('is-loading');
           newsElement.replaceChildren();
 
           addText(
@@ -2166,6 +2179,7 @@ async function loadBreakingNews() {
       } catch (error) {
         console.error('Website initialization error:', error);
 
+        document.getElementById('news-section').classList.remove('is-loading');
         newsElement.replaceChildren();
 
         addText(
