@@ -649,16 +649,24 @@ function getVisitorId() {
 // ===== SEO NewsArticle Schema =====
 
 function addNewsArticleSchema(data, authorName) {
+  // The server-rendered /article route already outputs the authoritative NewsArticle schema.
+  // Avoid adding a duplicate client-side item on that route.
+  if (document.getElementById('server-news-article-schema')) {
+    return;
+  }
+
   const oldSchema = document.getElementById('news-article-schema');
 
   if (oldSchema) {
     oldSchema.remove();
   }
 
-  const articleUrl = new URL(
-    location.pathname + location.search,
-    "https://madhupurnews.com"
-  ).href;
+  const cleanArticleUrl = new URL(location.pathname, "https://madhupurnews.com");
+  const currentSlug = new URLSearchParams(location.search).get('slug');
+  if (currentSlug) {
+    cleanArticleUrl.searchParams.set('slug', currentSlug);
+  }
+  const articleUrl = cleanArticleUrl.href;
 
   const schema = {
     "@context": "https://schema.org",
@@ -1688,7 +1696,9 @@ async function loadStory() {
 
     setMeta('og:type', 'article', true);
 
-    setMeta('og:url', location.href, true);
+    const canonicalUrl = new URL(location.pathname, location.origin);
+    canonicalUrl.searchParams.set('slug', slug);
+    setMeta('og:url', canonicalUrl.href, true);
 
     setMeta('twitter:card', 'summary_large_image');
 
