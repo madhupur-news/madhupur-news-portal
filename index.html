@@ -1221,14 +1221,32 @@
 }
  </style>
   
-  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
+  // Queue OneSignal setup immediately, but load its SDK after the page has finished
+  // rendering so push notifications do not compete with critical first-screen assets.
   window.OneSignalDeferred = window.OneSignalDeferred || [];
-  OneSignalDeferred.push(async function(OneSignal) {
+  window.OneSignalDeferred.push(async function(OneSignal) {
     await OneSignal.init({
       appId: "756d79c6-8898-4a67-97db-96473a62510b",
     });
   });
+
+  function loadOneSignalSdk() {
+    if (document.getElementById("onesignal-sdk-deferred")) return;
+    var script = document.createElement("script");
+    script.id = "onesignal-sdk-deferred";
+    script.src = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";
+    script.async = true;
+    document.head.appendChild(script);
+  }
+
+  if (document.readyState === "complete") {
+    window.setTimeout(loadOneSignalSdk, 2000);
+  } else {
+    window.addEventListener("load", function() {
+      window.setTimeout(loadOneSignalSdk, 2000);
+    }, { once: true });
+  }
 </script>
   
 </head>
