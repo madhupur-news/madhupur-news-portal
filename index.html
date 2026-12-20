@@ -1913,8 +1913,6 @@
 
       // Keep the initial layout reservation until all first-render cards
       // have been inserted. The content classes preserve that space afterward.
-      featuredElement.classList.remove('has-content');
-      newsElement.classList.remove('has-content');
       newsElement.replaceChildren();
       featuredElement.replaceChildren();
       videoElement.replaceChildren();
@@ -1930,6 +1928,7 @@
         filtered.length + 'টি সংবাদ পাওয়া গেছে।';
 
       if (filtered.length === 0) {
+        newsElement.classList.add('has-content');
         addText(
           newsElement,
           'p',
