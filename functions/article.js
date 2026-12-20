@@ -85,6 +85,33 @@ export async function onRequest({ request, env }) {
       });
     }
 
+    // Fetch published stories from the same category to provide crawlable internal links.
+    let relatedArticles = [];
+    try {
+      const relatedEndpoint = new URL("/rest/v1/articles", supabaseUrl);
+      relatedEndpoint.searchParams.set("select", "title,slug,category,published_at");
+      relatedEndpoint.searchParams.set("status", "eq.published");
+      relatedEndpoint.searchParams.set("slug", "neq." + (article.slug || slug));
+      if (article.category) {
+        relatedEndpoint.searchParams.set("category", "eq." + article.category);
+      }
+      relatedEndpoint.searchParams.set("order", "published_at.desc");
+      relatedEndpoint.searchParams.set("limit", "5");
+
+      const relatedResponse = await fetch(relatedEndpoint.toString(), {
+        headers: {
+          apikey: supabaseKey,
+          Authorization: "Bearer " + supabaseKey
+        }
+      });
+      if (relatedResponse.ok) {
+        const relatedData = await relatedResponse.json();
+        relatedArticles = Array.isArray(relatedData) ? relatedData : [];
+      }
+    } catch (relatedError) {
+      // Related links are optional; never prevent the main article from rendering.
+    }
+
     // Reuse the existing article page so its styling and reader interactions remain intact.
     if (!env.ASSETS || typeof env.ASSETS.fetch !== "function") {
       return new Response("স্ট্যাটিক পেজ লোড করা যাচ্ছে না।", {
@@ -125,7 +152,18 @@ export async function onRequest({ request, env }) {
       '</div>',
       image ? '<img class="story-image" src="' + escapeHTML(image) + '" alt="' + escapeHTML(title) + '" fetchpriority="high">' : "",
       excerpt && excerpt !== body ? '<p class="story-excerpt">' + escapeHTML(excerpt) + '</p>' : "",
-      body ? '<div class="story-body">' + escapeHTML(body) + '</div>' : ""
+      body ? '<div class="story-body">' + escapeHTML(body) + '</div>' : "",
+      relatedArticles.length
+        ? '<section class="related-news" aria-labelledby="related-news-title" style="margin-top:32px;padding-top:20px;border-top:1px solid #e5e7eb"><h2 id="related-news-title">আরও পড়ুন</h2><ul>' +
+          relatedArticles.map((item) => {
+            const relatedTitle = cleanText(item.title);
+            const relatedSlug = String(item.slug || "");
+            if (!relatedTitle || !relatedSlug) return "";
+            return '<li><a href="/article?slug=' + encodeURIComponent(relatedSlug) + '">' +
+              escapeHTML(relatedTitle) + '</a></li>';
+          }).filter(Boolean).join("") +
+          '</ul></section>'
+        : ""
     ].join("\n");
 
     html = html.replace(
