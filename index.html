@@ -297,9 +297,9 @@
     .ad {
       background: #fff;
       border: 1px dashed #ccc;
-      border-radius: 8px;
-      padding: 17px;
-      text-align: center;      color: #888;
+      border-radius: 8px;      padding: 17px;
+      text-align: center;
+      color: #888;
       font-size: 13px;
       margin: 20px 0;
     }
@@ -597,10 +597,10 @@
       color: #fff;
       font-size: 12px;
       font-weight: 800;
-      cursor: pointer;
-    }
+      cursor: pointer;    }
 
-    .facebook-share {      background: #1877f2;
+    .facebook-share {
+      background: #1877f2;
     }
 
     .whatsapp-share {
@@ -898,8 +898,8 @@
   .brand-logo {
     display: none;
   }
-
-  .brand-inner {    flex-direction: row;
+  .brand-inner {
+    flex-direction: row;
     justify-content: center;
     min-height: auto;
   }
@@ -1197,8 +1197,8 @@
     min-height: 0;
   }
 
-  .featured-content {
-    padding: 16px;  }
+  .featured-content {    padding: 16px;
+  }
 }
  </style>
   
@@ -1497,8 +1497,7 @@
 
     // =====================================
     // 6. Article URL
-    // =====================================
-    function getArticleUrl(news) {
+    // =====================================    function getArticleUrl(news) {
       const slug = news.slug;
 
       if (!slug) {
@@ -1797,7 +1796,6 @@
 
         return categoryMatch && searchMatch;
       });
-
       return sortNews(filtered);
     }
     // =====================================
