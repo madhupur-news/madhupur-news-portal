@@ -35,13 +35,16 @@ jobs:
           node <<'NODE'
           const sharp = require('/tmp/sharp/node_modules/sharp');
           async function convert(input, output, quality) {
-            await sharp(input)
-              .rotate()
+            const image = sharp(input).rotate();
+            const pipeline = input.includes('banner')
+              ? image.resize({ width: 1200, withoutEnlargement: true })
+              : image;
+            await pipeline
               .webp({ quality, effort: 6 })
               .toFile(output);
           }
           Promise.all([
-            convert('madhupur-news-banner.png', 'madhupur-news-banner.webp', 82),
+            convert('madhupur-news-banner.png', 'madhupur-news-banner.webp', 72),
             convert('madhupur-news-logo.png', 'madhupur-news-logo.webp', 88)
           ]).catch(error => {
             console.error(error);
