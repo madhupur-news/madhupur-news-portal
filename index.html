@@ -28,6 +28,8 @@
 
   <link rel="canonical" href="https://madhupurnews.com/">
 
+  <link rel="preconnect" href="https://kypjlgyoypoqyhhzqjdl.supabase.co" crossorigin>
+  <link rel="dns-prefetch" href="//kypjlgyoypoqyhhzqjdl.supabase.co">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -473,6 +475,7 @@
 
     .featured-image {
       width: 100%;
+      aspect-ratio: 16 / 9;
       height: 100%;
       min-height: 320px;
       object-fit: cover;
@@ -528,6 +531,7 @@
     .news-media {
       display: block;
       width: 100%;
+      aspect-ratio: 16 / 9;
       height: 215px;
       object-fit: cover;
       background: #eee;
@@ -896,7 +900,6 @@
   .brand-logo {
     display: none;
   }
-
   .brand-inner {
     flex-direction: row;
     justify-content: center;
@@ -1643,6 +1646,8 @@
         image.alt = news.title || 'সংবাদের ছবি';
         image.loading = 'lazy';
         image.decoding = 'async';
+        image.width = 640;
+        image.height = 360;
 
         image.onerror = function() {
           image.remove();
@@ -1723,6 +1728,8 @@
         image.loading = 'eager';
         image.fetchPriority = 'high';
         image.decoding = 'async';
+        image.width = 1200;
+        image.height = 675;
 
         image.onerror = function() {
           image.remove();
@@ -1794,10 +1801,8 @@
 
         return categoryMatch && searchMatch;
       });
-
       return sortNews(filtered);
     }
-
     // =====================================
     // 12. Render all news
     // =====================================
