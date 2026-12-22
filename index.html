@@ -1450,7 +1450,94 @@
   @media(prefers-reduced-motion:reduce){
     *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   }
-  </style>
+  
+
+/* Madhupur News Studio — refined broadcast look */
+#studio-section {
+  position:relative;
+  isolation:isolate;
+  padding:clamp(18px,3vw,34px);
+  border:1px solid #31475d;
+  border-radius:18px;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(185,35,49,.24),transparent 34%),
+    radial-gradient(ellipse at 100% 100%,rgba(34,91,128,.28),transparent 40%),
+    linear-gradient(130deg,#071321 0%,#12263b 56%,#241a27 100%);
+  box-shadow:0 18px 42px rgba(5,18,32,.22);
+}
+#studio-section:before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.17;
+  background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+  background-size:32px 32px;
+  mask-image:linear-gradient(120deg,#000,transparent 78%);
+}
+.studio-heading {align-items:center;margin-bottom:24px;padding-bottom:17px;border-bottom:1px solid #ffffff20}
+.studio-kicker {padding:5px 9px;border:1px solid #e95b6570;border-radius:4px;background:#c329351c;color:#ffb6bc;letter-spacing:1.7px}
+.studio-heading h2 {font-size:clamp(22px,3vw,30px);letter-spacing:-.4px}
+.studio-heading p {max-width:650px;line-height:1.8}
+.studio-all-link {padding:9px 12px;border:1px solid #ffffff35;border-radius:6px;background:#ffffff0b}
+.studio-layout {grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:clamp(18px,3vw,34px)}
+.studio-screen {border:1px solid #50647a;border-radius:12px;box-shadow:0 20px 38px #0007,0 0 0 5px #ffffff08}
+.studio-screen-top {padding:12px 15px;background:linear-gradient(90deg,#07101b,#17283b);font-size:10px}
+.studio-live-dot {color:#ff858b;letter-spacing:.8px}
+.studio-set {
+  min-height:clamp(245px,28vw,340px);padding:clamp(17px,3vw,28px);
+  background:
+    radial-gradient(ellipse at 77% 34%,#5d7890 0,transparent 28%),
+    linear-gradient(90deg,transparent 0 47%,#e34d5840 47.2% 47.7%,transparent 48% 53%,#e34d5825 53.2% 53.6%,transparent 54%),
+    linear-gradient(125deg,#10263a,#25445e 58%,#482532);
+}
+.studio-set:before {left:48%;width:2px;box-shadow:0 0 18px #ff6874}
+.studio-set:after {left:54%;width:1px}
+.studio-wall-mark {max-width:56%;font-size:clamp(18px,2.5vw,31px);text-shadow:0 3px 12px #000b}
+.studio-wall-mark:before {content:"";display:block;width:38px;height:4px;margin-bottom:12px;border-radius:3px;background:#e84a55}
+.studio-wall-mark small {font-size:clamp(9px,1vw,12px);letter-spacing:.2px}
+.studio-presenter-art {right:10%;width:29%;height:82%;filter:drop-shadow(0 8px 12px #0008)}
+.presenter-head {background:linear-gradient(110deg,#a96850,#e8b496 58%,#87503f)}
+.presenter-body {background:linear-gradient(100deg,#0b1422,#304a65 65%,#111b2a)}
+.presenter-desk {height:18%;border-top:3px solid #e04a56;background:linear-gradient(#33495e,#101a28)}
+.studio-screen-bottom {padding:11px 15px;background:#07111d}
+.studio-screen-bottom strong {font-size:13px}
+.studio-screen-bottom span {font-size:11px}
+.studio-copy {padding:4px 0}
+.studio-eyebrow {padding:4px 8px;border-left:3px solid #e34b56;background:#ffffff0c;letter-spacing:1px}
+.studio-copy h3 {font-size:clamp(19px,2.2vw,25px);line-height:1.65}
+.studio-copy>p {font-size:14px;line-height:2;color:#d1dce7}
+.studio-feature-list {gap:10px}
+.studio-feature-list>div {padding:11px 12px;border-color:#ffffff24;background:linear-gradient(100deg,#ffffff10,#ffffff05);transition:transform .2s,border-color .2s}
+.studio-feature-list>div:hover {transform:translateX(3px);border-color:#e75b6570}
+.studio-feature-list>div>span {display:grid;place-items:center;width:29px;height:29px;border-radius:6px;background:#d43b471f;color:#ff9ca3}
+.studio-feature-list b {font-size:14px}
+.studio-feature-list small {font-size:12px}
+.studio-cta {padding:11px 16px;border:1px solid #f06a73;background:linear-gradient(110deg,#b51f2b,#d53b46);box-shadow:0 7px 18px #0003}
+.studio-cta:hover {transform:translateY(-1px);background:linear-gradient(110deg,#cf2b38,#e94c57)}
+.studio-note {font-size:11px;line-height:1.8;color:#bac7d4}
+@media(max-width:760px) {
+  .studio-layout {grid-template-columns:1fr}
+  .studio-set {min-height:260px}
+  .studio-copy {padding-top:5px}
+}
+@media(max-width:600px) {
+  #studio-section {padding:16px;margin:25px 0;border-radius:13px}
+  .studio-heading {gap:12px}
+  .studio-heading p {font-size:12px}
+  .studio-all-link {font-size:12px}
+  .studio-layout {gap:20px}
+  .studio-screen {border-width:1px}
+  .studio-set {min-height:215px;padding:15px}
+  .studio-presenter-art {right:5%;width:33%;height:79%}
+  .studio-wall-mark {max-width:60%;font-size:18px}
+  .studio-screen-top,.studio-screen-bottom {padding:9px 10px}
+  .studio-copy h3 {font-size:19px}
+  .studio-copy>p {font-size:13px}
+  .studio-feature-list>div {padding:9px}
+  .studio-note {font-size:10px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .studio-feature-list>div,.studio-cta {transition:none}
+}
+
+</style>
 
 </head>
 
@@ -1624,7 +1711,7 @@
 
       <div class="studio-layout">
         <div class="studio-screen" role="img" aria-label="মধুপুর নিউজের নিজস্ব সংবাদ স্টুডিওর পরিচিতিমূলক গ্রাফিক">
-          <div class="studio-screen-top"><span>LIVE NEWS DESK</span><span class="studio-live-dot">● ON AIR</span></div>
+          <div class="studio-screen-top"><span>NEWS STUDIO</span><span class="studio-live-dot">● STUDIO PREVIEW</span></div>
           <div class="studio-set">
             <div class="studio-wall-mark">মধুপুরের সকল নিউজ<small>সত্যের সন্ধানে, মানুষের পাশে</small></div>
             <div class="studio-presenter-art" aria-hidden="true">
