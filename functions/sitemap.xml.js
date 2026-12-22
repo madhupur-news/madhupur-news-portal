@@ -37,9 +37,9 @@ export async function onRequest() {
     const urls = new Set([
       SITE_URL + "/",
       SITE_URL + "/madhupur-news/",
-      SITE_URL + "/about.html",
-      SITE_URL + "/editorial-policy.html",
-      SITE_URL + "/correction-policy.html"
+      SITE_URL + "/about",
+      SITE_URL + "/editorial-policy",
+      SITE_URL + "/correction-policy"
     ]);
 
     for (const article of articles) {
