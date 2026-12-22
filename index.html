@@ -2325,56 +2325,49 @@ async function loadBreakingNews() {
     // 14. Load news from Supabase
     // =====================================
 
-    async function loadNews() {
+    async function loadNews(options = {}) {
       if (isLoading || !db) return;
 
       isLoading = true;
 
       try {
-        const { data, error } = await db
-          .from('articles')
-          .select('id,title,slug,category,excerpt,image_url,video_url,published_at')
-          .eq('status', 'published')
-          .order('published_at', { ascending: false });
+        const endpoint = options.refresh
+          ? '/api/homepage-news?refresh=1'
+          : '/api/homepage-news';
+        const response = await fetch(endpoint, {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+          cache: 'no-store'
+        });
 
-        if (error) {
-          console.error('Supabase news error:', error);
-
-          document.getElementById('news-section').classList.remove('is-loading');
-          newsElement.replaceChildren();
-
-          addText(
-            newsElement,
-            'p',
-            'সংবাদ লোড করা যায়নি। ডেটাবেজের সংযোগ ও অনুমতি পরীক্ষা করুন।',
-            'message'
-          );
-
-          videoElement.replaceChildren();
-
-          addText(
-            videoElement,
-            'p',
-            'ভিডিও সংবাদ লোড করা যায়নি।',
-            'message'
-          );
-
-          return;
+        if (!response.ok) {
+          throw new Error('Homepage news API returned ' + response.status);
         }
 
-        allNews = Array.isArray(data) ? data : [];
+        const result = await response.json();
+        allNews = Array.isArray(result.data) ? result.data : [];
 
         renderNews();
 
       } catch (error) {
-        console.error('News loading error:', error);
+        console.error('Homepage news loading error:', error);
 
+        document.getElementById('news-section').classList.remove('is-loading');
         newsElement.replaceChildren();
 
         addText(
           newsElement,
           'p',
-          'সংবাদ লোড করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।',
+          'সংবাদ লোড করা যায়নি। ডেটাবেজের সংযোগ ও অনুমতি পরীক্ষা করুন।',
+          'message'
+        );
+
+        videoElement.replaceChildren();
+
+        addText(
+          videoElement,
+          'p',
+          'ভিডিও সংবাদ লোড করা যায়নি।',
           'message'
         );
 
@@ -2493,7 +2486,7 @@ async function loadBreakingNews() {
               table: 'articles'
             },
             function() {
-              loadNews();
+              loadNews({ refresh: true });
             }
           )
           .on(
