@@ -2104,11 +2104,11 @@
         const image = document.createElement('img');
 
         image.className = 'featured-image';
-        image.src = news.image_url;
-        image.alt = news.title || 'প্রধান সংবাদ';
         image.loading = 'eager';
         image.fetchPriority = 'high';
         image.decoding = 'async';
+        image.src = news.image_url;
+        image.alt = news.title || 'প্রধান সংবাদ';
         image.width = 1200;
         image.height = 675;
 
