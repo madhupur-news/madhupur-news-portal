@@ -1866,19 +1866,11 @@ async function loadStory() {
 
     shareArea.className = 'share-area';
 
-    const articleUrl = new URL(
-      '/article.html?slug=' + encodeURIComponent(slug),
+    // Share the server-rendered canonical article route for reliable previews.
+    const shareUrl = new URL(
+      '/article?slug=' + encodeURIComponent(slug),
       location.origin
     ).href;
-
-    const previewUrl = new URL(
-      '/share/article',
-      location.origin
-    );
-
-    previewUrl.searchParams.set('slug', slug);
-
-    const shareUrl = previewUrl.href;
 
     const shareText = data.title + ' ' + shareUrl;
 
