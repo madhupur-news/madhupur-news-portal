@@ -80,7 +80,7 @@ export async function onRequest({ request, env }) {
 <title>${escapeHTML(title)} | মধুপুরের সকল নিউজ</title>
 
 <meta name="description" content="${escapeHTML(description)}">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow,max-image-preview:large">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="মধুপুরের সকল নিউজ">
