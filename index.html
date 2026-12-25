@@ -1503,6 +1503,50 @@
   }
 }
 
+
+/* Mobile news cards: consistent image size and cleaner typography */
+@media (max-width:600px) {
+  #news .news-card,
+  #video-news .news-card {
+    border:1px solid #e3e7eb;
+    border-radius:9px;
+    box-shadow:0 2px 8px rgba(20,35,50,.055);
+    overflow:hidden;
+  }
+  #news .news-media,
+  #video-news .news-media {
+    display:block;
+    width:100%;
+    height:auto !important;
+    aspect-ratio:16 / 10;
+    object-fit:cover;
+    background:#edf0f2;
+  }
+  #news .card-body,
+  #video-news .card-body {
+    padding:9px 9px 11px !important;
+  }
+  #news .card-meta,
+  #video-news .card-meta {
+    margin-bottom:5px;
+    padding:3px 7px;
+    font-size:10px;
+    line-height:1.35;
+  }
+  #news .card-body h3,
+  #video-news .card-body h3 {
+    margin:4px 0 7px !important;
+    font-size:13px !important;
+    line-height:1.5 !important;
+    font-weight:800;
+  }
+  #news .card-body p,
+  #video-news .card-body p {
+    font-size:11px !important;
+    line-height:1.6 !important;
+  }
+}
+
 </style>
   
 <script>
