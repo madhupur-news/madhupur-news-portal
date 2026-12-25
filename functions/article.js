@@ -247,7 +247,27 @@ export async function onRequest({ request, env }) {
     };
     const schemaTag = '<script id="server-news-article-schema" type="application/ld+json">' +
       jsonForHTML(schema) + '</script>';
-    html = html.replace("</head>", schemaTag + "\n</head>");
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "হোম",
+          "item": SITE_URL + "/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": title,
+          "item": canonical
+        }
+      ]
+    };
+    const breadcrumbTag = '<script id="server-breadcrumb-schema" type="application/ld+json">' +
+      jsonForHTML(breadcrumbSchema) + '</script>';
+    html = html.replace("</head>", schemaTag + "\n" + breadcrumbTag + "\n</head>");
 
     return new Response(html, {
       status: 200,
