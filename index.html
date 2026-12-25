@@ -1347,6 +1347,38 @@
 @media(max-width:760px) { .studio-layout { grid-template-columns:1fr; }.studio-set { min-height:235px; }.studio-copy h3 { font-size:19px; } }
 @media(max-width:600px) { #studio-section { padding:15px; margin:25px 0; border-radius:11px; }.studio-heading { align-items:flex-start; flex-direction:column; gap:8px; }.studio-heading h2 { font-size:21px; }.studio-set { min-height:205px; padding:15px; }.studio-presenter-art { right:5%; width:31%; }.studio-wall-mark { max-width:62%; font-size:18px; }.studio-screen-top,.studio-screen-bottom { padding:8px 9px; }.studio-copy h3 { font-size:18px; } }
 
+
+/* Extra compact mobile search and latest-news heading */
+@media (max-width:600px) {
+  .search-container {
+    margin:4px 0 2px !important;
+    padding:4px !important;
+    gap:4px !important;
+    border-radius:7px;
+  }
+  .search-container input {
+    min-height:34px;
+    padding:6px 8px;
+    font-size:12px;
+  }
+  .search-container button {
+    min-height:34px;
+    padding:6px 8px;
+    font-size:11px;
+  }
+  #news-section > .section-title {
+    margin:8px 0 5px !important;
+    padding-bottom:5px;
+  }
+  #news-section > .section-title h1 {
+    font-size:16px !important;
+    line-height:1.4;
+  }
+  #news-section > .section-title .section-subtitle {
+    font-size:10px;
+  }
+}
+
 </style>
   
 <script>
