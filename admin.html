@@ -2020,6 +2020,85 @@ $("cancelEdit").addEventListener(
   resetForm
 );
 
+
+// -------------------------
+// CONVERT AN EXISTING ARTICLE IMAGE
+// -------------------------
+
+async function convertExistingArticleImage(article, button) {
+  if (!article || !article.image_url || !canManage()) return;
+
+  const confirmed = window.confirm(
+    "এই সংবাদের ছবির WebP সংস্করণ তৈরি করে URL আপডেট করা হবে। মূল ছবিটি Storage-এ থাকবে। এগোবেন?"
+  );
+  if (!confirmed) return;
+
+  button.disabled = true;
+  const originalLabel = button.textContent;
+  button.textContent = "রূপান্তর হচ্ছে...";
+
+  let uploadedPaths = [];
+
+  try {
+    const response = await fetch(article.image_url, { mode: "cors", cache: "no-store" });
+    if (!response.ok) throw new Error("পুরোনো ছবিটি ডাউনলোড করা যায়নি।");
+    const blob = await response.blob();
+    if (!blob.type.startsWith("image/")) throw new Error("URL থেকে বৈধ ছবি পাওয়া যায়নি।");
+
+    const imageFile = new File([blob], "existing-image", { type: blob.type });
+    const imageId = "legacy-" + article.id + "-" + Date.now();
+    const widths = [400, 800, 1200];
+    const variants = await Promise.all(
+      widths.map(async width => ({
+        ...(await createWebpVariant(imageFile, width)),
+        width
+      }))
+    );
+
+    const bucket = db.storage.from("news-images");
+    uploadedPaths = variants.map(item =>
+      user.id + "/" + imageId + "-" + item.width + "w.webp"
+    );
+
+    const uploads = await Promise.all(
+      variants.map((item, index) =>
+        bucket.upload(uploadedPaths[index], item.blob, {
+          contentType: "image/webp",
+          cacheControl: "31536000",
+          upsert: false
+        })
+      )
+    );
+
+    const failed = uploads.find(result => result.error);
+    if (failed) throw failed.error;
+
+    const { data: publicData } = bucket.getPublicUrl(uploadedPaths[2]);
+    if (!publicData || !publicData.publicUrl) {
+      throw new Error("নতুন ছবির URL পাওয়া যায়নি।");
+    }
+
+    const { error: updateError } = await db
+      .from("articles")
+      .update({ image_url: publicData.publicUrl })
+      .eq("id", article.id);
+
+    if (updateError) throw updateError;
+
+    article.image_url = publicData.publicUrl;
+    button.textContent = "WebP সম্পন্ন";
+    button.disabled = true;
+    message("ছবি WebP-তে রূপান্তর হয়েছে। মূল ছবিটি Storage-এ অক্ষত আছে।");
+  } catch (error) {
+    if (uploadedPaths.length) {
+      await db.storage.from("news-images").remove(uploadedPaths);
+    }
+    button.disabled = false;
+    button.textContent = originalLabel;
+    message("ছবি রূপান্তর হয়নি: " + (error.message || "অজানা সমস্যা"));
+  }
+}
+
 // -------------------------
 // LOAD ARTICLES
 // -------------------------
@@ -2148,7 +2227,15 @@ async function loadArticles() {
 
       });
 
-      item.append(edit, del);
+      const optimize = document.createElement("button");
+      optimize.type = "button";
+      optimize.textContent = "ছবি WebP করুন";
+      optimize.disabled = !article.image_url || article.image_url.includes("-1200w.webp");
+      optimize.addEventListener("click", () => {
+        convertExistingArticleImage(article, optimize);
+      });
+
+      item.append(edit, del, optimize);
 
     }
 
