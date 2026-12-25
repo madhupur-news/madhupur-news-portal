@@ -1083,17 +1083,31 @@ async function saveBreakingNews() {
 
   try {
 
-    const { error } = await db
+    const { data: inserted, error: insertError } = await db
       .from("breaking_news")
       .insert({
         message: text,
         is_active: true
-      });
+      })
+      .select("id")
+      .single();
 
-    if (error) throw error;
+    if (insertError) throw insertError;
 
-    $("breakingStatus").textContent =
-      "ব্রেকিং নিউজ সংরক্ষিত হয়েছে!";
+    // Keep the newly added breaking news active and archive older active items.
+    const { error: archiveError } = await db
+      .from("breaking_news")
+      .update({ is_active: false })
+      .eq("is_active", true)
+      .neq("id", inserted.id);
+
+    if (archiveError) {
+      console.error("Could not archive older breaking news:", archiveError);
+    }
+
+    $("breakingStatus").textContent = archiveError
+      ? "নতুন ব্রেকিং নিউজ সংরক্ষিত হয়েছে; পুরোনো খবর নিষ্ক্রিয় করা যায়নি।"
+      : "নতুন ব্রেকিং নিউজ সংরক্ষিত হয়েছে; আগের ব্রেকিং নিউজগুলো আর্কাইভ করা হয়েছে।";
 
     $("breakingInput").value = "";
 
