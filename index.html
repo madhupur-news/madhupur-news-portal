@@ -1839,6 +1839,39 @@
     .notification-subscribe button { padding:6px 11px; font-size:11px; }
   }
 
+  /* Consistent mobile news card text rhythm */
+  @media (max-width:600px) {
+    #news .news-card {
+      display:flex;
+      flex-direction:column;
+      border-radius:8px;
+      box-shadow:0 2px 9px rgba(20,35,50,.06);
+    }
+    #news .news-card .card-body {
+      display:flex;
+      flex:1;
+      flex-direction:column;
+      align-items:flex-start;
+    }
+    #news .news-card .card-body h3 {
+      display:-webkit-box;
+      -webkit-box-orient:vertical;
+      -webkit-line-clamp:3;
+      overflow:hidden;
+      min-height:4.65em;
+      margin:5px 0 7px;
+    }
+    #news .news-card .card-body p {
+      display:-webkit-box;
+      -webkit-box-orient:vertical;
+      -webkit-line-clamp:2;
+      overflow:hidden;
+    }
+    #news .news-card .read-more {
+      margin-top:auto;
+    }
+  }
+
 </style>
 
 </head>
