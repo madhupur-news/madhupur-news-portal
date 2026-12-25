@@ -187,7 +187,7 @@ export async function onRequest({ request, env }) {
       published ? '<span>📅 প্রকাশ: ' + escapeHTML(new Date(published).toLocaleString("bn-BD", { timeZone: "Asia/Dhaka", year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true })) + '</span>' : "",
       '<span>📂 বিভাগ: ' + escapeHTML(article.category || "সাধারণ") + '</span>',
       '</div>',
-      image ? '<img class="story-image" src="' + escapeHTML(image) + '" alt="' + escapeHTML(title) + '" fetchpriority="high">' : "",
+      image ? '<img class="story-image" src="' + escapeHTML(image) + '" alt="' + escapeHTML(title) + '" fetchpriority="high" decoding="async">' : "",
       excerpt && excerpt !== body ? '<p class="story-excerpt">' + escapeHTML(excerpt) + '</p>' : "",
       body ? '<div class="story-body">' + escapeHTML(body) + '</div>' : "",
       relatedArticles.length
