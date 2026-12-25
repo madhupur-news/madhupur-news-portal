@@ -1960,6 +1960,21 @@ $("newsForm").addEventListener("submit", async e => {
       throw result.error;
     }
 
+    // Refresh the homepage edge cache after every article save so newly
+    // published, edited, or unpublished content appears without waiting.
+    try {
+      const cacheRefresh = await fetch("/api/homepage-news?refresh=1", {
+        method: "GET",
+        headers: { Accept: "application/json" },
+        cache: "no-store"
+      });
+      if (!cacheRefresh.ok) {
+        console.warn("Homepage cache refresh returned", cacheRefresh.status);
+      }
+    } catch (cacheError) {
+      console.warn("Homepage cache refresh failed:", cacheError);
+    }
+
     message(
       editingId
         ? "সংবাদ সফলভাবে আপডেট হয়েছে।"
