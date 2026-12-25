@@ -496,6 +496,8 @@ button:disabled {
 
   <h2>সংবাদ তালিকা</h2>
 
+  <button id="convertAllLegacyImagesBtn" type="button" onclick="convertAllLegacyArticleImages()">বাকি পুরোনো ছবিগুলো WebP করুন</button>
+  <p>এই কাজটি একবারে একটি করে প্রধান ছবি রূপান্তর করবে। মূল ছবি মুছবে না।</p>
   <div id="list"></div>
   </section>
 
@@ -2025,13 +2027,15 @@ $("cancelEdit").addEventListener(
 // CONVERT AN EXISTING ARTICLE IMAGE
 // -------------------------
 
-async function convertExistingArticleImage(article, button) {
-  if (!article || !article.image_url || !canManage()) return;
+async function convertExistingArticleImage(article, button, askBefore = true) {
+  if (!article || !article.image_url || !canManage()) return false;
 
-  const confirmed = window.confirm(
-    "এই সংবাদের ছবির WebP সংস্করণ তৈরি করে URL আপডেট করা হবে। মূল ছবিটি Storage-এ থাকবে। এগোবেন?"
-  );
-  if (!confirmed) return;
+  if (askBefore) {
+    const confirmed = window.confirm(
+      "এই সংবাদের ছবির WebP সংস্করণ তৈরি করে URL আপডেট করা হবে। মূল ছবিটি Storage-এ থাকবে। এগোবেন?"
+    );
+    if (!confirmed) return false;
+  }
 
   button.disabled = true;
   const originalLabel = button.textContent;
@@ -2089,6 +2093,7 @@ async function convertExistingArticleImage(article, button) {
     button.textContent = "WebP সম্পন্ন";
     button.disabled = true;
     message("ছবি WebP-তে রূপান্তর হয়েছে। মূল ছবিটি Storage-এ অক্ষত আছে।");
+    return true;
   } catch (error) {
     if (uploadedPaths.length) {
       await db.storage.from("news-images").remove(uploadedPaths);
@@ -2096,7 +2101,52 @@ async function convertExistingArticleImage(article, button) {
     button.disabled = false;
     button.textContent = originalLabel;
     message("ছবি রূপান্তর হয়নি: " + (error.message || "অজানা সমস্যা"));
+    return false;
   }
+}
+
+async function convertAllLegacyArticleImages() {
+  if (!canManage()) return;
+  const confirmed = window.confirm("সব পুরোনো সংবাদের প্রধান ছবি একে একে WebP-তে রূপান্তর করা হবে। মূল ছবিগুলো মুছে ফেলা হবে না। কাজ চলাকালে এই পৃষ্ঠা বন্ধ করবেন না। শুরু করবেন?");
+  if (!confirmed) return;
+
+  const batchButton = $("convertAllLegacyImagesBtn");
+  batchButton.disabled = true;
+  const { data, error } = await db.from("articles")
+    .select("id,title,image_url")
+    .not("image_url", "is", null)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    message("পুরোনো ছবির তালিকা পাওয়া যায়নি: " + error.message);
+    batchButton.disabled = false;
+    return;
+  }
+
+  const pending = (data || []).filter(article =>
+    article.image_url && !article.image_url.includes("-1200w.webp")
+  );
+  if (!pending.length) {
+    message("রূপান্তরের জন্য আর কোনো পুরোনো প্রধান ছবি নেই।");
+    batchButton.disabled = false;
+    return;
+  }
+
+  let success = 0;
+  let failed = 0;
+  for (let i = 0; i < pending.length; i++) {
+    const article = pending[i];
+    message("ছবি রূপান্তর চলছে: " + (i + 1) + "/" + pending.length + " — " + article.title);
+    const tempButton = document.createElement("button");
+    tempButton.textContent = "রূপান্তর হচ্ছে...";
+    const ok = await convertExistingArticleImage(article, tempButton, false);
+    if (ok) success++;
+    else failed++;
+  }
+
+  message("রূপান্তর শেষ। সফল: " + success + "টি, ব্যর্থ: " + failed + "টি। মূল ছবিগুলো অক্ষত আছে।");
+  batchButton.disabled = false;
+  await loadArticles();
 }
 
 // -------------------------
