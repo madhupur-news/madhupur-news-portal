@@ -63,8 +63,8 @@ export async function onRequest({ request, env }) {
       { data: Array.isArray(articles) ? articles : [] },
       {
         headers: {
-          "Cache-Control": "public, max-age=0, s-maxage=300",
-          "CDN-Cache-Control": "public, max-age=300",
+          "Cache-Control": `public, max-age=0, s-maxage=${CACHE_SECONDS}`,
+          "CDN-Cache-Control": `public, max-age=${CACHE_SECONDS}`,
           "X-Edge-Cache": "MISS"
         }
       }
