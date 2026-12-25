@@ -39,6 +39,16 @@ export async function onRequest({ request, env }) {
   const requestUrl = new URL(request.url);
   const slug = requestUrl.searchParams.get("slug");
 
+  // Permanently redirect the obsolete launch-story URL to its published slug.
+  const legacySlugs = {
+    "মধুপুরের-সকল-নিউজের-আনুষ্ঠানিক-যাত্রা-শুরু-1796643973255": "মধুপুরের-সকল-নিউজের-আনুষ্ঠানিক-যাত্রা-শুরু-1797108765843"
+  };
+  if (legacySlugs[slug]) {
+    const destination = new URL(request.url);
+    destination.searchParams.set("slug", legacySlugs[slug]);
+    return Response.redirect(destination.toString(), 301);
+  }
+
   if (!slug) {
     return new Response("সংবাদের ঠিকানা পাওয়া যায়নি।", {
       status: 400,
