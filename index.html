@@ -3,13 +3,33 @@
 <head>
 
   
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQC8D6Q13Y"></script>
+  <!-- Google Analytics 4: queue events immediately, load the library after the page load -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-WQC8D6Q13Y');
+
+    (function() {
+      var loaded = false;
+      function loadGoogleAnalytics() {
+        if (loaded) return;
+        loaded = true;
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-WQC8D6Q13Y';
+        document.head.appendChild(script);
+      }
+
+      if (document.readyState === 'complete') {
+        setTimeout(loadGoogleAnalytics, 1200);
+      } else {
+        window.addEventListener('load', function() {
+          setTimeout(loadGoogleAnalytics, 1200);
+        }, { once: true });
+        setTimeout(loadGoogleAnalytics, 5000);
+      }
+    })();
   </script>
 <script>
   (function() {
