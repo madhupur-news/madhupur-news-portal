@@ -1845,7 +1845,7 @@ async function createRelatedNews(data, beforeElement) {
     if (!list.childElementCount) return;
 
     section.appendChild(list);
-    beforeElement.before(section);
+    beforeElement.after(section);
   } catch (error) {
     console.error('Related news load error:', error);
   }
