@@ -1873,6 +1873,30 @@
   }
 
 
+  /* Consistent news-card image proportions and headline spacing */
+  #news .news-card .news-media {
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:16 / 9;
+    object-fit:cover;
+    background:#f1f1f1;
+  }
+  #news .news-card .card-body h3 {
+    line-height:1.55;
+    letter-spacing:0;
+  }
+  @media (max-width:600px) {
+    #news .news-card .news-media {
+      height:auto;
+      aspect-ratio:16 / 9;
+    }
+    #news .news-card .card-body h3 {
+      line-height:1.55;
+      margin-top:5px;
+    }
+  }
+
   /* Clearer featured lead story hierarchy */
   #featured-news .featured-content {
     padding:22px;
