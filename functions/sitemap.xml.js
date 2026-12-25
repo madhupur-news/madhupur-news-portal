@@ -34,12 +34,13 @@ export async function onRequest() {
     }
 
     const articles = await response.json();
+    // Keep static URLs aligned with the real public file paths and canonical tags.
     const urls = new Set([
       SITE_URL + "/",
       SITE_URL + "/madhupur-news/",
-      SITE_URL + "/about",
-      SITE_URL + "/editorial-policy",
-      SITE_URL + "/correction-policy"
+      SITE_URL + "/about.html",
+      SITE_URL + "/editorial-policy.html",
+      SITE_URL + "/correction-policy.html"
     ]);
 
     for (const article of articles) {
