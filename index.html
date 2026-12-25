@@ -54,6 +54,32 @@
   <link rel="preconnect" href="https://kypjlgyoypoqyhhzqjdl.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="//kypjlgyoypoqyhhzqjdl.supabase.co">
 
+  <script>
+    // Start fetching homepage news during HTML parsing so the lead image
+    // can be discovered before DOMContentLoaded and preloaded at high priority.
+    window.__homepageNewsPromise = fetch('/api/homepage-news', {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      cache: 'no-store'
+    }).then(function(response) {
+      if (!response.ok) {
+        throw new Error('Homepage news API returned ' + response.status);
+      }
+      return response.json();
+    }).then(function(result) {
+      const leadNews = Array.isArray(result.data) ? result.data[0] : null;
+      if (leadNews && leadNews.image_url) {
+        const preload = document.createElement('link');
+        preload.rel = 'preload';
+        preload.as = 'image';
+        preload.href = leadNews.image_url;
+        preload.fetchPriority = 'high';
+        document.head.appendChild(preload);
+      }
+      return result;
+    });
+  </script>
+
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="config.js"></script>
 
@@ -2328,20 +2354,26 @@ async function loadBreakingNews() {
       isLoading = true;
 
       try {
-        const endpoint = options.refresh
-          ? '/api/homepage-news?refresh=1'
-          : '/api/homepage-news';
-        const response = await fetch(endpoint, {
-          method: 'GET',
-          headers: { Accept: 'application/json' },
-          cache: 'no-store'
-        });
+        let result;
 
-        if (!response.ok) {
-          throw new Error('Homepage news API returned ' + response.status);
+        if (!options.refresh && window.__homepageNewsPromise) {
+          result = await window.__homepageNewsPromise;
+        } else {
+          const endpoint = options.refresh
+            ? '/api/homepage-news?refresh=1'
+            : '/api/homepage-news';
+          const response = await fetch(endpoint, {
+            method: 'GET',
+            headers: { Accept: 'application/json' },
+            cache: 'no-store'
+          });
+
+          if (!response.ok) {
+            throw new Error('Homepage news API returned ' + response.status);
+          }
+
+          result = await response.json();
         }
-
-        const result = await response.json();
         allNews = Array.isArray(result.data) ? result.data : [];
 
         renderNews();
