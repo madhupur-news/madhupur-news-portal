@@ -1873,6 +1873,20 @@
   }
 
 
+  /* Smoother horizontal navigation on touch screens */
+  @media (max-width:600px) {
+    nav .nav-inner,
+    .category-inner {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+    }
+    nav .nav-inner a,
+    .category-btn {
+      scroll-snap-align: start;
+    }
+  }
+
   /* Refined contact and footer layout */
   #contact .contact {
     line-height: 1.75;
