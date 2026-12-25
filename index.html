@@ -2107,9 +2107,31 @@
 
 </style>
 
+  <style>
+    .skip-link {
+      position:absolute;
+      top:8px;
+      left:8px;
+      z-index:1000;
+      transform:translateY(-160%);
+      padding:9px 13px;
+      border:2px solid #a91420;
+      border-radius:6px;
+      background:#fff;
+      color:#a91420;
+      font-weight:800;
+    }
+    .skip-link:focus {
+      transform:translateY(0);
+      outline:3px solid #f3b5ba;
+      outline-offset:2px;
+    }
+    #main-content { scroll-margin-top:80px; }
+  </style>
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">মূল কনটেন্টে যান</a>
 
   <!-- Top Bar -->
   <div class="topbar">
@@ -2226,7 +2248,7 @@
     </div>
   </div>
 
-  <main class="container">
+  <main class="container" id="main-content">
 
     <!-- Latest News -->
     <section id="news-section" class="is-loading">
