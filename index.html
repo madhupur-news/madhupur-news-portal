@@ -2127,6 +2127,22 @@
       outline-offset:2px;
     }
     #main-content { scroll-margin-top:80px; }
+  
+  /* Clear keyboard focus for links and controls */
+  :where(a,button,input,select,textarea,[tabindex]):focus-visible {
+    outline:3px solid #b3121b;
+    outline-offset:3px;
+    border-radius:4px;
+  }
+  .read-more,
+  .category-item,
+  .nav-inner a {
+    scroll-margin-block:12px;
+  }
+  @media (prefers-reduced-motion:reduce) {
+    html:focus-within { scroll-behavior:auto; }
+  }
+
   </style>
 </head>
 
