@@ -72,6 +72,13 @@
         const preload = document.createElement('link');
         preload.rel = 'preload';
         preload.as = 'image';
+        if (leadNews.image_url.includes('-1200w.webp')) {
+          const base = leadNews.image_url.replace('-1200w.webp', '');
+          preload.imageSrcset = base + '-400w.webp 400w, ' +
+            base + '-800w.webp 800w, ' +
+            base + '-1200w.webp 1200w';
+          preload.imageSizes = '(max-width: 768px) 100vw, 1200px';
+        }
         preload.href = leadNews.image_url;
         preload.fetchPriority = 'high';
         document.head.appendChild(preload);
@@ -2046,7 +2053,6 @@
         const image = document.createElement('img');
 
         image.className = 'news-media';
-        image.src = news.image_url;
         if (news.image_url.includes('-1200w.webp')) {
           const base = news.image_url.replace('-1200w.webp', '');
           image.srcset = base + '-400w.webp 400w, ' +
@@ -2054,6 +2060,7 @@
             base + '-1200w.webp 1200w';
           image.sizes = '(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw';
         }
+        image.src = news.image_url;
         image.alt = news.title || 'সংবাদের ছবি';
         image.loading = 'lazy';
         image.decoding = 'async';
@@ -2137,7 +2144,6 @@
         image.loading = 'eager';
         image.fetchPriority = 'high';
         image.decoding = 'async';
-        image.src = news.image_url;
         if (news.image_url.includes('-1200w.webp')) {
           const base = news.image_url.replace('-1200w.webp', '');
           image.srcset = base + '-400w.webp 400w, ' +
@@ -2145,6 +2151,7 @@
             base + '-1200w.webp 1200w';
           image.sizes = '(max-width: 768px) 100vw, 1200px';
         }
+        image.src = news.image_url;
         image.alt = news.title || 'প্রধান সংবাদ';
         image.width = 1200;
         image.height = 675;
