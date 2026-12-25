@@ -1807,6 +1807,38 @@
   main { padding-top:2px; }
   .section-title { margin:15px 0 10px; }
 }
+  /* Brand-consistent notification subscription */
+  .notification-subscribe {
+    display:flex;
+    justify-content:center;
+    padding:8px 12px;
+    background:#fff;
+    border-bottom:1px solid #edf0f2;
+  }
+  .notification-subscribe button {
+    padding:7px 13px;
+    border:1px solid #a91420;
+    border-radius:5px;
+    background:#a91420;
+    color:#fff;
+    font-size:12px;
+    font-weight:700;
+    line-height:1.4;
+    cursor:pointer;
+    transition:background .18s ease,transform .18s ease;
+  }
+  .notification-subscribe button:hover {
+    background:#7f1019;
+  }
+  .notification-subscribe button:focus-visible {
+    outline:3px solid #f3b5ba;
+    outline-offset:2px;
+  }
+  @media(max-width:600px) {
+    .notification-subscribe { padding:5px 8px; }
+    .notification-subscribe button { padding:6px 11px; font-size:11px; }
+  }
+
 </style>
 
 </head>
@@ -1861,15 +1893,13 @@
   </header>
   
   <!-- OneSignal Subscribe Button -->
- <div style="text-align:center; padding:10px;">
-  <button onclick="OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.Notifications.requestPermission();
-  });"
-  style="background:#0056a8;color:white;padding:8px 14px;
-  border:0;border-radius:6px;font-size:13px;font-weight:bold;">
-    🔔 সাবস্ক্রাইব করুন
-  </button>
-</div>
+  <div class="notification-subscribe">
+    <button type="button" onclick="OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.Notifications.requestPermission();
+    });">
+      🔔 নতুন সংবাদের নোটিফিকেশন নিন
+    </button>
+  </div>
 
   <!-- Navigation -->
   <nav>
