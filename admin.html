@@ -517,6 +517,7 @@ let user = null;
 let role = null;
 
 let editingId = null;
+let currentPublishedAt = null;
 
 let currentImage = null;
 let currentGalleryUrls = [];
@@ -1913,7 +1914,9 @@ $("newsForm").addEventListener("submit", async e => {
 
       published_at:
         status === "published"
-          ? new Date().toISOString()
+          ? (editingId && currentPublishedAt
+              ? currentPublishedAt
+              : new Date().toISOString())
           : null
 
     };
@@ -1976,6 +1979,7 @@ $("newsForm").addEventListener("submit", async e => {
 function resetForm() {
 
   editingId = null;
+  currentPublishedAt = null;
 
   currentImage = null;
 
@@ -2030,7 +2034,7 @@ async function loadArticles() {
   const { data, error } = await db
     .from("articles")
     .select(
-      "id,title,status,category,excerpt,body,image_url,main_image_caption,gallery_urls,video_url,video_type"
+      "id,title,status,category,excerpt,body,image_url,main_image_caption,gallery_urls,video_url,video_type,published_at"
     )
     .order("created_at", {
       ascending: false
@@ -2166,6 +2170,7 @@ async function loadArticles() {
 function editArticle(article) {
 
   editingId = article.id;
+  currentPublishedAt = article.published_at || null;
 
   currentImage =
     article.image_url || null;
