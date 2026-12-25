@@ -482,6 +482,62 @@
       color: #fff;
     }
 
+    /* Article reading layout: calmer width and clearer mobile spacing */
+    #story {
+      max-width: 840px;
+    }
+
+    .story-body {
+      max-width: 100%;
+      word-break: normal;
+      hyphens: none;
+    }
+
+    @media (max-width: 600px) {
+      #story {
+        margin: 8px 6px;
+        padding: 14px;
+      }
+
+      #story > h1 {
+        font-size: 23px;
+        line-height: 1.55;
+        margin: 10px 0 13px;
+      }
+
+      .article-meta {
+        margin: 12px 0 16px;
+        padding: 9px 10px;
+        border-radius: 6px;
+      }
+
+      .story-image-frame {
+        margin: 16px 0;
+        border-radius: 8px;
+      }
+
+      .story-image-caption {
+        margin: -8px 0 17px;
+        font-size: 13px;
+      }
+
+      .story-excerpt {
+        margin: 17px 0;
+        line-height: 1.8;
+      }
+
+      .story-body {
+        margin-top: 18px;
+        font-size: 17px;
+        line-height: 1.9;
+      }
+
+      .share-area {
+        margin: 22px 0;
+        padding: 15px 0;
+      }
+    }
+
     @media (max-width: 600px) {
       header {
         padding: 15px 10px;
