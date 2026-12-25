@@ -31,29 +31,7 @@
       }
     })();
   </script>
-<script>
-  (function() {
-    function loadMonetag() {
-      if (document.getElementById('monetag-zone-12524281')) return;
-      var script = document.createElement('script');
-      script.id = 'monetag-zone-12524281';
-      script.dataset.zone = '12524281';
-      script.src = 'https://nap5k.com/tag.min.js';
-      script.async = true;
-      document.head.appendChild(script);
-    }
 
-    function scheduleMonetag() {
-      window.setTimeout(loadMonetag, 1500);
-    }
-
-    if (document.readyState === 'complete') {
-      scheduleMonetag();
-    } else {
-      window.addEventListener('load', scheduleMonetag, { once: true });
-    }
-  })();
-  </script>
 
 
   <meta charset="utf-8">
