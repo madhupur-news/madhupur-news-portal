@@ -1578,6 +1578,22 @@
   header + div button { padding:6px 11px !important; font-size:12px !important; }
 }
 
+
+/* Final mobile spacing pass: prioritize the lead story */
+@media (max-width:600px) {
+  .brand { padding:3px 0 5px; }
+  .brand-banner { max-height:100px; }
+  header + div { padding:2px 8px !important; }
+  nav .nav-inner { padding:1px 0; }
+  nav .nav-inner a { padding:6px 9px; }
+  .search-container { margin:6px 0 4px; }
+  .sort-container { margin:4px 0 6px; padding:6px 8px; }
+  .category-inner { padding:3px 0 5px; margin:4px 0 6px; }
+  .category-btn { padding:5px 9px; }
+  .breaking { min-height:36px; }
+  .section-title { margin:12px 0 8px; }
+}
+
 /* Mobile: bring the first news story closer to the top */
 @media (max-width:600px) {
   header + div { padding:6px 10px !important; }
