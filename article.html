@@ -664,6 +664,29 @@
       }
     }
 
+    /* Compact, evenly spaced share controls on mobile */
+    @media (max-width: 600px) {
+      .share-area {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin: 18px 0;
+        padding: 12px 0;
+      }
+
+      .share-area .share-action {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 7px 4px;
+        box-sizing: border-box;
+        border-radius: 7px;
+        font-size: 13px;
+        text-align: center;
+      }
+    }
+
     /* ===== সম্পর্কিত সংবাদ ===== */
     .related-news {
       margin: 28px 0;
@@ -2158,7 +2181,7 @@ async function loadStory() {
       'share-action facebook-share';
 
     facebookButton.textContent =
-      '🔵 Facebook-এ শেয়ার';
+      'Facebook';
 
     // WhatsApp
     const whatsappButton = document.createElement('a');
@@ -2175,7 +2198,7 @@ async function loadStory() {
       'share-action whatsapp-share';
 
     whatsappButton.textContent =
-      '🟢 WhatsApp-এ শেয়ার';
+      'WhatsApp';
 
     // লিংক কপি
     const copyButton = document.createElement('button');
@@ -2186,7 +2209,7 @@ async function loadStory() {
       'share-action copy-share';
 
     copyButton.textContent =
-      '🔗 লিংক কপি করুন';
+      'লিংক কপি';
 
     copyButton.addEventListener('click', async () => {
 
