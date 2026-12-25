@@ -1477,6 +1477,32 @@
   }
 }
 
+
+/* Mobile lead story: balanced image height and clearer headline */
+@media (max-width:600px) {
+  #featured-news .featured-image {
+    width:100%;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    aspect-ratio:16 / 10;
+    object-fit:cover;
+    display:block;
+  }
+  #featured-news .featured-content {
+    padding:11px 12px 13px !important;
+  }
+  #featured-news .featured-content h2 {
+    margin:7px 0 !important;
+    font-size:18px !important;
+    line-height:1.5 !important;
+  }
+  #featured-news .featured-content .card-meta {
+    font-size:11px;
+    line-height:1.4;
+  }
+}
+
 </style>
   
 <script>
