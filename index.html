@@ -1873,6 +1873,29 @@
   }
 
 
+  /* Make category and publication date easier to scan */
+  #news .news-card .card-meta {
+    display:inline-flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:4px;
+    width:fit-content;
+    max-width:100%;
+    margin:0 0 8px;
+    padding:4px 9px;
+    border-radius:5px;
+    font-size:11px;
+    line-height:1.5;
+    overflow-wrap:anywhere;
+  }
+  @media (max-width:600px) {
+    #news .news-card .card-meta {
+      margin-bottom:6px;
+      padding:3px 8px;
+      font-size:10px;
+    }
+  }
+
   /* Consistent news-card image proportions and headline spacing */
   #news .news-card .news-media {
     display:block;
