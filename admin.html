@@ -1140,79 +1140,46 @@ function slugify(value) {
 // IMAGE COMPRESSION
 // -------------------------
 
-async function compressImage(file) {
-
+async function createWebpVariant(file, targetWidth) {
   return new Promise((resolve, reject) => {
-
     const img = new Image();
-
     const objectUrl = URL.createObjectURL(file);
 
     img.onload = () => {
-
       try {
-
         URL.revokeObjectURL(objectUrl);
-
+        const width = Math.min(targetWidth, img.width);
+        const height = Math.round(img.height * (width / img.width));
         const canvas = document.createElement("canvas");
-
-        const maxSize = 1600;
-
-        let width = img.width;
-        let height = img.height;
-
-        if (width > maxSize || height > maxSize) {
-
-          const scale = Math.min(
-            maxSize / width,
-            maxSize / height
-          );
-
-          width = Math.round(width * scale);
-          height = Math.round(height * scale);
-        }
-
         canvas.width = width;
         canvas.height = height;
 
         const ctx = canvas.getContext("2d");
-
+        if (!ctx) throw new Error("ছবি প্রসেস করা যাচ্ছে না।");
         ctx.drawImage(img, 0, 0, width, height);
 
         canvas.toBlob(blob => {
-
           if (!blob) {
-
-            reject(
-              new Error("ছবি কমপ্রেস করা যায়নি।")
-            );
-
+            reject(new Error("WebP ছবি তৈরি করা যায়নি।"));
             return;
           }
-
-          resolve(blob);
-
-        }, "image/jpeg", 0.80);
-
+          if (blob.type !== "image/webp") {
+            reject(new Error("এই ব্রাউজারে WebP তৈরি সমর্থিত নয়।"));
+            return;
+          }
+          resolve({ blob, width });
+        }, "image/webp", 0.80);
       } catch (error) {
-
+        URL.revokeObjectURL(objectUrl);
         reject(error);
-
       }
     };
 
     img.onerror = () => {
-
       URL.revokeObjectURL(objectUrl);
-
-      reject(
-        new Error("ছবি পড়তে সমস্যা হয়েছে।")
-      );
-
+      reject(new Error("ছবি পড়তে সমস্যা হয়েছে।"));
     };
-
     img.src = objectUrl;
-
   });
 }
 
@@ -1221,58 +1188,57 @@ async function compressImage(file) {
 // -------------------------
 
 async function uploadImage(file) {
-
   if (!file) return null;
 
-  const allowed = [
-    "image/jpeg",
-    "image/png",
-    "image/webp"
-  ];
-
+  const allowed = ["image/jpeg", "image/png", "image/webp"];
   if (!allowed.includes(file.type)) {
-
-    throw new Error(
-      "শুধু JPG, PNG অথবা WEBP ছবি দিন।"
-    );
+    throw new Error("শুধু JPG, PNG অথবা WEBP ছবি দিন।");
   }
 
   if (file.size > 5 * 1024 * 1024) {
-
-    throw new Error(
-      "প্রতিটি ছবির সর্বোচ্চ সাইজ ৫ MB।"
-    );
+    throw new Error("প্রতিটি ছবির সর্বোচ্চ সাইজ ৫ MB।");
   }
 
-  const compressedFile = await compressImage(file);
+  const imageId = Date.now() + "-" + Math.random().toString(36).slice(2);
+  const widths = [400, 800, 1200];
+  const variants = await Promise.all(
+    widths.map(async width => ({
+      width,
+      ...(await createWebpVariant(file, width))
+    }))
+  );
 
-  const path =
-    user.id + "/" + Date.now() + "-" +
-    Math.random().toString(36).slice(2) + ".jpg";
+  const paths = variants.map(item => user.id + "/" + imageId + "-" + item.width + "w.webp");
+  const bucket = db.storage.from("news-images");
 
-  const { error } = await db.storage
-    .from("news-images")
-    .upload(path, compressedFile, {
-      contentType: "image/jpeg",
-      upsert: false
-    });
+  const uploads = await Promise.all(
+    variants.map((item, index) =>
+      bucket.upload(paths[index], item.blob, {
+        contentType: "image/webp",
+        cacheControl: "31536000",
+        upsert: false
+      })
+    )
+  );
 
-  if (error) throw error;
+  const failed = uploads.find(result => result.error);
+  if (failed) {
+    await bucket.remove(paths);
+    throw failed.error;
+  }
 
-  const { data } = db.storage
-    .from("news-images")
-    .getPublicUrl(path);
-
+  const { data } = bucket.getPublicUrl(paths[2]);
   if (!data || !data.publicUrl) {
-
-    throw new Error(
-      "ছবির URL পাওয়া যায়নি।"
-    );
+    await bucket.remove(paths);
+    throw new Error("ছবির URL পাওয়া যায়নি।");
   }
 
   return data.publicUrl;
 }
 
+// -------------------------
+// GALLERY UPLOAD
+// -------------------------
 // -------------------------
 // GALLERY UPLOAD
 // -------------------------
