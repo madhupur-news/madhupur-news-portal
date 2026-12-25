@@ -1141,7 +1141,7 @@ async function compressImage(file) {
 
         const canvas = document.createElement("canvas");
 
-        const maxSize = 1920;
+        const maxSize = 1600;
 
         let width = img.width;
         let height = img.height;
@@ -1177,7 +1177,7 @@ async function compressImage(file) {
 
           resolve(blob);
 
-        }, "image/jpeg", 0.85);
+        }, "image/jpeg", 0.80);
 
       } catch (error) {
 
