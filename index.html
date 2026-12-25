@@ -1873,6 +1873,48 @@
   }
 
 
+  /* Clearer featured lead story hierarchy */
+  #featured-news .featured-content {
+    padding:22px;
+  }
+  #featured-news .featured-label {
+    display:inline-block;
+    padding:4px 10px;
+    border-left:3px solid var(--red);
+    border-radius:3px;
+    background:#fff1f2;
+    letter-spacing:.1px;
+  }
+  #featured-news .featured-content h2 {
+    line-height:1.5;
+    font-weight:800;
+  }
+  #featured-news .featured-content p {
+    margin:8px 0 12px;
+  }
+  @media (max-width:600px) {
+    #featured-news .featured-content {
+      padding:13px 14px 15px;
+    }
+    #featured-news .featured-label {
+      font-size:12px;
+      padding:3px 8px;
+    }
+    #featured-news .featured-content h2 {
+      margin:7px 0;
+      font-size:19px;
+      line-height:1.5;
+    }
+    #featured-news .featured-content p {
+      display:-webkit-box;
+      -webkit-box-orient:vertical;
+      -webkit-line-clamp:3;
+      overflow:hidden;
+      font-size:13px;
+      line-height:1.7;
+    }
+  }
+
   /* Smoother horizontal navigation on touch screens */
   @media (max-width:600px) {
     nav .nav-inner,
