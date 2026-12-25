@@ -1,13 +1,62 @@
-# মধুপুরের সকল নিউজ — Android setup
+# মধুপুরের সকল নিউজ
 
-1. Supabase.com-এ project খুলুন।
-2. SQL Editor-এ `schema.sql` সম্পূর্ণ paste করে Run করুন।
-3. Project Settings → API থেকে Project URL ও public anon/publishable key নিয়ে `config.js`-এ বসান। কখনো service_role/secret key দেবেন না।
-4. Authentication → Users থেকে নিজের ইমেইল account তৈরি করুন। User UID কপি করুন।
-5. SQL Editor-এ চালান: `update public.profiles set role='owner',full_name='আপনার নাম' where user_id='YOUR-USER-UUID';` UUID ও নাম বদলান।
-6. অন্য সদস্যদের account-ও Authentication → Users থেকে তৈরি করুন। নতুন সদস্য Reporter হবে; Reporter শুধু Draft জমা দিতে পারবে। Owner/Admin/Editor প্রকাশ ও সম্পাদনা করতে পারবে। ভূমিকা SQL দিয়ে owner পরিবর্তন করবেন।
-7. ZIP extract করে সব ফাইল GitHub repository `madhupur-news-portal`-এর root-এ upload করুন। পুরোনো `index.html` replace করুন।
-8. Netlify → Add new site → Import an existing project → GitHub repository নির্বাচন করুন। Build command ফাঁকা, Publish directory `.` দিন।
-9. Netlify deploy শেষে পাওয়া URL খুলে পরীক্ষা করুন।
+**সত্যের সন্ধানে, মানুষের পাশে**  
+ওয়েবসাইট: https://www.madhupurnews.com/
 
-এই সংস্করণে হোমপেজ, সংবাদ পড়ার পৃষ্ঠা, লগইন ও সংবাদ তৈরি আছে। একাধিক ব্যবহারকারী ও role permissions ডাটাবেসে নিয়ন্ত্রিত। কর্মী তালিকা UI, ছবি আপলোড, মন্তব্য, বিজ্ঞাপন ও AdSense এখনো যোগ করা হয়নি। লাইভ ব্যবহারের আগে সব ভূমিকা আলাদা account দিয়ে পরীক্ষা করুন। যোগাযোগের placeholder email বদলান।
+মধুপুর, টাঙ্গাইল ও বাংলাদেশের স্থানীয়, জাতীয় ও আন্তর্জাতিক সংবাদ প্রকাশের বাংলা নিউজ পোর্টাল।
+
+## প্রযুক্তি ও হোস্টিং
+
+- Frontend: HTML, CSS ও JavaScript
+- Hosting ও deployment: **Cloudflare Pages**
+- Database ও authentication: Supabase
+- Server-side routes: Cloudflare Pages Functions
+- Repository: `madhupur-news/madhupur-news-portal`
+
+## Cloudflare Pages deployment
+
+1. Cloudflare Dashboard থেকে **Workers & Pages → Pages** খুলুন।
+2. `madhupur-news-portal` প্রজেক্টটি GitHub repository-এর সঙ্গে সংযুক্ত রাখুন।
+3. Production branch হিসেবে `main` ব্যবহার করুন।
+4. Static site হলে Build command ফাঁকা রাখুন এবং Build output directory `/` (repository root) দিন।
+5. `main` branch-এ commit হলে Cloudflare Pages স্বয়ংক্রিয়ভাবে deploy করবে।
+6. Deploy শেষে `https://www.madhupurnews.com/` এবং `https://madhupurnews.com/` পরীক্ষা করুন।
+
+## Supabase configuration
+
+- `config.js`-এ Supabase project URL এবং **publishable/anon key** ব্যবহৃত হয়।
+- কখনো `service_role` বা অন্য secret key browser code, GitHub repository কিংবা public file-এ রাখবেন না।
+- Database access অবশ্যই Supabase Row Level Security (RLS) policy দিয়ে নিয়ন্ত্রণ করতে হবে।
+- Schema পরিবর্তনের আগে বর্তমান database backup এবং policy যাচাই করুন।
+
+## গুরুত্বপূর্ণ ফাইল
+
+| ফাইল | কাজ |
+|---|---|
+| `index.html` | হোমপেজ, সংবাদ তালিকা ও মূল UI |
+| `article.html` | সংবাদ পড়ার পৃষ্ঠা |
+| `admin.html` | প্রশাসনিক প্যানেল |
+| `config.js` | Supabase public client configuration |
+| `style.css` | সাধারণ স্টাইল |
+| `functions/article.js` | সংবাদ পৃষ্ঠার server-side rendering |
+| `functions/api/homepage-news.js` | হোমপেজের সংবাদ API ও edge cache |
+| `functions/sitemap.xml.js` | XML sitemap |
+| `functions/news-sitemap.xml.js` | সাম্প্রতিক সংবাদ sitemap |
+| `functions/share/article.js` | সামাজিক মাধ্যমে শেয়ার preview |
+| `robots.txt` | crawler নির্দেশনা |
+
+## বিজ্ঞাপন ও পাঠক-সুবিধা
+
+বর্তমানে বিজ্ঞাপন বন্ধ রাখা হয়েছে। মালিকের স্পষ্ট অনুমতি ছাড়া কোনো বিজ্ঞাপন নেটওয়ার্ক পুনরায় চালু করবেন না। OneSignal পাঠক-নোটিফিকেশন সুবিধা বিজ্ঞাপন থেকে আলাদা।
+
+## নিরাপত্তা ও পরিবর্তনের নিয়ম
+
+- Admin authentication, role permissions, Supabase RLS, article publishing, comments, likes, breaking news এবং notification flow অযাচিতভাবে পরিবর্তন করবেন না।
+- Reporter-এর draft-only অনুমতি বজায় রাখুন।
+- Production পরিবর্তনের আগে সংশ্লিষ্ট ফাইল, database dependency ও Cloudflare Pages Functions route যাচাই করুন।
+- নতুন পরিবর্তনের পর হোমপেজ, সংবাদ পৃষ্ঠা, admin login এবং mobile layout পরীক্ষা করুন।
+- কোনো deploy বা live test সফল হয়েছে বলে দাবি করবেন না, যতক্ষণ না তা বাস্তবে যাচাই করা হয়েছে।
+
+## প্রকাশনা নীতি
+
+তথ্যের নির্ভুলতা, নির্ভরযোগ্য সূত্র যাচাই, ভারসাম্যপূর্ণ ভাষা ও দায়িত্বশীল সংবাদ প্রকাশকে গুরুত্ব দেওয়া হয়। অভিযোগকে প্রমাণিত সত্য হিসেবে উপস্থাপন করা যাবে না।
