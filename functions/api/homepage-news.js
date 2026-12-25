@@ -1,6 +1,6 @@
 const SUPABASE_URL = "https://kypjlgyoypoqyhhzqjdl.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xa4WfcSIGTf0H1X2O0XFzw_DlEol7HH";
-const CACHE_SECONDS = 30;
+const CACHE_SECONDS = 300;
 
 export async function onRequest({ request, env }) {
   if (request.method !== "GET") {
@@ -63,8 +63,8 @@ export async function onRequest({ request, env }) {
       { data: Array.isArray(articles) ? articles : [] },
       {
         headers: {
-          "Cache-Control": "public, max-age=0, s-maxage=30",
-          "CDN-Cache-Control": "public, max-age=30",
+          "Cache-Control": "public, max-age=0, s-maxage=300",
+          "CDN-Cache-Control": "public, max-age=300",
           "X-Edge-Cache": "MISS"
         }
       }
