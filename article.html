@@ -819,6 +819,22 @@
         font-size: 11px;
       }
     }
+  
+    /* Clear keyboard focus for article links and interactive controls */
+    :where(a,button,input,select,textarea,[tabindex]):focus-visible {
+      outline:3px solid #b3121b;
+      outline-offset:3px;
+      border-radius:4px;
+    }
+    .share-area a,
+    .share-area button {
+      min-height:42px;
+    }
+    .related-news-card a {
+      display:block;
+      height:100%;
+    }
+
   </style>
 
   <!-- OneSignal -->
